@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below. When discussing a computation or a Lean proof, also give the Git commit."
+title: "Cubic chair verification and partial Lean formalization"
+type: software
+authors:
+  - family-names: Pope
+    given-names: "Randal S."
+repository-code: "https://github.com/ecological/cubic-chair"
+preferred-citation:
+  type: article
+  title: "From the cubic chair to polycubes with only asymmetric tilings"
+  authors:
+    - family-names: Pope
+      given-names: "Randal S."
+  year: 2026
+  journal: Zenodo
+  doi: "10.5281/zenodo.25548250"
+  url: "https://doi.org/10.5281/zenodo.25548250"
