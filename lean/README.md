@@ -16,7 +16,11 @@ The main Lean commands are shown below. The wrapper builds census chunks sequent
     lake env lean Audit.lean
     lake env leanchecker -v Chair
 
-The second command prints the dependencies of 88 public theorem declarations. The Python wrapper additionally compares these with the allowed standard list of propext, Classical.choice and Quot.sound. The final command replays compiled declarations with Lean's own kernel. This is a second pass through the same kernel. Read verification.txt for the recorded clean run. No proof uses an admitted goal, a custom axiom or native_decide. The number of declarations measures neither coverage nor effort remaining.
+The second command prints the dependencies of 145 public theorem declarations. The Python wrapper additionally compares these with the allowed standard list of propext, Classical.choice and Quot.sound. The final command replays compiled declarations with Lean's own kernel. This is a second pass through the same kernel. See [verification.txt](verification.txt) for the build and replay history. No proof uses an admitted goal, a custom axiom or native_decide. The number of declarations measures neither coverage nor effort remaining.
+
+## Run the finite shell calculation
+
+From this directory, run `lake exe shellcheck`. The [program](ShellCheck.lean) counts complete shells and distinct poses, checks the reversal test and the three shell types, and compares the seven partners of the core with the substitution table. It uses the actual definitions from the proof modules. It supplies no facts to the kernel.
 
 ## Where to start reading
 
@@ -30,11 +34,14 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 
 | Module in Chair/ | Verified conclusion | Remaining connection |
 | --- | --- | --- |
-| Census and CensusCore | Generate all signed-frame placements in the stated displacement box. The full and binary candidate counts are 2,388 to 307 and 1,194 to 572. | Prove every physical face neighbor enters the pool, connect the optimized pivot search to Covers.search_spec, and verify the 154, 197 and 145 shell counts. The frame computations are split across small imported modules for memory control. |
+| Census and CensusCore | Generate all signed-frame placements in the stated displacement box. The full and binary candidate counts are 2,388 to 307 and 1,194 to 572. | Certify the 154, 197 and 145 shell counts and the resulting classifications in the kernel. The frame computations are split across small imported modules for memory control. |
+| Neighbor and Registered | Prove the displacement bound, panel-contact criterion and candidate pool characterizations. Every registered tiling with the root has an exact shell in the search output. | Derive the grid model from arbitrary Euclidean placements. |
+| Pivot and Unique | The implemented search returns each exact cover once up to permutation, for duplicate-free pools and enough fuel. Both concrete pools are duplicate-free. | Supply certified results for the specific searches in Lemma 1. |
+| Frame, Equivariance and Reroot | Changing to a neighboring chair's frame preserves the matching tests. Reversal keeps the shell of every registered binary tiling. | Use the certified shell classification to deduce the grouping. |
 | Dissection | The 56 distinct child cells partition the doubled chair. The eight poses agree with a recentered Chair44 table. | Identify discrete footprints with closed Euclidean solids and transformations. |
 | Panels | The 48 internal squares force the two classes of labels, allowing the constant case. | Use the hierarchy to establish the aperiodicity part of Proposition 5. |
 | Transmission | Each parent face has four distinct subsquares with the correct number of marks. The marked and full rings have 8 and 22 cells. | Force parent grouping and use the count across actual seams. |
-| Covers | Generic soundness and completeness up to permutation for finite exact covers with whole-pose compatibility. | Bound and enumerate the physical pose pools, instantiate, prove the reversal filter safe and count without duplicates. |
+| Covers | Generic soundness and completeness up to permutation for finite exact covers with whole-pose compatibility. | Applied in Pivot and Unique. The separate numerical reduction remains open. |
 | Descent | Repeated halving forces the zero period under explicit hierarchy hypotheses. The one-color mod-seven chair construction has a unique owner for every lattice cell and a nonzero period. | Deduce the descent hypotheses from all registered binary tilings. |
 | Contacts | The two appended panel tables have the recorded projection and switch properties. Thirty supplied poses satisfy the full, color and arrow tests in proper frames. The exceptional poses pass the full test but cannot lift. | Generate the contact list from the substitution and show that all actual contacts lie in its extension by the two exceptions. |
 | Rotations | All 24 proper signed permutations are covered. A power is a translation. For every nonidentity rotation, one projection is fixed and a fixed difference forces a zero projection. | Prove registration, handedness and the offset assumptions for the solid. |
@@ -52,7 +59,7 @@ Aim for **Lemma 1, then Proposition 1**. See PLAN.md for the obligations of each
 
 ## Sources and review boundary
 
-The [published files](https://zenodo.org/records/25548250) were corrected in place on version 1.0 after the first Lean checkpoint. [ZENODO.sha256](../ZENODO.sha256) records the SHA-256 digests of both corrected downloads. The [paper source](../paper/) includes the comparison with Kamenetsky's Appendix A. This comparison currently runs in Python. The formal proofs in this checkpoint are unchanged.
+The [published files](https://zenodo.org/records/25548250) were corrected in place on version 1.0 after the first Lean checkpoint. [ZENODO.sha256](../ZENODO.sha256) records the SHA-256 digests of both corrected downloads. The [paper source](../paper/) includes the comparison with Kamenetsky's Appendix A. This comparison currently runs in Python. The Lean project has continued independently of the archived sources.
 
 The data in Contacts.lean come from the article and its source scripts. Treat the 30 listed poses as a checked input, pending a proof that the list equals the geometrically defined C. In contrast the cached tables in Panels.lean and Junctions.lean are compared to computations from the definitions by the kernel. The 17-name transition table is an input to Frequencies.lean. It must eventually be derived. No Python output is imported as a Lean axiom.
 

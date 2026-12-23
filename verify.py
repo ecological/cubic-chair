@@ -69,7 +69,7 @@ def main():
     parser.add_argument("--pdf", action="store_true", help="build the paper in build/ with pdfLaTeX")
     parser.add_argument("--zenodo", type=Path, metavar="DIR", help="check both downloaded Zenodo files in DIR")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--lean-fast", action="store_true", help="build Lean except the expensive census proofs")
+    group.add_argument("--lean-fast", action="store_true", help="build ordinary Lean proofs and run the compiled shell cross-check")
     group.add_argument("--lean", action="store_true", help="run the full Lean build, axiom audit and replay")
     options = parser.parse_args()
     if sys.version_info < (3, 10) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
@@ -89,6 +89,8 @@ def main():
             run(LEAN, sys.executable, "audit.py")
         else:
             check_lean_fast()
+        # This is a numerical regression test. Its output is never used as a proof.
+        run(LEAN, "lake", "exe", "shellcheck")
 
 
 if __name__ == "__main__":

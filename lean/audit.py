@@ -39,12 +39,12 @@ for name, ax in matches:
     if extra:
         raise SystemExit(f"Unexpected dependencies in {name} {extra}")
 print(f"Checked {checks} distinct declarations against the standard axiom list.",flush=True)
-ordinary_modules = [
-    "Chair.BallSteps", "Chair.Contacts", "Chair.Covers", "Chair.Descent",
-    "Chair.Dissection", "Chair.Frequencies", "Chair.GroupCells",
-    "Chair.Junctions", "Chair.Lifts", "Chair.Offsets", "Chair.Panels",
-    "Chair.Rotations", "Chair.Transfers", "Chair.Transmission",
-]
+# Include every proof module, even when new source files are added.
+ordinary_modules = sorted(
+    "Chair." + p.stem for p in Path("Chair").glob("*.lean")
+    if p.stem not in {"Census", "CensusCore"}
+    and "Chair." + p.stem not in census_chunks
+)
 replay_modules = ["Chair.CensusCore", *census_chunks, "Chair.Census", *ordinary_modules]
 for target in replay_modules:
     run("lake", "env", "leanchecker", "-v", target)

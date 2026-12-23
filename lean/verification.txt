@@ -1,21 +1,36 @@
-Verification checkpoint, 22 December 2026
+Verification checkpoint, 23 December 2026
+Lean 4.31.0 on Linux
 
-Lean 4.31.0 built all original modules and the 24 independently checked census
-chunks. Chair.Census then combined those results into the theorem
-candidate_counts:
+The project built with all 24 census computations. Audit.lean reported 145
+distinct theorem declarations. The dependency check found only propext,
+Classical.choice and Quot.sound. No proof uses an admitted goal, custom
+axiom or native_decide.
 
-  full rule     2,388 touching placements, 307 matching placements
-  binary rule   1,194 touching placements, 572 matching placements
+Replay coverage
+  40 modules in the previous clean build, including all census computations
+  22 modules replayed on this update, including the seven new modules
+  47 distinct proof modules in Chair/ across the two passes
 
-Audit.lean printed the dependencies of 88 distinct public declarations. The
-Python audit accepted only propext, Classical.choice and Quot.sound. There are
-no admitted goals, custom axioms or native_decide proofs. leanchecker replayed
-Chair and every imported module without error.
+The 25 census modules omitted from the second pass had unchanged source
+and dependencies. Run python3 audit.py in a fresh clone to replay the
+entire project in one pass. The wrapper builds the 24 census computations
+in sequence to limit memory use.
 
-The census chunks were built sequentially with LEAN_NUM_THREADS=1. This is a
-memory-control measure. It does not change their statements or proof method.
+Kernel-checked counts from Chair.Census.candidate_counts
+  Full rule     2,388 touching placements, 307 matching placements
+  Binary rule   1,194 touching placements, 572 matching placements
 
-The next unchecked census results are 154 full shells, 197 binary shells, 145
-after reversal and the split 128 + 16 + 1. The executable definitions exist in
-CensusCore.lean, while their optimized search still needs a completeness proof
-connecting it to Covers.search_spec.
+The kernel also checked the search specification, absence of duplicates
+up to permutation, coverage of registered neighborhoods and safety of the
+binary reversal filter. The geometric passage from arbitrary placements
+to registered poses remains open.
+
+Executable cross-check from lake exe shellcheck
+  Full rule     154 shells, 34 poses, all proper
+  Binary rule   197 shells, 53 poses
+  Retained      145 shells, 33 poses
+  Types         128 outer I, 16 outer II, 1 core
+
+The compiled Lean program agreed with the paper's Python checks. The
+shell counts and classification above remain to be certified in the
+kernel. See PLAN.md for the remaining obligations.

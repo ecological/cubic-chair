@@ -4,3 +4,7 @@ defaultTargets = ["Chair"]
 
 [[lean_lib]]
 name = "Chair"
+
+[[lean_exe]]
+name = "shellcheck"
+root = "ShellCheck"

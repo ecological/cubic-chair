@@ -2,6 +2,14 @@
 
 The tasks below remain open except where the README records a checked component. A complete result needs the same quantifiers as the preprint, including existence. For each theorem, prove both the construction and the universal assertions. Record any new proof route explicitly.
 
+## Order of work
+
+1. **Finish Lemma 1 on the registered grid.** Certify the concrete numerical results and shell types described below. The search itself is proved sound, complete and free of duplicate answers.
+2. **Prove Proposition 1.** Recover the unique grouping and transport any putative translation period down through that grouping. This is the common argument behind all three constructions.
+3. **Complete Theorem C first.** Prove existence, the sharp symmetry bounds and registration from two colors in Euclidean space. Start the Euclidean definitions and registration work in parallel with the integer search. The two-color rule must be proved for arbitrary placements.
+4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
+5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
+
 ## 1. Choose a common mathematical language
 
 * In a later Mathlib layer use Euclidean three-space, all its isometric equivalences, and finite face-connected sets of lower corners. Represent physical copies by the closed sets that are their images, with the transported markings when needed. A tiling covers all points and distinct copies have disjoint interiors. A symmetry permutes that family. The symmetry of the union alone is irrelevant. Prove local finiteness by placing disjoint interior balls in bounded regions.
@@ -10,7 +18,7 @@ The tasks below remain open except where the README records a checked component.
 
 ## 2. Prove the registered chair results in §§3–6
 
-Census.lean now generates the complete signed frame lists inside the stated displacement box and proves the first four counts in the table below. Prove geometrically that the box contains every physical face neighbor and that the 22-cell ring includes all relevant owners. Relate the two label tests to the data in Contacts.lean. The current Covers.search uses the first remaining cell. The executable census uses a minimum-owner pivot. Covers.Cover.reorder and branch_iff permit this change after proving the pivot permutation. If an external program proposes a search tree, verify every candidate branch, including failed ones. Checking a list of successes alone gives no completeness theorem.
+[Neighbor](Chair/Neighbor.lean) proves the displacement bound, the face-contact criterion and both candidate-pool descriptions on the registered grid. [Pivot](Chair/Pivot.lean) and [Unique](Chair/Unique.lean) prove that the executable search represents each exact cover exactly once up to permutation. [Registered](Chair/Registered.lean) proves that the finite list contains the neighborhood of any tiling satisfying the discrete hypotheses. [Reroot](Chair/Reroot.lean) justifies the reversal filter by changing the reference chair. All of these statements precede numerical evaluation.
 
 | Search | Touching | Compatible | Complete shells | Distinct poses |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,7 +26,17 @@ Census.lean now generates the complete signed frame lists inside the stated disp
 | Binary | 1,194 | 572 | 197 | 53 |
 | Binary after reversal | | | 145 | 33 |
 
-The touching and compatible columns are verified. The shell columns remain targets. Prove that viewing a genuine neighbor from the opposite side justifies reversal. Verify the split into 128 and 16 outer cases and one core. Establish the hole-owner grouping, uniqueness from the unmarked footprints, legal parent panels, common parity and transfer of periods. Only then apply Descent.no_period_of_hierarchy.
+The kernel has verified the touching and compatible columns. [ShellCheck.lean](ShellCheck.lean) reproduces the last two columns by running the search. The remaining work for Lemma 1 is to prove their values and the structural tests in the kernel.
+
+### Next proof target
+
+* Assign stable indices to the two candidate pools. Prove that each cell mask represents exactly its owners and each compatibility mask agrees with the full pose test, including cells outside the ring.
+* Prove a checker for a finite branching certificate. A successful leaf has no uncovered cell. A failed leaf must have a specific uncovered cell with no eligible owner. At a branch, check **all** eligible owners of one pivot exactly once. Recompute each child state by removing the covered cells and intersecting the compatibility masks. This permits a different pivot order from the executable search.
+* Relate the certified answers to `Covers.Cover`, then use `search_exactly_once` to compare them with the search up to permutation. Verify the full-rule determinant test, both sets of distinct poses, the inverse filter and the split 128 + 16 + 1. Verify the axial and diagonal displacements, the filled holes and the seven partners in the core. Do not assume an enumerated shell extends to a tiling.
+
+### Proposition 1
+
+Establish the hole-owner grouping, uniqueness from the unmarked footprints, legal parent panels, common parity and transfer of periods. Apply `Descent.no_period_of_hierarchy` to rule out nonzero translations.
 
 Derive the 21 sibling contacts, ordinary closure of size 30 and extended closure of size 32. Check closure under substitution and reflection, and that full-rule tilings have one hand. Construct the increasing seed, prove coverage on all scales, and bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Prove that erasing labels preserves the subdivision as a partition.
 
