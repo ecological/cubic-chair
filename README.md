@@ -30,6 +30,12 @@ On Windows, use `py -3` in place of `python3`. The script checks the paper's sou
 
 Flags select which checks run. To include the Python suite alongside other checks, add `--paper`.
 
+## Automated checks
+
+[GitHub Actions](https://github.com/ecological/cubic-chair/actions/workflows/verify.yml) runs the Python checks, the C++ traversal, the PDF build and the quick Lean build on pushes to `main` and on pull requests. To include the full census and kernel replay, select **Run workflow**, check **Include the full census, axiom audit and kernel replay**, and run it on the desired branch. The full run processes the census in sequence to limit memory use.
+
+The [workflow](.github/workflows/verify.yml) has read-only repository permissions. It never publishes a release or updates Zenodo.
+
 ## What Lean verifies
 
 The [Lean project](lean/README.md) is a **partial formalization**. The [recorded audit](lean/verification.txt) covers 88 declarations. For example, [Panels.lean](lean/Chair/Panels.lean) derives the two classes of panel labels for the prescribed child placements, and [Rotations.lean](lean/Chair/Rotations.lean) proves the final rotation obstruction under explicit hypotheses.
