@@ -1,0 +1,124 @@
+--- tables
+Paper inputs agree with 24 panels, 8 children, 11 block representatives and 16 edits.
+Both spanning trees, nine junction words, 24 color/arrow entries and q=11 projections agree.
+--- verify
+substitution contact closure [21, 30, 30]
+exact 2388 307 154 34
+Improper full-rule pairs before shell completion: 245
+depth 1194 572 197 53
+surviving shell counts [((0, 8, 7), 1), ((6, 1, 0), 128), ((6, 2, 1), 16)]
+blocks, connected sheets, crossings by direction 216 168 [12, 12, 12, 12, 12, 12]
+pitch, node volume, tile volume 726 34787016 243509112
+coefficient pattern, sign 1 shifts [(0, 0, 0)]
+coefficient pattern, sign -1 shifts []
+offsets, directions, candidates after two, full completions 240 24 45 1
+--- axisaudit
+216 blocks, 168 connected sheets, 12 crossings per side.
+Transverse sheet contacts per O or F block: {2: 24, 3: 24}
+Central hub and all six pads verified.
+13 directions and 78 unit-minor tests for odd q verified.
+Label shifts and inversion verified. Rotation axes: 9 face, 6 edge, 8 body.
+24 distinct ports, 32 exchanges, tight bounding box and frame stabilizers verified.
+All eight local socket types have the required backing and degree pattern.
+Full contact and shell counts: (2388, 307, 154, 34)
+Depth contact and shell counts: (1194, 572, 197, 53)
+Full contacts in shells preserve handedness. Depth shell classes: {(0, 8, 7): 1, (6, 1, 0): 128, (6, 2, 1): 16}
+56 child cells and 96 exposed subpanels verified. Inflation closure: [21, 30, 30]
+--- register
+(-3, -1, -1) (0, -1, 0) 175 True
+(-3, -1, -1) (0, 0, -1) 166 True
+(-3, -1, 1) (0, 0, -1) 160 True
+(-3, 1, -1) (0, -1, 0) 158 False
+(-1, -3, -1) (-1, 0, 0) 175 True
+(-1, -3, -1) (0, 0, -1) 166 True
+(-1, -3, 1) (0, 0, -1) 160 True
+(-1, 1, 3) (-1, 0, 0) 151 False
+(-1, 3, 1) (-1, 0, 0) 151 False
+(1, -3, -1) (-1, 0, 0) 158 False
+(1, -1, 3) (0, -1, 0) 151 False
+(1, 3, -1) (0, 0, -1) 151 False
+(3, -1, 1) (0, -1, 0) 151 False
+(3, 1, -1) (0, 0, -1) 151 False
+8 14 6 4 [(-3, -1, -1), (-3, -1, 1), (-1, -3, -1), (-1, -3, 1)]
+(-3, -1, -1) (0, 0, -1) 387 False
+(-3, -1, 1) (0, 0, -1) 383 False
+(-1, -3, -1) (0, 0, -1) 387 False
+(-1, -3, 1) (0, 0, -1) 383 False
+18 4 0 0 []
+Full binary shells 197 after reversal 145 {(6, 2, 1): 16, (6, 1, 0): 128, (0, 8, 7): 1}
+Sibling, ordinary and upper binary closure sizes: 21 30 32
+Self-pair matrices on panel 1 [(-1, -3, -2), (-1, -2, 3), (-1, 2, -3), (-1, 3, 2)]
+Self-pair matrices on panel 3 [(-2, -1, -3), (-1, 2, -3), (1, -2, -3), (2, 1, -3)]
+Modulo-seven contacts [(1, 11), (2, 19), (3, 24), (4, 21), (5, 8), (6, 16), (7, 14), (9, 20), (10, 17), (12, 15), (13, 23), (18, 22)]
+PASS
+--- bridge
+Protected edges, both transfer tables and all 32 full-rule contacts and their J-conjugates agree.
+Nested seed in the ordinary language. Stabilizer orders 16 and 8.
+56-cube lower corners match the eight long-key directions.
+--- frequencies
+Fixed frames: 48 internal squares, components M and its complement.
+Each exceptional contact reproduces only itself, between the two --- children.
+Outward junctions by exceptional plane: {'-': '01101001 10010110 22222222', 'x': '01100110 10011001', 'y': '10220122 22012210', 'z': '02121202 21202021'}
+Proper rotation orbits of sizes 3 and 6. Full stabilizer orders 16 and 8.
+Flicker: 611 color contacts, 44 with arrows. Both exceptions fail the color rule.
+Five tagged panels remove exactly the fourteen contacts outside C.
+All 44 parent contacts allow only ordinary seam contacts.
+Kamenetsky Appendix A: exact agreement of all 30 occurring and 14 unused poses.
+16 A0 A1 A2 A3 A4 A5 A6 Z
+16 B0 A1 A2 A3 A4 A5 A6 Z
+1 B0 B1 B2 B3 B4 B5 B6 Z
+16 H A1 A2 A3 A4 A5 A6 Z
+16 X A1 A2 A3 A4 A5 A6 Z
+16 Y A1 A2 A3 A4 A5 A6 Z
+81 shells, 18 child types, 17 after the junction exclusion. Counts at levels 2 to 12 agree.
+--- verify_ball56
+Dents: [(0, 1, 0), (0, 3, 1), (0, 3, 2), (1, 0, 3), (2, 0, 3), (3, 1, 0), (3, 2, 0), (3, 2, 1)]
+Bumps: [(-1, 2, 3), (0, 1, 4), (1, 0, -1), (1, 4, 0), (2, 3, -1), (2, 3, 2), (3, -1, 2), (4, 0, 1)]
+Connected sphere boundary, V/E/F: 136 268 134
+Forced cube locations: [(0, 1, 0), (0, 3, 1), (0, 3, 2), (1, 0, 3), (2, 0, 3), (2, 2, 2), (3, 1, 0)]
+Vertices with seven cubes: 9
+Distinct forced cells: 7
+Directed filling poses and inverse closure: 645 1033
+Slot counts: [9, 102, 106, 115, 115, 115, 115]
+After pair-support test: 237
+After pair-support test: 76
+After pair-support test: 33
+After pair-support test: 33
+Surviving pairs: 33
+Root covers: 225 Counter({7: 225})
+Surviving root covers: 21 Counter({7: 21})
+directed 30 inverse 32
+Completed star counts: {'A': 13, 'B': 7, 'Z': 1}
+Every completed star fills the entire 22-cell macro ring.
+Exactly 30 ordinary and 2 exceptional contacts. All marked arrows agree.
+PASS
+--- crosscheck
+Only identity preserves block directions under shifts and shifted inversion.
+Rooted sets of eleven, without normalizing the second point: 24. All are lines.
+Every one of the 24 lines has trivial proper stabilizer.
+Direct placement check exact 307 154 34
+Direct placement check depth 572 197 53
+--- solid
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+--- family
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+q 11 pitch 726 volume 243509112 local geometry OK
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+q 13 pitch 1014 volume 561395016 local geometry OK
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+q 17 pitch 1734 volume 2146823784 local geometry OK
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+q 121 pitch 87846 volume 39217385996712 local geometry OK
+32 cuts and additions, 24 sockets and tips, backing cubes, altered degrees and box extents verified.
+q 143 pitch 122694 volume 90413228721816 local geometry OK
+--- independent56
+Starting with 645 directed options.
+Starting with 163 directed options.
+Starting with 67 directed options.
+Starting with 31 directed options.
+Root stars, retained: 225 21
+Surviving forward poses: 30
+Extra rounds to cover ring: {0: 13, 2: 7, 1: 1}
+Directed macro contacts: 32
+Every recovered contact respects the binary rule. PASS
+All requested checks passed.

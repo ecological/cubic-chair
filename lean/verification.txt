@@ -1,0 +1,21 @@
+Verification checkpoint, 22 December 2026
+
+Lean 4.31.0 built all original modules and the 24 independently checked census
+chunks. Chair.Census then combined those results into the theorem
+candidate_counts:
+
+  full rule     2,388 touching placements, 307 matching placements
+  binary rule   1,194 touching placements, 572 matching placements
+
+Audit.lean printed the dependencies of 88 distinct public declarations. The
+Python audit accepted only propext, Classical.choice and Quot.sound. There are
+no admitted goals, custom axioms or native_decide proofs. leanchecker replayed
+Chair and every imported module without error.
+
+The census chunks were built sequentially with LEAN_NUM_THREADS=1. This is a
+memory-control measure. It does not change their statements or proof method.
+
+The next unchecked census results are 154 full shells, 197 binary shells, 145
+after reversal and the split 128 + 16 + 1. The executable definitions exist in
+CensusCore.lean, while their optimized search still needs a completeness proof
+connecting it to Covers.search_spec.

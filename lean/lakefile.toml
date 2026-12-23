@@ -1,0 +1,6 @@
+name = "CubicChair"
+version = "0.1.0"
+defaultTargets = ["Chair"]
+
+[[lean_lib]]
+name = "Chair"

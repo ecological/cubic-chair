@@ -1,0 +1,43 @@
+\usepackage[letterpaper,left=1.01in,right=1.01in,top=1.00in,bottom=.98in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tabularx,xcolor,fancyhdr,tikz,lmodern,mathpazo,microtype}
+\usepackage[colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{142B39}
+\definecolor{ocean}{HTML}{006B70}
+\definecolor{sea}{HTML}{499B9B}
+\definecolor{clay}{HTML}{C3642F}
+\definecolor{mist}{HTML}{A5C9CB}
+\definecolor{chalk}{HTML}{DFE8EC}
+\definecolor{slate}{HTML}{465C69}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\Int}{\operatorname{int}}
+\newcommand{\one}{\mathbf1}\newcommand{\bb}{\boldsymbol}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ocean}#1}\par\nobreak\smallskip}
+\newcommand{\partitle}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\leg}[1]{\par\smallskip\begingroup\small\color{slate}\noindent#1\par\endgroup\medskip}
+\newcommand{\overlinehead}[1]{{\sffamily\small\bfseries\color{ocean}#1\par}}
+\renewcommand{\sec}[1]{\clearpage\section{#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.5ex plus -.2ex minus -.2ex}{1.05ex plus .2ex}{\normalfont\LARGE\bfseries\color{ink}}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ocean}\textbf{\paperhead}}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}\righthead}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}\leftfoot}
+\fancyfoot[R]{\small\sffamily\textbf{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{result}\newtheorem{lem}{Lemma}\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{cor}{Corollary}
+\setlength{\parindent}{1.15em}\linespread{1.044}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt}\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\raggedbottom\emergencystretch=1.2em
+\widowpenalty=10000\clubpenalty=10000
+\AtBeginDocument{\color{ink}}

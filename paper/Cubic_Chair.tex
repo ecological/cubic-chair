@@ -1,0 +1,767 @@
+\documentclass[11pt,letterpaper]{article}
+\input{style}
+\def\paperhead{THE CUBIC CHAIR AND ASYMMETRIC TILINGS}
+\def\righthead{Randal S. Pope}
+\def\leftfoot{Preprint\quad\textbar\quad 22 December 2026}
+\hypersetup{pdftitle={From the cubic chair to polycubes with only asymmetric tilings},pdfauthor={Randal S. Pope},pdfsubject={Aperiodic monotiles in Euclidean three-space},pdfkeywords={einstein, cubic chair, polycube, aperiodic monotile, trivial stabilizer}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{27}\selectfont\bfseries From the cubic chair to polycubes\\[2pt] with only asymmetric tilings\par}
+\vspace{8pt}
+{\large Randal S. Pope\par}\vspace{3pt}
+{\small\sffamily\color{slate}22 December 2026\quad\textbar\quad Preprint\par}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+An aperiodic monotile, or \emph{einstein}, can admit a tiling with rotational symmetry. We construct an infinite family of polycubes that tile Euclidean three-space and for which every tiling has trivial symmetry group. This answers affirmatively the general existence question posed by Coulbois, Gajardo, Guillon and Lutfalla concerning geometric monotiles with trivial stabilizers. Reflections are allowed. In our computer-assisted proof, each tiling splits into $q$ interpenetrating networks. The cubic chair hierarchy in each network rules out translations. Disjointness forces the network offsets to have distinct projections modulo $q$ along each possible rotation axis. This rules out every remaining rotation. The construction works for all $q>1$ coprime to $210$ and yields a group monotile with the same stabilizer property. These polycubes have nonmanifold boundary edges. We also construct a 56-cube topological ball whose largest tiling symmetry group has order eight. Both constructions use a hierarchy forced by equality of two face colors. The network construction also encodes tangent directions. The binary rule refutes Flicker's conjecture on simpler matching rules: it gives the same unmarked partitions and admits six additional translation classes of marked tilings. Tagging five panels also resolves Kamenetsky's question about excluding 14 unused contacts.
+\end{quotation}
+\section{Results}
+\noindent A \emph{polycube} is a finite union of closed lattice unit cubes connected through whole faces. A tiling covers $\R^3$ by isometric copies with disjoint interiors. We allow reflections and impose no common grid or face-to-face condition. A symmetry is an isometry permuting the copies. A tiling is \emph{asymmetric} if its only symmetry is the identity.
+
+\begin{thm}\label{main}
+For each integer $q>1$ with $\gcd(q,210)=1$, there is a polycube $Q_q$ of $1512q^5$ unit cubes that tiles $\R^3$ and admits only asymmetric tilings. In every tiling all copies have the same handedness and, after one isometry, share a unit grid.
+\end{thm}
+
+\noindent The example $Q_{11}$ has $243{,}509{,}112$ cubes. Coulbois, Gajardo, Guillon and Lutfalla ask whether some geometric monotile has trivial stabilizer for every cotiler (set of placements forming a tiling) \cite[Question 33, first sentence, p.~32]{cg}. Their Example~2 allows all isometries of $\R^3$. A stabilizer of the placements preserves the tiling, so Theorem~\ref{main} answers this question affirmatively. Corollary~\ref{group} gives a discrete group example. The planar question about Archimedean tilings remains separate.
+
+\begin{thm}\label{smallth}
+A 56-cube polycube $P$ homeomorphic to a closed three-ball tiles $\R^3$. Every tiling uses a single handedness and has at most eight symmetries. Some tiling has eight.
+\end{thm}
+\noindent Although $P$ itself has no nonidentity symmetry, its tilings need not be asymmetric. Each $Q_q$ has a nonmanifold boundary edge (Section~\ref{sockets}). Can a single polyhedral three-ball force every tiling to be asymmetric?
+
+\topic{Structure of the proof}
+\noindent Sections~3--6 establish the chair hierarchy on a grid. Sections~7--13 prove Theorem~\ref{main}, and Sections~14--15 prove Theorem~\ref{smallth}. Sections~16--17 derive the grid from colors alone. Appendices~A--C compare the marking rules and count neighborhoods. Appendix~D describes the computations.
+
+\sec{The chair and its precedents}
+\noindent The cubic chair is a $2\times2\times2$ box with one corner cube missing. Goodman-Strauss used the chair in a higher-dimensional two-tile construction \cite{gs99}. Lee and Moody studied its lattice substitution and diffraction \cite{lm}. Tsiokos's Chair44 \cite{tsi} forces a hierarchy by shape alone. Tsiokos proved an upper bound of 24 symmetries and exhibited a tiling with eight. Romanov's subsequent classification, reported in \cite[Theorem~5]{hr}, gives the sharp maximum of eight, using the registration theorem of \cite{tsi}.
+
+In the chair literature \cite{ell,fl,gs,gs2,kam,tsi}, \emph{strong aperiodicity} excludes symmetries of infinite order. For the registered tilings here this means that every symmetry group is finite, since the linear parts form a finite group. Coulbois et al.~\cite{cg} call finite stabilizers \emph{mild} aperiodicity and reserve \emph{strong} for trivial stabilizers. We give explicit bounds.
+
+Flicker's three colors \cite{fl} match black to white and blue to blue. In his discussion he conjectured that simpler matching rules would not suffice, citing the proliferation of one-shell clusters on merging black and white. We merge them and discard all arrows, matching blue to blue and blank to blank. Goodman-Strauss \cite{gs,gs2} considers other surface decorations, and Kamenetsky \cite{kam} studies frames and substitution contacts.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\resizebox{!}{2.70cm}{\input{figures/chair.tex}}&
+\resizebox{!}{2.95cm}{\input{figures/doubled.tex}}&
+\resizebox{!}{3.02cm}{\input{figures/small.tex}}\\[-1pt]
+\small Binary chair&\small Doubled chair&\small 56-cube ball
+\end{tabular}
+\end{center}
+\leg{\textbf{Figure 1.} The marked panels are dark at left. In the center, the ochre chair occupies seven missing corners. At right, ochre indicates transferred cubes. The ball has no physical color rule. Views are scaled separately.}
+\begin{thm}\label{binary}
+Mark the eight squares specified in Section~\ref{rule} on the ordinary chair. Match equal colors almost everywhere on shared area. Tilings exist, and every tiling registers on a common cubic grid and decomposes uniquely into doubled chairs at every level. The unmarked partition has no nonzero translation period. The sharp bounds on the symmetry group orders are 16 with the marks and 48 after erasing them.
+\end{thm}
+\noindent Theorem~\ref{binary} is a counterexample to Flicker's conjecture in the sense of forcing the chair hierarchy. For the prescribed child frames the binary equality rule is unique up to renaming among nonconstant labelings. It adds precisely six translation classes to the projected three-color tilings, with no new unmarked partitions. Appendices~\ref{exceptions}--\ref{frequencies} give the proofs and the frequencies of all seventeen neighborhoods.
+
+Elliott \cite{ell} gives a 448-cube ball, one of a family of six, each excluding symmetries of infinite order. We use his cavity lemma and test forced fillers. Exchanging material on eight panels at scale two gives $P$ at one eighth the volume. We assert no global minimum.
+
+Interpenetrating periodic nets occur in crystallography \cite{net}. In $Q_q$ the region of each network is periodic. Its partition into tiles can be chosen independently in every network (Proposition~\ref{independent}). The relative positions alone exclude rotations once translations have been ruled out.
+
+\sec{Two rules on one cubic chair}\label{rule}
+\noindent Write $\B$ for the 48 signed permutation matrices and $\G$ for its 24 proper rotations. Put $V=\{-1,1\}^3\setminus\{\one\}$, where $\one=(1,1,1)$. The reference chair consists of the unit cubes centered at $v/2$ for $v\in V$. A registered pose $(R,c)$ acts by $x\mapsto Rx+c$, with $R\in\B$ and $c\in\Z^3$. The point $c$ is the box center. For a signed coordinate vector $n$ the panel $(v,n)$ is exposed if $v+2n\notin V$. Its center is $(v+n)/2$.
+
+\topic{Panel data}
+\noindent An entry in the table gives the integer $h\in\{1,2\}$ followed by the three coordinates of a tangent vector $\beta$ with entries $0,\pm1$. For example, \code{20-+} means $h=2$ and $\beta=(0,-1,1)$. Dots indicate internal faces. Number the entries 1 through 24 in reading order, skipping dots.
+\begin{center}
+\begin{tabular}{c*{6}{c}}
+\toprule
+$v$&$-e_1$&$e_1$&$-e_2$&$e_2$&$-e_3$&$e_3$\\
+\midrule
+\code{-{}-{}-}&\code{10+-}&$\cdot$&\code{1-0+}&$\cdot$&\code{2+-0}&$\cdot$\\
+\code{-{}-+}&\code{10-{}-}&$\cdot$&\code{1+0+}&$\cdot$&$\cdot$&\code{2-+0}\\
+\code{-+-}&\code{10++}&$\cdot$&$\cdot$&\code{2+0-}&\code{1-{}-0}&$\cdot$\\
+\code{-++}&\code{20-+}&\code{10-+}&$\cdot$&\code{1-0-}&$\cdot$&\code{1++0}\\
+\code{+-{}-}&$\cdot$&\code{20-+}&\code{1-0-}&$\cdot$&\code{1++0}&$\cdot$\\
+\code{+-+}&$\cdot$&\code{10++}&\code{2+0-}&\code{1+0-}&$\cdot$&\code{1-{}-0}\\
+\code{++-}&$\cdot$&\code{10-{}-}&$\cdot$&\code{1+0+}&\code{2-+0}&\code{2-+0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The \emph{binary rule} requires equal $h$ on every shared square. Its marked set is
+\[
+               M=\{3,6,8,10,14,18,23,24\}=\{i:h_i=2\}.
+\]
+The \emph{full rule} requires in addition that the two placed vectors $R\beta$ be opposite. The full table has trivial stabilizer in $\B$. The binary table has stabilizer $\{I,J\}$ where $J$ exchanges the first two coordinates. This follows by testing the six permutations fixing the missing corner. Every binary placement has a unique proper representative, obtained if necessary by replacing $R$ by $RJ$.
+
+\topic{Substitution}
+\noindent The children of $(R,c)$ are $(RH,2c+Rd)$ for the following eight pairs $(H,d)$. A row triple $(2,-3,1)$ acts by $(x,y,z)\mapsto(y,-z,x)$.
+\begin{center}
+\begin{tabular}{cc@{\hspace{1.2cm}}cc}
+\toprule
+$d$ & $H$ & $d$ & $H$\\\midrule
+\code{-{}-{}-}&$(1,2,3)$&\code{+-{}-}&$(-3,2,1)$\\
+\code{-{}-+}&$(2,1,-3)$&\code{+-+}&$(-2,3,-1)$\\
+\code{-+-}&$(1,-3,2)$&\code{++-}&$(-1,-2,3)$\\
+\code{-++}&$(3,-1,-2)$&$0$&$(1,2,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Denote this list by $K$. Acting by $J$ and converting back to proper representatives gives the same binary list. Thus the binary substitution commutes with reflections as well as rotations. Its underlying subdivision is the usual chair subdivision \cite{tsi,fl}.
+
+\sec{A finite neighborhood test}\label{shell}
+\noindent Fix the root $(I,0)$. A \emph{shell} lists all its face neighbors. There are 22 exterior cells to cover, since three of the 24 panels face the same missing cube. We record a neighbor as a pose in the root frame. All the following computations are with integers.
+
+\begin{lem}\label{census}
+For the full rule every relative pose in a shell is proper. For the binary rule, after a necessary reversal test, every retained shell has one of the three forms in the second table below. In its core case, the seven neighbors whose holes the root fills are exactly $K\setminus\{(I,0)\}$.
+\end{lem}
+\begin{proof}
+In doubled coordinates a pose $(R,c)$ occupies centers $2c+Rv$. Its panel centers are $2c+R(v+n)$ and its outward normals $Rn$. Discard intersecting sets of cell centers. Among disjoint poses, coincident panel centers identify the common squares, since the even coordinate fixes the normal axis. Compare labels on all of them. A face neighbor has $c\in[-2,2]^3$, by the extent of the two boxes.
+
+For each outside cell $u$ form the list $A_u$ of compatible root neighbors covering $u$. Given the uncovered set $E$ and a pool $A$ of poses compatible with all selections, use the recursion
+\[
+\begin{aligned}
+ F(\varnothing,A)&=\{\varnothing\},\\
+ F(E,A)&=\bigcup_{g\in A_u\cap A}
+ \big\{\{g\}\cup S:S\in F(E\setminus X_g,A\cap N_g)\big\}.
+\end{aligned}
+\]
+Here $X_g$ is the occupied set, $N_g$ the disjoint compatible poses, and $u\in E$ minimizes $|A_u\cap A|$ with fixed tie breaking. Start with the entire outside set and all matching poses. Every possible completion has exactly one owner of $u$, which proves exhaustiveness and prevents duplicate enumeration.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Frames & Touching & Matching & Shells & Poses seen\\\midrule
+Full &48&2,388&307&154&34\\
+Binary &24&1,194&572&197&53\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent All 34 full-rule poses have determinant $+1$. Of the 307 matching pairs, 245 have improper relative frame. Completing the shell eliminates all 245. For the binary rule let $A_*$ be the 53 poses seen. Keep a shell only if $g^{-1}=(R^t,-R^tc)\in A_*$ for every member $g=(R,c)$. The neighbor must see the root. The 145 remaining shells use 33 poses. Every displacement is axial ($\pm2e_i$) or diagonal (a sign triple).
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Root type & Axial & Diagonal & Neighbor holes filled by root & Shells\\\midrule
+Outer I &6&1&0&128\\
+Outer II&6&2&1&16\\
+Core&0&8&7&1\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent The hole test is $2c+R\one\in V$. Applying it in the core row gives the asserted list. These are necessary possibilities. No extendability assumption enters this calculation.
+\end{proof}
+
+\sec{Composition and contact closure}\label{hier}
+\begin{prop}\label{unique}
+Every registered binary tiling has a unique grouping into the substituted chairs of Section~\ref{rule}. Its unmarked partition has no translation period.
+\end{prop}
+\begin{proof}
+The face graph is connected, by paths of unit cubes. Hence centers lie in at most two classes modulo $2\Z^3$, differing by $\one$. Centers at axial displacement always touch since at most two of four facing pairs can be lost to holes. If all tiles were cores, successive diagonal steps $(1,1,1)$ and $(1,-1,-1)$ would give such an axial pair, a contradiction.
+
+An outer tile has all six axial neighbors and they too are outer, since a core has no axial contact. They fill its entire parity class. Two full classes would have volume density $14/8>1$. Thus the other class consists only of cores. These types can be read from centers alone. An outer hole must be owned by a face neighbor. In the outer frame, possible owner centers lie in $\{0,1\}^3$ and only $\one$ is an allowed displacement. The owner is a core. By Lemma~\ref{census}, every core owns exactly seven such holes and groups with those seven outers. In any grouping of the prescribed form the center child must fill seven holes and is therefore a core. Its partners are forced. Both the grouping and the parent footprints can be read after erasing the colors.
+
+The eight sets $2d+HV$ in $K$ partition $2V+\{-1,1\}^3$, the doubled chair in doubled coordinates. On a parent panel $(v,n)$ count the marked child squares at the four positions $2(v+n)+t$, where $t$ ranges over the four sign choices on the two tangent axes and is zero on the normal axis. The count is $h(v,n)$ by the tables. Since all cores have a common parity, the doubled panels align. Their counts agree across each seam. Subtract the common residue and halve to obtain a binary parent tiling with the core frames.
+
+A translation period preserves the full outer class and so is even. The unmarked grouping divides the period by two in the parent. Iteration forces the period to vanish.
+\end{proof}
+
+\topic{Closing the contacts}
+\noindent For a collection $A$ of directed relative poses let $E(A)$ consist of the sibling contacts $C_0$ in $K$ together with contacts from children of the root to children of poses in $A$. Normalize each pair $g,g'$ to $g^{-1}g'$. With $U_*$ the 33 poses in retained binary shells, direct comparison gives
+\[
+ |C_0|=21,\quad C=E(C_0),\quad |C|=30,\quad E(C)=C,\qquad
+ L=E(U_*),\quad |L|=32,\quad E(L)=L .
+\]
+The two members of $L\setminus C$, denoted by $a_x,a_y$ respectively, are
+\[
+ ((-1,3,2),(-2,0,0)),\qquad ((3,-2,1),(0,-2,0)).
+\]
+Every contact in a registered binary tiling belongs to $L$ by composing once. Indeed, children in different groups that share a square lie in adjacent doubled cells of their parents. Conversely $E(L)=L$ makes expansion legal. All 32 poses pass the \emph{full} rule, including both exceptions. Thus every registered binary tiling in its proper frames is a full-rule tiling. The test compares $8\times8$ child pairs per seam.
+
+The converse is useful as well. By Lemma~\ref{census} all frames in a registered full-rule tiling have the same determinant. Forgetting $\beta$ gives a binary tiling. For the other choice of hand the relative poses become $(JRJ,Jc)$ for $(R,c)\in L$. This permutes $L$ and again satisfies the full rule. Thus the directional data force a common hand without restricting the binary tiling underneath.
+
+\sec{An explicit seed and a change of scale}\label{reg}
+\topic{A tiling for both rules}
+\noindent At each of the eight sign triples $d$, put a chair with center $d$ and frame $\operatorname{diag}(d)$, multiplying that frame on the right by $J$ if its determinant is negative. The holes point outwards. These eight chairs have disjoint interiors and their directed face contacts lie in $C$. Each chair in the seed reappears at the same pose after one substitution of the seed. Both facts follow by substituting the eight triples in the tables.
+
+The seed covers $[-1,1]^3$. Its iterates are nested and cover $[-2^j,2^j]^3$ at level $j$. All sibling and seam contacts remain in $C$, so their union is a full-rule tiling. A single color cannot do this forcing. In lower-corner coordinates $\{0,1\}^3\setminus\{\one\}$ the seven chair cells occupy all residues of $x+2y+4z\bmod 7$. Translates by the kernel give a periodic tiling.
+
+\begin{prop}\label{sharp}
+The sharp bounds for registered binary tilings are 16 marked symmetries, eight proper marked symmetries and 48 unmarked symmetries.
+\end{prop}
+\begin{proof}
+Boundary normals determine the three axes. The linear-part map embeds the symmetry group in $\B$ by Proposition~\ref{unique}. An element of order three would rotate about a body diagonal direction. Its axis contains a point off every grid plane, fixing the tile containing that interior point. This contradicts the order-two stabilizer of a marked chair. Cauchy's theorem and Lagrange's theorem now give a bound of sixteen, or eight for the proper subgroup. All eight sign changes and their products with $J$ preserve the binary seed. Equivariance propagates them to its limit.
+
+After erasure the entire group $\B$ preserves the seed. In each doubled occupied cell the outer child has its hole toward the parent center, and the core fills these holes. This subdivision depends only on the unmarked footprint. Hence all 48 symmetries persist.
+\end{proof}
+\noindent Sections~\ref{flat}--\ref{repro} remove the registration hypothesis in Theorem~\ref{binary}. The geometric proofs below recover their grids independently.
+
+\topic{A periodic set with controlled translates}
+\noindent Fix $q>1$ coprime to $210$. Put $r=(q-1)/2$, $D=6q$ and $p=qD=6q^2$. In particular $q\ge11$. Proposition~\ref{lower} explains the lower limit. We first define the region $U$ to be occupied by one network. Index unit cubes by their lower corners $x\in\Z^3$. Uniquely write
+\begin{equation}\label{coor}
+ x=Dk+q(b-3\one)+u,\quad k\in\Z^3,\quad
+ b\in\{0,\ldots,5\}^3,\quad u\in\{0,\ldots,q-1\}^3 .
+\end{equation}
+Here $k$ labels a cell of side $D$, $b$ one of its 216 blocks, and $u$ a unit cube in that block. For each block fix a vector $w_b$ and a mode as specified next. Occupancy is given by a single congruence in $k$.
+
+\partitle{Why use two scales}For fixed $b,u$, the cell index $k$ decides which network owns a unit cube. The smaller block pattern aligns the coordinate systems of different networks. A cut at a given residue must stay connected as that residue changes, which motivates the sheets used below.
+
+\sec{A periodic region defined by congruences}\label{nodes}
+\noindent Set $s_i(b)=1$ if $b_i\ge3$ and $-1$ otherwise. The table lists orbit representatives. A star means $w_b=s(b)$, and a bar negates a digit.
+\begin{center}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l*{11}{c}@{}}
+\toprule
+$b$&000&001&002&011&012&013&022&111&112&122&222\\\midrule
+Mode&O&$x$&$x$&$z$&$z$&$y$&F&O&$z$&$y$&O\\
+$w_b$&$*$&001&001&011&$*$&$01\bar1$&$*$&$*$&$*$&$*$&$*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For $R\in\G$ send $2b-5\one$ to $2b'-5\one=R(2b-5\one)$, carry $w_b$ to $Rw_b$, and carry any axis mode to the corresponding unsigned axis. This gives a consistent table. The magnitudes of the centered coordinates belong to $\{1,3,5\}$. All-equal triples have cyclic stabilizer and use O with $w_b=s(b)$. Triples with just two equal magnitudes have trivial proper stabilizer, as do the two orbits with all magnitudes distinct. The sizes sum to $3\cdot8+8\cdot24=216$.
+
+Use the closed unit cube at $x$ in $U$ exactly when
+\begin{equation}\label{mask}
+ w_b\cdot k\equiv f_b(u)\pmod q,\qquad
+ f_b(u)=
+ \begin{cases}
+ 0&\text{mode O},\\
+ r&\text{mode F},\\
+ u_i&\text{axis }i,\ s_i(b)=1,\\
+ q-1-u_i&\text{axis }i,\ s_i(b)=-1.
+ \end{cases}
+\end{equation}
+Thus O and F are full or empty, and an axis mode gives a one-cube-thick square sheet. Proper cube rotations preserve $U$, since reversal of an axis exchanges $u_i$ with $q-1-u_i$ and reverses its sign test. The set is $p\Z^3$-periodic. Its \emph{node} is the union for $k\in[-r,r]^3\cap\Z^3$ in \eqref{coor}. It occupies $p^3/q$ cubes in $[-p/2,p/2]^3$ since each $w_b$ has a unit entry and exactly $q^2$ values of $k$ work for any $(b,u)$.
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccc}
+\input{figures/section0.tex}&\input{figures/section12.tex}&\input{figures/section29.tex}\\
+\small $z=1/2$ &\small $z=25/2$ &\small $z=59/2$
+\end{tabular}
+\end{center}
+\leg{\textbf{Figure 2.} Exact sections of $U$ inside the central $66^3$ cell for $q=11$. Dark regions are occupied. Each grid square is one $11\times11$ block section. A sheet seen edge-on makes a thin line.}
+\noindent The forms $w_b$ up to sign are precisely the 13 classes
+$\W=(\{-1,0,1\}^3\setminus\{0\})/\{\pm1\}$.
+We may take either sign when testing equality of projections.
+
+\sec{Connectivity and surface features}\label{ports}
+\begin{lem}\label{netgraph}
+The node is face-connected. It contains a solid central cube of side $2q$ and, at the center of every face of its box, a solid $2q\times2q$ pad of depth $q$. The interior of $U$ is connected.
+\end{lem}
+\begin{proof}
+Within one cell take the graph on the 168 sheet blocks. Across a block face normal to $e_j$ join two sheets if both axes differ from $j$ and either their axes differ from one another or their common axis $i$ has equal $s_i(b)w_b$ on both sides. Perpendicular strips meet across one square. Parallel strips coincide along $q$ squares because $s_i$ is unchanged there.
+
+Here are the finite graph checks. Generate the 216 entries as above, scan the six adjacent positions of each, and traverse these edges from block 001. All 168 sheets are reached. For a nonsheet block count internal sheet neighbors with axis transverse to the shared normal. The counts are two for 24 blocks and three for 24 blocks. Such a neighbor joins any full block. Across each cell boundary there are twelve perpendicular sheet pairs with both axes transverse to the normal. Each pair meets across one square for every $k$. This connects all cells both within a node and throughout $U$. Face paths give paths in the interior.
+
+At $k=0$ the eight blocks $b\in\{2,3\}^3$ are full O blocks. At $k=rn$ take the extremal block index in direction $n$ and the two transverse indices in $\{2,3\}$. The four blocks are F with $w_b\cdot k=r$. They give the claimed pad.
+\end{proof}
+
+\topic{The polycube $Q_q$}
+\noindent Place one node centered at $(p/2)v$ for each $v\in V$. At every exposed panel $(v,n)$ use the depth $h$ and tangent vector $\beta$ of Section~\ref{rule}. Put
+\begin{equation}\label{transfer}
+ m=(p/2)(v+n),\qquad d_j=\tfrac12\big(\beta+(2j-1)n\big),\quad 1\le j\le h.
+\end{equation}
+Move the cube with center $m-d_j$ to $m+d_j$. The resulting cut and projection are called the socket and peg of that port. All 32 removals and 32 additions are distinct. Indeed, each uses one of the two diagonally opposite columns at a pad center, and distinct pads are separated by at least $p/2$ in some coordinate. Projections enter an empty neighboring node box.
+
+Each affected F block loses at most two end cubes of one corner column. Its inner layer remains intact, every surviving column connects to that layer, and any transverse sheet join retains at least $q-2$ squares. Internal pads and the central cube are untouched. The seven nodes join through their internal pads. Each peg attaches at an intact face. This proves face connectivity and gives
+\[
+                        \vol Q_q=7p^3/q=1512q^5.
+\]
+
+
+\begin{center}
+\input{figures/port.tex}
+\end{center}
+\leg{\textbf{Figure 3.} Schematic of a depth-two exchange. The two diagonal columns are shown side by side with extra space for clarity. The dashed line denotes the original pad plane.}
+
+\sec{How a socket forces a neighbor}\label{sockets}
+\topic{Intrinsic geometry}
+\noindent The planar boundary patches determine three perpendicular axes. The bounding box in these axes is $[-p-2,p+2]^3$ by the depth-two entries in the six extreme directions. Its center and unit spacing recover the cubical subdivision. Within the tile, define degree by counting face-adjacent unit cubes. Every sheet cube has degree at least two within its sheet. A cube in a full block loses at most one face neighbor through a cut, leaving at least two. Only the 24 peg tips have degree one.
+
+The unique neighbor of a tip determines its inward direction. Rounding the tip center to the nearest point of $(p/2)\Z^3$ in box-centered coordinates recovers $m$. The displacement recovers $h,\beta$, and then $v=2m/p-n$. Thus any symmetry must preserve the full panel table, which has trivial stabilizer. All node centers and ports are intrinsic to the copy.
+
+\topic{The boundary is singular}
+\noindent Relative to $(-p,-p,-p)$ inspect the four lower corners
+\[
+ (3q-1+i,\ q-1+j,\ 2q+r+1),\qquad i,j\in\{0,1\}.
+\]
+In order $00,10,01,11$ these have block indices $202,302,212,312$ in the all-negative node at $k=(-r,-r,-r)$. Their modes are F, F, $z$, $x$. The left sides of \eqref{mask} reduce to $r-1,r,r-1,r$, respectively, and the right sides to $r,r,r-1,0$. They are away from the edits. Precisely two opposite quadrants along the common edge are occupied. Four boundary sheets meet there. This proves the assertion about topology in Section~1.
+
+\begin{lem}[Cavity lemma, Elliott {\cite[Lemma 11]{ell}}]\label{cavity}
+If one tile occupies seven octants locally at a lattice vertex, the remaining incident unit cube is filled exactly by a unit cube of another copy. The two copies have the same unit grid.
+\end{lem}
+\begin{proof}
+Copies are locally finite since each contains a ball of fixed positive radius and has bounded diameter. A sequence approaching the vertex through the missing octant therefore has a subsequence in one other closed unit cube. Its interior tangent cone must fit in the closed octant. The solid angle of a cube there is at least $\pi/2$, with equality only at a vertex. Thus the cones coincide, fixing the axes, vertex and entire unit cube.
+\end{proof}
+\noindent All polycubes used here are closures of their interiors with negligible boundaries. Local finiteness makes the union closed. In particular an almost-everywhere tiling in the sense of \cite{cg} also covers every point.
+
+\topic{Application}
+\noindent At the bottom cell of each socket the five neighbors other than the outward one are present. At every back vertex the other seven octants belong to the pad. Lemma~\ref{cavity} fills the cell. Its donor cube can have only one face neighbor in its own tile, necessarily on the outward side. Connectivity gives that neighbor. The donor cube is a tip of normal $-n$.
+
+\sec{The networks in an arbitrary tiling}\label{networks}
+\begin{lem}\label{back}
+Every socket and its donor belong to a reciprocally matched pair of ports. The two node centers differ by $pn$, and the full rule holds.
+\end{lem}
+\begin{proof}
+Let $x,y$ denote receiver and donor node centers, $h,k$ the depths, and $\tau,\tau^{\prime}$ their placed tangent vectors divided by two. Equate the center of the donor tip with the socket bottom in \eqref{transfer}. This gives
+\[
+        y-x=pn+e,\qquad e=(k-h)n-\tau-\tau^{\prime},\qquad \|e\|_\infty\le1.
+\]
+The donor's socket on that port must also be filled. Its donor node $x'$ satisfies $x'-y=-pn+e'$ with $\|e'\|_\infty\le1$. All three copies have the same axes by Lemma~\ref{cavity}. The centers $x,x'$ are at most two apart in maximum norm. Distinct tiles there would overlap in their intact central cubes of side $2q$. Distinct nodes of one tile are at least $p$ apart. Hence $x'=x$.
+
+The returning port has normal $n$, so it is the original port at that node. The return formula now gives $e'=(h-k)(-n)-\tau^{\prime}-\tau=e$. Adding the two equations yields $2e=0$. Resolving normal and tangent components proves $h=k$ and $\tau=-\tau^{\prime}$.
+\end{proof}
+
+\topic{An intrinsic partition}
+\noindent Connect the seven nodes within each tile along their internal joins and connect reciprocal ports across tiles. A network is a connected component of this graph. Other contacts do not define edges. From each node there is a step of length $p$ in all six axial directions. Coincident nodes are impossible by the central cubes. Propagating the steps in a component shows that its nodes occupy precisely one translate of a rotated $p\Z^3$, once each.
+
+Replace the nodes by logical unit cubes after rescaling by $p$. This partitions the logical grid into chairs obeying the full rule, by Lemma~\ref{back}. Lemma~\ref{census} makes the relative frames proper throughout each network. Choose the axes of a tile and the origin at a node. The bare nodes then occupy exactly $U$, by proper invariance and periodicity. Each transfer in \eqref{transfer} is canceled by the corresponding removal at the opposite port. Thus the actual network occupies that same region, including its boundary by regular closure.
+
+\topic{Number and periods}
+\noindent Every network has density $1/q$ in large balls, by the bounded period boxes and a boundary error of order the surface area. Any $q+1$ would have total density greater than one, so there are finitely many. Since they cover space with disjoint interiors, there are exactly $q$. A translation symmetry permutes these intrinsic networks. Some positive power preserves each and hence preserves its logical partition. Proposition~\ref{unique} excludes a nonzero translation. We have used no relation between the axes of different networks.
+
+\begin{center}
+\input{figures/networks.tex}
+\end{center}
+\leg{\textbf{Figure 4.} One, two, five and all eleven networks in the central cell at $z=25/2$ in \eqref{translates}. Each color indicates one network. The first view repeats the middle section in Figure~2.}
+
+\sec{Existence and alignment of the networks}\label{alignment}
+\topic{Existence}
+\noindent Put $a=(1,2,4)$. For every $w\in\W$, the absolute value of $w\cdot a$ lies between 1 and 7. All these integers are units modulo $q$. Thus
+\begin{equation}\label{translates}
+                U+Dja,\qquad j=0,\ldots,q-1,
+\end{equation}
+partition space up to boundaries. Indeed, for a fixed cube in \eqref{coor} membership in translate $j$ replaces $k$ by $k-ja$ and leaves $b,u$ unchanged. Exactly one $j$ solves \eqref{mask}. Klarner's powers of two serve a related purpose in the modular queens problem \cite{queens}. The same numerical condition on $q$ occurs there for $q^2$ points avoiding attack directions. Here we test $q$ points by linear forms.
+
+Realize the full-rule seed tiling of Section~\ref{reg} on the node lattice $p\Z^3$ by sending a logical point $x$ to $px+(p/2)\one$. The placed node centers are exactly the lattice, and the proper frames and reciprocal exchanges give a tiling of $U$ by copies of $Q_q$. Translate this network as in \eqref{translates}. There is no intrusion into another region, since every addition fills a removal within the same region. This proves existence.
+
+\begin{lem}\label{axes}
+If finitely many rigid images of $U$ tile space with disjoint interiors, all have the same three unsigned axes.
+\end{lem}
+\begin{proof}
+Let $n$ be an axis of one region $A$. Consider lines parallel to $n$ through $\Int A$. Discard the transverse projections of all cubie edges and of faces parallel to the line, a countable union of null sets. Whenever a remaining line exits $A$, it crosses a face interior perpendicular to $n$. The region it enters has a coplanar face there, since the two local half-spaces must be complementary. It too has $n$ as an axis. Continue along the line in both directions. A line that remains in a region needs no further crossing. Local finiteness suffices on every bounded segment. By Fubini, almost every point of the open set $\Int A+\R n$ belongs to a region with axis $n$.
+
+Suppose a second region $A'$ has an axis $m$ neither parallel nor orthogonal to $n$. The interiors of both regions project onto the whole line in direction $n\times m$. Indeed each projection is connected by Lemma~\ref{netgraph} and unbounded in both directions by full-rank periodicity. Choose interior points with the same projection. The lines through them parallel to $n$ and $m$ intersect. Thus the two open sets $\Int A+\R n$ and $\Int A'+\R m$ overlap in positive volume. Almost every point of the overlap belongs to a unique region, which would have both oblique axes. This is impossible. All axes must therefore agree up to permutation and sign.
+\end{proof}
+\noindent Normalize the first network to $U$ with a node at zero. Each other network now has region $\varepsilon U+t$ and node set $t+p\Z^3$, with $\varepsilon\in\{1,-1\}$ and initially real $t$. This uses invariance under $\G$ and the fact that inversion times a proper frame represents every improper frame.
+
+
+\sec{How disjointness determines the offsets}\label{offset}
+\noindent On the interior of each ambient block of side $q$ in \eqref{coor} assign the label $\ell(b)=\{w_b,-w_b\}$. Include blocks in which $U$ has no material. Transport the field with $U$ when comparing it with $\varepsilon U+t$. Labels are an auxiliary function, invisible on the physical piece.
+
+\begin{lem}\label{field}
+If $U$ and $\varepsilon U+t$ have disjoint interiors, then $\varepsilon=1$ and $t\in D\Z^3$.
+\end{lem}
+\begin{proof}
+Their fields agree almost everywhere. Otherwise take two blocks of different labels with positive-volume overlap, and within them two ambient unit cubes with open overlap. Move the overlap by $Dz$ for $z\in\Z^3$. In the two local frames the large-cell indices change by $z$ and $\varepsilon z$ while the respective block and within-block indices stay fixed. By \eqref{mask}, simultaneous occupancy is equivalent to two congruences in $z$ with rows $w_b,\varepsilon w_{b'}$ and fixed right sides. Distinct labels give nonparallel rows, so a two-column minor is nonzero. Its value is $\pm1$ or $\pm2$, hence invertible modulo the odd integer $q$. Set the remaining variable to zero and solve for the other two. This produces intersecting occupied interiors, a contradiction valid even for nonintegral $t$.
+
+The label of $e_1$ occurs exactly for
+\[
+                  b\in\{1,2,3,4\}\times\{0,5\}\times\{0,5\},
+\]
+by the 001 and 002 orbits. Modulo $D$ in each coordinate the corresponding set, up to boundaries, is
+\[
+                (-2q,2q)\times(2q,4q)\times(2q,4q).
+\]
+This product is centrally symmetric on the torus. Its only translation period there is zero, because each factor is a single proper interval on the circle. More explicitly, integrate the indicator over the other two factors' ambient circles to obtain a positive multiple of each interval indicator. Almost-everywhere equality forces those intervals to coincide. Consequently $t\in D\Z^3$ for either sign.
+
+Inversion now sends block $012$ to $543$ modulo the cell. Their labels are represented by $(-1,-1,-1)$ and $(0,-1,-1)$ respectively, the latter from $013$ by negating the first two axes. They differ, ruling out inversion.
+\end{proof}
+
+\topic{Thirteen injective projections}
+\noindent We may therefore write the node lattices as $Dd+p\Z^3$ for a set $S$ of $q$ distinct residues $d\in(\Z/q\Z)^3$ containing zero. For each $w\in\W$ the map
+\begin{equation}\label{projection}
+                       S\longrightarrow \Z/q\Z,\qquad d\longmapsto w\cdot d
+\end{equation}
+is injective. Indeed if two images agree, take a block with that label and any local unit index. The two membership congruences in $k$ coincide and have a solution, forcing an overlap. Conversely these injections imply disjointness and exact coverage on unit interiors, since each projection is then bijective. Finally, the node centers belong to $D\Z^3$ and $p/2$ is integral. The axes agree, so all copies share the same physical unit grid.
+
+\clearpage
+\topic{How much freedom remains?}
+\noindent The preceding argument determines precisely when independent chair tilings can occupy the same space. We use registered binary tilings with cell centers in $\Z^3+\one/2$ and choose their proper representatives.
+
+\begin{prop}\label{independent}
+After normalization as in Section~\ref{alignment}, a tiling by $Q_q$ is specified by a set $S$ of $q$ offsets containing zero and satisfying \eqref{projection}, together with an independently chosen registered binary chair tiling on each node lattice. Every such choice works.
+\end{prop}
+\begin{proof}
+For each $d\in S$ choose an integer representative and send the logical point $x$ to
+\[
+                    Dd+px+(p/2)\one .
+\]
+This puts the cell centers on $Dd+p\Z^3$. By Section~\ref{hier} all contacts of the chosen proper poses satisfy the full rule, including both exceptional contacts. Thus the transfers cancel in pairs within this network. Its union stays exactly $Dd+U$, independently of the choice of chair tiling. The bijections \eqref{projection} give a tiling by these regions. The copies in one region can therefore be changed without changing a single copy in another.
+
+Conversely, Sections~\ref{networks}--\ref{offset} recover the node lattices and their grouping into full-rule chairs from the physical tiles. Forgetting the tangent data recovers the binary tilings. The choices are inverse once the coordinates, the origin network and the integer representatives are fixed.
+\end{proof}
+
+\topic{Why the example starts at eleven}
+\noindent One can ask about the projection condition independently of the geometry. In the example $d=j(1,2,4)$ modulo 11, every projection multiplies $j$ by a unit. Four of the thirteen permutations are shown below.
+\begin{center}\small
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+$j$&0&1&2&3&4&5&6&7&8&9&10\\\midrule
+$x$&0&1&2&3&4&5&6&7&8&9&10\\
+$y$&0&2&4&6&8&10&1&3&5&7&9\\
+$x+y$&0&3&6&9&1&4&7&10&2&5&8\\
+$x+y+z$&0&7&3&10&6&2&9&5&1&8&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{prop}\label{lower}
+For any integer $q>1$, the thirteen injections \eqref{projection} on $q$ points require $q\ge11$. For offsets $ja$ with $0\le j<q$, some $a$ works exactly when $\gcd(q,210)=1$.
+\end{prop}
+\begin{proof}
+Take the difference of two offsets. The eight subset sums of its three coordinates are distinct modulo $q$. A collision would annihilate a nonzero form with coefficients in $\{-1,0,1\}$. Hence $q\ge8$.
+
+Write $T_j=\sum_{i=0}^{q-1} i^j$. Each of $x,y,x+y,x-y$ lists all residues on $S$. Summing $x+y$ gives $T_1\equiv 2T_1\pmod q$, so $q$ is odd. Summing $(x+y)^2+(x-y)^2$ gives $2T_2\equiv4T_2\pmod q$. Thus $q$ divides $2T_2=q(q-1)(2q-1)/3$, excluding $3\mid q$. The first remaining value is 11.
+
+For cyclic offsets each $w\cdot a$ must be a unit. The eight subset sums of the coordinates of $a$ must then be distinct modulo each prime divisor of $q$, so each such prime exceeds seven. The converse follows from Section~\ref{alignment}.
+\end{proof}
+\noindent This bound concerns the thirteen projections. It gives no volume bound for arbitrary monotiles.
+
+\sec{Why every symmetry is trivial}\label{asym}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The frame of each copy is intrinsic. The full-rule test fixes the handedness within a network, and Lemma~\ref{field} fixes it between networks. Thus any symmetry is $g(x)=Rx+s$ for $R\in\G$. It permutes the node lattices. In particular $s$, the image of a node at zero, belongs to $D\Z^3$. The induced permutation on $S$ is
+\[
+                        d\longmapsto Rd+s/D\pmod q.
+\]
+Translations have already been excluded in Section~\ref{networks}. Suppose $R\ne I$ has order $m$. Then $g^m$ is a translation symmetry and hence the identity. In real coordinates,
+\[
+                           \sum_{i=0}^{m-1}R^i s=0.
+\]
+Every nonidentity proper cube rotation fixes an axis represented by a vector $w\in\W$. The possibilities are a face axis, an edge axis and a body diagonal, giving $9,6,8$ rotations respectively. Taking the scalar product with $w$ yields $m\,w\cdot s=0$ in $\R$. Therefore $w\cdot s=0$.
+
+Since $R^tw=w$ and $w\cdot s=0$, we have
+\[w\cdot(Rd+s/D)=(R^tw)\cdot d+w\cdot s/D=w\cdot d\pmod q.\]
+Thus $g$ preserves the projection \eqref{projection} for this particular $w$. Injectivity forces it to fix \emph{every} offset separately. Subtract two distinct fixed offsets to obtain $\delta\ne0$ with $R\delta=\delta\bmod q$. The coordinate forms and the forms $e_i\pm e_j$ show that each coordinate of $\delta$ is nonzero and no two agree up to sign. A signed permutation fixing $\delta$ must leave every coordinate in place, with positive sign because $q$ is odd. This forces $R=I$, a contradiction. Together with existence and registration, this proves the theorem.
+\end{proof}
+
+\topic{A group consequence}
+\noindent Write $\Gamma=\Z^3\rtimes\B$ with the usual action on $\Z^3$. Let $\Lambda$ be the lower corners of the cubes of $Q_q$ and set $F=\Lambda\times\B\subset\Gamma$.
+\begin{cor}\label{group}
+The finite set $F$ tiles $\Gamma$ by left translates. For every $T\subset\Gamma$ with $\Gamma=\bigsqcup_{t\in T}tF$, the left stabilizer $\{g\in\Gamma:gT=T\}$ is trivial.
+\end{cor}
+\begin{proof}
+Since $(s,R)F=(s+R\Lambda)\times\B$, such a factorization partitions $\Z^3$ by the sets $s+R\Lambda$. Taking their points as centers of unit cubes yields a tiling by copies of $Q_q-\one/2$. Conversely, shift the registered tiling of Section~\ref{alignment} by $-\one/2$. Its cube centers are integral. The images of $\Lambda$ therefore have integral translation parts, giving a factorization. Every left stabilizer acts by isometries preserving the corresponding tiling, and the action is faithful. Apply Theorem~\ref{main}.
+\end{proof}
+\noindent This is an instance of the passage from geometry to groups in \cite{cg}. It makes no assertion about a single translational tile of $\Z^3$.
+
+\sec{A ball with 56 cubes}\label{ball}
+\noindent We now use a different geometry for the binary rule. Take all cubes with lower corners $x\in\{0,1,2,3\}^3$ having $\min_i x_i<2$. Make the following changes, in the same coordinates.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Remove&$(0,1,0)$&$(0,3,1)$&$(0,3,2)$&$(1,0,3)$\\
+&$(2,0,3)$&$(3,1,0)$&$(3,2,0)$&$(3,2,1)$\\\midrule
+Add&$(-1,2,3)$&$(0,1,4)$&$(1,0,-1)$&$(1,4,0)$\\
+&$(2,3,-1)$&$(2,3,2)$&$(3,-1,2)$&$(4,0,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent Call the result $P$. The coordinates in the following figure are sufficient to reconstruct it.
+\begin{center}
+\input{figures/slices.tex}
+\end{center}
+\leg{\textbf{Figure 5.} Horizontal sections indexed by lower $z$ coordinate. Each grid runs from $-1$ to $4$ in both $x$ (right) and $y$ (up). Teal and ochre squares are present. Ochre shows additions and crosses mark removals.}
+\topic{Topology and frame}
+\noindent The cubical face graph of occupied cubes is connected. Listing the exposed unit squares gives 136 vertices, 268 edges and 134 faces. The boundary graph is connected, each edge belongs to two squares, and at each vertex the graph joining incident edges by incident square corners is one cycle. Thus the boundary is an embedded closed surface with Euler characteristic two. Surface classification and the polyhedral Sch\"onflies theorem in dimension three give a three-ball. Boundary normals and the tight box recover the axes and center $(2,2,2)$. Only the identity among the 48 box symmetries preserves the cube list.
+
+\topic{Realizing a binary tiling}
+\noindent Call the side-two cubes of the starting chair \emph{blocks} in Sections~\ref{ball}--\ref{fill}. For each $h=2$ panel put $m=2\one+v+n$. Move the cube centered at $m-(\beta+n)/2$ to $m+(\beta+n)/2$. This gives precisely the displayed edits. No move is indexed by an $h=1$ panel.
+
+In any registered binary tiling use proper representatives and double the unit pitch. On every contact in $L$ the marked panels coincide and their transported $\beta$ are opposite, as are their normals. Every moved cube therefore fills the corresponding removal, in both directions. The removed cubes on each tile are distinct. This pairs all changes bijectively, including at corners adjacent to other panels. Consequently there are no overlaps or gaps. Section~\ref{reg} proves existence. What remains is to exclude off-grid tilings and unintended contacts.
+
+\sec{Recognition of the 56-cube ball}\label{fill}
+\noindent Use the box center as origin, with translations in small-cube units. The set of doubled cube centers is $X=\{2x-3\one:x\text{ is a listed lower corner of }P\}$, using all retained and added cubes. A pose $(R,c)$ sends $X$ to $RX+2c$. At nine vertices seven incident cubes are present. The seven distinct cells demanded by Lemma~\ref{cavity} have lower corners, in the original coordinates,
+\[
+ (0,1,0),\, (0,3,1),\, (0,3,2),\, (1,0,3),\, (2,0,3),\, (2,2,2),\, (3,1,0).
+\]
+Join two tiles if either fills such a demand of the other. Within a component of these edges a common small grid is automatic.
+
+\begin{lem}\label{stars}
+In each component all tiles have proper frames and even center displacements relative to any root. The restored blocks in that component cover the entire 22-cell logical ring around the root. Every resulting root contact, in block units, belongs to $L$.
+\end{lem}
+\begin{proof}
+We specify a finite elimination procedure. For each demanded doubled center $y$ take every $R\in\B,x\in X$ and put $c=(y-Rx)/2$. Retain $(R,c)$ if its cube set is disjoint from $X$. This gives 645 poses. Adjoining inverses gives a fixed set $B_0$ of 1,033. Every filling pair, seen from either end, belongs to $B_0$.
+
+At any pass let $A\subseteq B_0$ contain all such realizable pairs. Two distinct poses are compatible if disjoint and if their relative pose, \emph{when in $B_0$}, belongs to $A$. Poses outside $B_0$ are tested for disjointness alone. Indeed a relative pose in $B_0$ necessarily fills a demand in at least one direction. For a seed of known tiles list the demands of all seed members, skipping already covered cells. For each remaining cell form its list of possible owners by transporting the original choices in $A$ to the corresponding seed frame and requiring compatibility with the seed. Intersect lists whenever seed members demand the same cell.
+
+For each $g\in A$ use the root and $g$ as seed. Delete an owner option if some other list has neither that same owner nor a compatible owner. Repeat to stability. Reject the pair if a list empties. All deletions are necessary because an actual completion supplies simultaneous witnesses. Updating $A$ in simultaneous passes, starting at $B_0$, gives
+\[
+                 1033\ \longrightarrow\ 237\ \longrightarrow\ 76\
+                 \longrightarrow\ 33\ \longrightarrow\ 33 .
+\]
+For the root alone, perform exact cover with these last choices. Branch on any remaining demand, insert a compatible owner and remove every demand it covers. The 225 covers all have seven owners. Require that all outstanding demands of the root and these owners together admit an exact cover by the same procedure. The added witnesses create no further demands in this test. Exactly 21 root neighborhoods survive. Their 30 directed poses, 32 after adjoining inverses, are all proper with even translations. Call that inverse-closed set $H_*$.
+
+\clearpage
+\topic{Completion within a single component}
+\noindent In a component all tile frames are now proper relative to the root and all box centers are on the same even grid. Restoring the seven blocks of each tile cannot produce overlapping logical cells. Each restored block still had at least six of its eight cubes before restoration, and two sets of six in the same block would intersect.
+
+For each of the 21 surviving neighborhoods start with its root and seven owners. At a specified tile of the patch, place each of the 21 neighborhoods in its frame. Keep a choice if all existing and new poses are either identical or pairwise compatible across the two patches, using $H_*$ as the allowed set inside $B_0$. The real continuation must occur in the list. The following rules give a bounded test. All centers in this table are relative to the initial root, in small units. Put $R_* =(-1,-2,3)$ in the signed row notation.
+\begin{center}
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Cases & Initial test & Continue at & Additional forced pose\\\midrule
+13 & $(0,0,-4)$ present & none & none needed\\
+7 & otherwise, $(0,0,4)$ present & $(-4,0,0)$, then $(-4,0,-4)$ & $(R_*,(0,0,-4))$\\
+1 & neither & $(-2,2,-2)$ & $(R_*,(2,2,-2))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In the middle row the first continuation always supplies the second center. In each of the last two rows the indicated pose occurs in every compatible continuation through the listed centers. These checks loop over at most $21^2$ choices per initial neighborhood. Each added pose is reached by filling edges and so belongs to the same component.
+
+For each completed list divide all translations by two. The union of the resulting sets $2c+RV$ covers the 22 positions $v+2n$ for exposed panels $(v,n)$ of the root. The root-relative contacts so obtained belong to $L$ of Section~\ref{hier}. These last tests use the restored binary chairs and do not require that arbitrary physical contacts coincide with logical faces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smallth}]
+Apply Lemma~\ref{stars} at every tile in one component. Its restored block set is nonempty and closed under face adjacency, hence is the whole logical grid. All contacts satisfy the binary rule. The exchange argument of Section~\ref{ball} now shows that the component itself fills space. No other component can have interior there.
+
+The recovery commutes with isometries. Every symmetry of this tiling preserves the binary partition, and every copy is in the same hand. Only proper symmetries are possible, since the individual tile has trivial stabilizer. Proposition~\ref{sharp} bounds the order by eight. Conversely the eight proper symmetries of the nested seed respect the proper representatives and hence the transfers, attaining the bound. Existence and ball topology were established in Section~\ref{ball}.
+\end{proof}
+\noindent This argument uses no mechanical assumption. A tiling is a static family of sets, with no prescribed path for assembling it.
+
+\sec{Registration by the colors alone}\label{flat}
+\noindent To complete Theorem~\ref{binary}, let arbitrary isometric copies of the flat marked chair cover space with disjoint interiors. Require color equality almost everywhere on every shared surface of positive area.
+
+\topic{Opposing marked panels coincide}
+\noindent In a plane of a marked panel let $E$ be the union of the closed marked panels facing one way. The opposite union agrees almost everywhere, since away from the locally finite edges each point in a panel interior faces a coplanar panel. Both unions are regular closed, so they agree exactly. On either side, the squares have disjoint relative interiors.
+
+Each marked square has two perpendicular protected edges, meaning their open segments are on $\partial E$ in the plane. Across each lies a blank square of the same tile or a wall where the same tile occupies both sides. Directly from Section~\ref{rule} the adjacent blanks, in order of the eight marked indices, are
+\[
+  (16,9),\ (20,13),\ (22,12),\ (4,7),\
+  (21,17),\ (5,15),\ (9,16),\ (\text{wall},\text{wall}).
+\]
+Within each component of the planar interior of $E$, a generic polygonal path avoids vertices and crosses shared edge segments. Thus all square axes on a given side are parallel up to interchange. Choose a protected edge of a square in this component. Away from the locally finite vertices, each side traces the same boundary segment by a square edge. This aligns the two sets of axes in the component.
+
+Cut by a generic line parallel to one such axis. Each component interval of the cut through the interior is tiled by unit segments on each side. Three consecutive segments are impossible, since the middle square would have neither transverse end protected. Each interval therefore has length one or two, and its subdivision agrees from both sides. Repeating in the other direction identifies both coordinates of the square containing a generic point. Hence the marked squares match whole squares. Every marked contact aligns the complete unit grids of the two tiles.
+
+\topic{Propagation across blank faces}
+\noindent Fix a root grid and consider just the tiles registered to it. Call a cell absent if none of these tiles occupies it. If a cell has at least one occupied face neighbor on each of the three axes, choose the corner incident to those three neighbors. In local coordinates the cell is the positive octant there. By local finiteness some unit cube has interior approaching the corner from this octant. Its convex tangent cone has an interior point in that open octant. If the cone extended outside, a generic segment in its interior from inside to outside would first cross one coordinate plane, entering an occupied face neighbor. Thus it is contained in the octant. The solid-angle argument of Lemma~\ref{cavity} gives a registered cube occupying the cell.
+
+An absent cell must therefore belong to a triple of consecutive absent cells centered on it along some axis. We next use the finite panel rule to show that such triples cannot meet the ring at their middle cell.
+
+\sec{Completing the registered grid}\label{repro}
+\begin{proof}[Completion of the proof of Theorem~\ref{binary}]
+Write $D_0$ for the eight different exterior cells across marked squares of the root. They are present on its grid. Inductively suppose $D_i$ consists of guaranteed cells of the ring, in the frame of any registered chair. For every ring cell outside $D_i$, try the three triples centered on that cell. Skip a triple intersecting the root or $D_i$. Try to cover $D_i$ by the 572 matching registered neighbors of Lemma~\ref{census}, using its recursion and all pairwise constraints. Disallow each candidate that hits the triple either with its own cells or with its own transported $D_i$.
+
+If the triple were absent, the actual registered owners would pass this test. Add to $D_i$ each ring center with no surviving triple. In doubled coordinates the initial pass leaves only
+\[
+                  (-3,-1,\pm1),\qquad(-1,-3,\pm1).
+\]
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$|D_i|$ & Triples tested & Surviving triples & Possible absent centers & $|D_{i+1}|$\\
+\midrule
+8&14&6&4&18\\
+18&4&0&0&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Every ring is therefore filled by registered chairs. Face connectivity fills the entire lattice, leaving no other tiles. Sections~\ref{hier} and \ref{reg} now apply.
+\end{proof}
+
+\topic{Consequences of registration}
+\noindent We can now compare the two geometric constructions without an initial grid hypothesis. In both, recovering the binary chairs is intrinsic once we fix the common hand. This gives two distinct ways to use exactly the same marked tiling space.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Object & Data recovered in a tiling & Sharp order\\\midrule
+Binary chair & One marked hierarchy, with no arrows & 16\\
+Ball $P$ & One hierarchy with a chosen hand & 8\\
+Polycube $Q_q$ & $q$ independent hierarchies and their offsets & 1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent For $P$, placing proper representatives at doubled pitch and restoring each copy's seven blocks are inverse procedures in the chosen hand. A proper symmetry of the binary tiling preserves the representative frames and hence all transfers. Conversely every symmetry of the ball tiling is proper and preserves the recovered binary tiling. The two groups therefore agree after rescaling, when the binary group is restricted to proper symmetries.
+
+For $Q_q$, Proposition~\ref{independent} gives the corresponding construction with several independently chosen tilings. Even choosing a maximally symmetric seed in every network cannot restore a rotation, because the proof in Section~\ref{asym} uses only the geometry of the offsets and the absence of translation periods.
+
+\appendix
+\sec{Which binary tilings occur?}\label{exceptions}
+\noindent The hierarchy alone does not specify every marked contact. Here we show exactly how the two extra poses in Section~\ref{hier} occur. All tilings in the appendices are registered to the chosen grid, as justified by Theorem~\ref{binary}. We record a marked chair by its unique proper representative.
+
+\topic{Equality rules for the prescribed substitution}
+\begin{prop}\label{class}
+Assign each of the 24 panels a label in an arbitrary set. Require equality on every shared square. If the eight children in $K$ are compatible in their displayed frames, the labeling is constant or agrees, up to renaming, with the binary rule. Two labels are necessary and sufficient for aperiodicity in this model.
+\end{prop}
+\begin{proof}
+Of $8\cdot24$ panel occurrences, $4\cdot24$ lie on the doubled boundary. The other 96 give 48 shared squares. Join the two reference indices meeting at each such square. Equality propagates along this graph. The following spanning trees, read directly from $K$, certify connectivity on $M$ and on its complement, respectively.
+\[
+\begin{array}{@{}rl@{}}
+ M: & (3,24),(6,8),(6,14),(6,24),(10,24),(18,24),(23,24),\\[2pt]
+ M^c: & (1,11),(2,19),(4,19),(5,11),(7,11),(9,19),(11,12),(11,16),\\
+      & (11,20),(11,21),(12,13),(12,22),(13,19),(15,19),(17,19).
+\end{array}
+\]
+The binary rule holds inside $K$, so no edge joins the two trees. This proves the classification. The periodic one-color example in Section~\ref{reg} and Theorem~\ref{binary} prove the last assertion.
+\end{proof}
+\noindent The specified frames matter. The statement imposes no uniqueness claim on rules admitting a differently framed subdivision of the same unmarked chair.
+
+\topic{Exceptional contacts}
+\noindent Denote the two contacts of $L\setminus C$ in the order printed in Section~\ref{hier} by $a_x,a_y$. Call the point $\kappa(R,c)=c-R\one$ the far corner of a chair, opposite its hole. Number the children $0,\ldots,6$ by increasing lexicographic displacement $d\in V$, and number the core 7. In particular child 0 has $(H,d)=(I,-\one)$.
+
+\begin{thm}\label{extra}
+With the axes fixed, exactly six translation classes of binary tilings have a contact outside $C$. In each, four exceptional pairs share a single far corner, two of type $a_x$ and two of type $a_y$. All six have the same unmarked partition up to translation.
+\end{thm}
+
+\partitle{The local test}Each exceptional pose is its own inverse, and the far corners of the two chairs agree. Neither pose is a sibling contact. For each $a=(R,c)\in L$ test the 64 ordered child pairs across its seam. When the children touch, their contact is
+\[
+       \big(H_i^t R H_j,\ H_i^t(2c+Rd_j-d_i)\big).
+\]
+An exceptional result occurs exactly for $a\in\{a_x,a_y\}$ and $i=j=0$, and it is then $a$ itself. The far corner of child 0 is twice the parent's far corner before a common shift. Thus an exceptional contact persists under composition at every level.
+
+\clearpage
+\topic{Nine outward junctions}
+\noindent At a vertex $v$, place a chair at each center $v+d$ for $d\in\{-1,1\}^3$ with $R\one=d$. Its hole points away from $v$. In each octant, sort the three proper choices of $R$ by the lexicographic order of their unsigned row triples and number them $0,1,2$. List octants in lexicographic order, negative sign first. Testing the twelve adjacent pairs of octants for each of the $3^8$ words gives the following complete list. The plane is given relative to $v$.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Exceptional pairs & \multicolumn{3}{c}{Legal junction words}\\\midrule
+None & \code{01101001} & \code{10010110} & \code{22222222}\\
+Four across $x=0$ & \code{01100110} & \code{10011001} & \\
+Four across $y=0$ & \code{10220122} & \code{22012210} & \\
+Four across $z=0$ & \code{02121202} & \code{21202021} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent All twelve contacts of each word lie in $L$. In each exceptional row the four pairs use all eight chairs exactly once, with two pairs of each exceptional type.
+
+\begin{proof}[Proof of Theorem~\ref{extra}]
+Translate a listed junction to the origin. Each chair reappears as its own child 0. The nested iterates are legal since $E(L)=L$, and at level $n$ they cover $[-2^n,2^n]^3$. They therefore give a tiling. The three ordinary words stay ordinary by $E(C)=C$.
+
+Conversely, let $T=T_0$ contain an exceptional pair at $v$. Write $T_n$ for its successive parents and $\Phi_n(x)=2^nx+s_n$ for the map from level $n$ to the original coordinates, including the common shifts of Section~\ref{hier}. The local test gives an exceptional pair in $T_n$ at $v_n=\Phi_n^{-1}(v)\in\Z^3$. Two exceptional corners in $T$ therefore differ by a vector in $2^n\Z^3$ for every $n$, so they agree. At any level no chair can be centered at $v_n$. It would occupy seven of the eight incident cells, two of which already belong to distinct chairs of the exceptional pair.
+
+Fix an octant $d$ and a level $n$. In $T_{n+2}$ the chair owning the cell from $v_{n+2}$ to $v_{n+2}+d$ has its center at a different vertex of that cell from $v_{n+2}$. On expanding once, the doubled cell is the box of an outer child. Its hole lies at the image of the parent's center. Thus the child owns the cell next to $v_{n+1}$ in that octant and is centered at $v_{n+1}+d$. On expanding again, the corresponding outer child is centered at $v_n+d$ with hole at the far vertex $v_n+2d$. This proves the outward junction at every level.
+
+Child 0 retains its parent's frame, so the junction word is constant across levels. Its expansions determine $T$ on arbitrarily large cubes about $v$. All exceptional pairs have this corner and hence occur in this junction. The unique corner distinguishes the six words up to translation. Finally, the unmarked child arrangement depends only on the parent footprint. All nine junctions give the same unmarked partition.
+\end{proof}
+
+\noindent The 24 proper rotations act transitively on the three ordinary words and on the six exceptional words. Applying $Q\in\B$ to each pair $(R,d)$ and replacing an improper $QR$ by $QRJ$ gives stabilizer orders 16 and 8, respectively. By Proposition~\ref{sharp} the unmarked symmetry group consists of the 48 symmetries about the junction. A member preserves the marking exactly when it preserves the junction word, by equivariance. This proves the same orders for the infinite marked tilings.
+
+\sec{Comparison with Flicker's rules}\label{flicker}
+\noindent Let $X_2$ be the space of binary tilings and $X_3$ the space with Flicker's colors \cite{fl}. The allowed pairs in $X_3$ are black--white and blue--blue. Let $X_a$ require in addition that the arrows on both sides of each shared square coincide as vectors in space. In both cases $\pi$ keeps only the indicator of blue. The arrows here are distinct from the port vectors $\beta$, which must oppose each other.
+
+\topic{Panel data for the comparison}
+\noindent We use the panel order of Section~\ref{rule}; B, W, G denote black, white and blue.
+\begin{center}\small
+\setlength{\tabcolsep}{5.4pt}\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}rcc@{\qquad}rcc@{\qquad}rcc@{\qquad}rcc@{}}
+\toprule
+$i$&Color&Arrow&$i$&Color&Arrow&$i$&Color&Arrow&$i$&Color&Arrow\\\midrule
+1&B&\code{0+0}&7&B&\code{00+}&13&W&\code{0-0}&19&B&\code{+00}\\
+2&W&\code{+00}&8&G&\code{+0+}&14&G&\code{0++}&20&B&\code{-00}\\
+3&G&\code{++0}&9&W&\code{+00}&15&W&\code{00+}&21&B&\code{0-0}\\
+4&W&\code{0+0}&10&G&\code{0-{}-}&16&B&\code{0+0}&22&W&\code{-00}\\
+5&B&\code{+00}&11&W&\code{0+0}&17&W&\code{00-}&23&G&\code{-{}-0}\\
+6&G&\code{++0}&12&B&\code{00-}&18&G&\code{-0-}&24&G&\code{++0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thm}\label{lifts}
+The images $\pi(X_a)=\pi(X_3)$ consist of exactly the binary tilings with all contacts in $C$. Each has two lifts in $X_3$, both in $X_a$. The difference $X_2\setminus\pi(X_3)$ consists of the six translation classes of Theorem~\ref{extra}. All three spaces give the same unmarked partitions.
+\end{thm}
+\begin{proof}
+Blue can meet only blue, so projection gives a binary tiling. The two frames of a binary chair differ by right composition with $J$, which the table shows swaps black and white and preserves blue and placed arrows. In proper frames $a_x$ has color pairs BB, BW, WB, GG, and $a_y$ has WW, BW, WB, GG. Switching either side or both leaves a clash.
+
+On each contact of $C$, proper frames pass both tests and at least one square pairs black with white. Hence all proper frames give a lift. Switching one endpoint creates a clash; switching both preserves the tests. Connectivity thus gives exactly two lifts. Theorem~\ref{extra} identifies the difference: its six classes have the same unmarked partition as an ordinary junction tiling.
+\end{proof}
+
+\noindent Consequently no panel-equality labeling compatible with the specified $K$ selects exactly $\pi(X_3)$. Both labelings in Proposition~\ref{class} admit the prescribed frames of all six exceptional classes.
+
+\topic{Kamenetsky's open question: removing unused contacts}
+\noindent Of 2,388 touching poses, 611 pass colors and 44 also pass arrows. Add tags 1, 2, 3 to panels $\{8\},\{14\},\{10,18,23\}$ respectively. Compare tags only when both panels have one. Exactly the 14 poses outside $C$ fail, on one square each. The unordered conflicts are
+\[
+ (8,10), (8,14), (8,18), (8,23), (10,14), (14,18), (14,23),
+\]
+each twice. Since $J$ swaps tags 1 and 2 globally, both lifts survive; all of $C$ occurs inside twice-substituted chairs. This solves Kamenetsky's local contact-exclusion question \cite[\S13, item 4]{kam}. His Appendix~A poses map to ours by $(g,t)\mapsto(UgU^{-1},U(t+g\one-\one))$, where $U(x,y,z)=(z,x,y)$. The 30 occurring and 14 rejected poses agree exactly with his list (\code{classification.py}). Even the rejected poses have all their child seam contacts in $C$.
+
+\sec{Neighborhoods and exact frequencies}\label{frequencies}
+\noindent A shell is recorded in the proper frame of its root. For a shell $s$, form the patch consisting of the children of the root and of all its neighbors. For each child $i$ of the root, take the relative poses of its face neighbors in this patch. Denote this child shell by $D_i(s)$. A child can touch only a sibling or a child of a face neighbor of its parent. Hence this calculation determines the entire shell in a tiling.
+
+\topic{The finite transition table}
+\noindent Of the 145 shells in Section~\ref{shell}, 81 use only poses in $L$. Computing all eight child shells for these 81 inputs gives 18 distinct outputs. All 18 are among the inputs. Use the child order of Appendix~\ref{exceptions}. Name the common core output $Z$, put $B_i=D_i(Z)$ for $0\le i\le6$, put $A_i=D_i(B_0)$ for $1\le i\le6$, and set $A_0=D_0(A_1)$. The remaining outputs $X,Y,H$ contain respectively $a_x$ only, $a_y$ only or both among the exceptional contacts.
+\begin{center}\small
+\begin{tabular}{@{}rllll@{}}
+\toprule
+Inputs & Named inputs in row & Child 0 & Children 1 through 6 & Child 7\\\midrule
+16 & $A_0,\ldots,A_6$ & $A_0$ & $A_1,\ldots,A_6$ & $Z$\\
+16 & $B_0,\ldots,B_6$ & $B_0$ & $A_1,\ldots,A_6$ & $Z$\\
+1 & $Z$ & $B_0$ & $B_1,\ldots,B_6$ & $Z$\\
+16 each & $W$ for $W=X,Y,H$ & $W$ & $A_1,\ldots,A_6$ & $Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}\label{counts}
+Exactly seventeen shells occur. Fifteen occur in every level-three supertile. The other two occur only at exceptional junctions, four times each. Frequencies are proportions among tiles with centers in growing cubes, uniformly in position and tiling. In the order $Z,A_0,B_0,A_i,B_i,X,Y$ for $1\le i\le6$, their individual uniform frequencies are
+\[
+                        \tfrac1{64}(8,6,2,7,1,0,0).
+\]
+\end{prop}
+\begin{proof}
+Composition forces each shell to be an output in the table. Theorem~\ref{extra} excludes $H$ since the four exceptional pairs are disjoint. It gives four endpoints of each type $X,Y$ in each exceptional tiling.
+
+For a root of shell $s$ let $N_n$ count its level-$n$ descendants by their shells in the ambient tiling. Set $e_W=[s=W]$ for $W=X,Y$ and let $\delta$ equal 6 for $Z$, 0 for any $B_j$ and $-1$ otherwise. For $n\ge2$ write $b=8^{n-2}$. The exact counts are
+\[
+\begin{aligned}
+ N_n(Z)&=8b,& N_n(A_i)&=7b,& N_n(B_i)&=b \quad(1\le i\le6),\\
+ N_n(A_0)&=6b-\delta-e_X-e_Y,& N_n(B_0)&=2b+\delta,& N_n(W)&=e_W .
+\end{aligned}
+\]
+Indeed every parent has one core, and only a core produces $B_i$ for $i>0$. Each exceptional type reproduces itself once. For $M_n=\sum_{j=0}^6 N_n(B_j)$ the rows give $M_1=1+\delta$ and $M_{n+1}=M_n+7\cdot8^{n-1}$. Thus $M_n=8^{n-1}+\delta$. Subtraction gives both remaining counts.
+
+All ordinary counts are positive for $n\ge3$. Each differs from its stated frequency times $8^n$ by at most six. In a cube of side $\ell$ with $\ell\gg2^n$, level-$n$ supertiles meeting the boundary lie in a layer of width $O(2^n)$. Counting by volume gives a uniform proportion error at most $6/8^n+O(2^n/\ell)$. Let $\ell$ tend to infinity and then $n$ tend to infinity.
+\end{proof}
+
+\sec{Verification and scope}\label{verify}
+
+\noindent The accompanying source distribution includes the panel and block tables, integer checks, output transcripts, a membership query for $Q_q$ and the 56 lower corners of $P$. From its top directory run \code{python3 anc/checks/run.py} under Python 3.10 or later with assertions enabled. The optional C++ computation is separate.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+File in \code{anc/checks/} & Scope\\\midrule
+\code{tables.py} & Checks the printed inputs in the TeX source against the programs.\\
+\code{verify.py}, \code{axisaudit.py} & Shells, parent transmission, contact closure, sheet graph, block labels and ports. The second uses images of the basis vectors.\\
+\code{crosscheck.py}, \code{solid.py} & Further shell and special-case $q=11$ checks, including offset enumeration which the proof does not need.\\
+\code{family.py}, \code{bridge.py} & Membership queries, explicit seed, protected edges and consistency of the two transfer prescriptions.\\
+\code{register.py}, \code{chair.py} & Registration by color, contact bounds and reversal.\\
+\code{classification.py} & Panel graph, exceptional seams, junctions, color and arrow lifts, the five tags and the comparison with Kamenetsky's table.\\
+\code{frequencies.py} & Runs the classification checks and derives the transitions and neighborhood counts.\\
+\code{verify\_ball56.py} & Boundary links, forced neighborhoods and completion.\\
+\code{independent56.py} & Alternative directed search using lower corners and common consequences of all extensions.\\
+\code{volume.cpp} & Direct voxel check of $Q_{11}$ and the period box of its regions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\topic{Additional checks and limits}
+\noindent The directed search starts from the 645 forward filling poses of $P$ and requires simultaneous completion at both endpoints. It yields $163,67,31$ in successive passes. This differs from the inverse-closed support test in Lemma~\ref{stars}. Both give 225 covers, 21 surviving neighborhoods and 32 contacts after completing the ring. Intersecting all compatible extensions at each known tile fills the ring in zero, one and two rounds for 13, one and seven neighborhoods respectively.
+
+The direct computation for $Q_{11}$ checks a unique owner for each of the $726^3=382{,}657{,}176$ cells in a period box of \eqref{translates}. A face traversal of the edited piece reaches all $243{,}509{,}112$ cubes, exactly 24 of degree one. These are cross-checks on the instance. The uniform proof uses the same 216-block test for all admissible $q$. Neither computation by itself establishes the assertions for arbitrary Euclidean placements or the hierarchy at every scale.
+
+\topic{Reproducing the large example}
+\noindent The optional traversal uses a C++17 compiler, assertions and about 1 GiB of memory. The membership query uses only integer arithmetic and does not store the whole polycube.
+\begin{quote}\small\ttfamily
+g++ -std=c++17 -O3 anc/checks/volume.cpp -o volume\\
+./volume\\
+python3 anc/checks/family.py 11 -693 -716 -698
+\end{quote}
+\noindent The last command returns 1 for the occupied side of the singular edge in Section~\ref{sockets}. Decreasing the first coordinate by one gives 0.
+\clearpage
+\topic{Acknowledgments and use of AI}
+\noindent The binary coloring uses the blue panels from Flicker's published markings and software \cite{fl}.
+
+OpenAI's ChatGPT contributed substantially to the constructions, proofs, computations, literature search, illustrations and writing. Anthropic's Claude drafted portions of the analysis of the two-color chair rule, wrote a separate program to verify that analysis and checked finite claims about the geometric constructions in an earlier draft. These automated reviews do not constitute independent peer review or formal verification.
+
+\begingroup\small
+\begin{thebibliography}{12}\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{cg} T. Coulbois, A. Gajardo, P. Guillon and V. Lutfalla.
+Aperiodic monotiles: From geometry to groups.
+\emph{Theoret. Comput. Sci.} \textbf{1059} (2026), 115555.
+\doi{10.1016/j.tcs.2025.115555}. Question numbering follows \arx{2409.15880v2}. Question 33 is cited as Question 32 in \cite{tsi}.
+\bibitem{ell} J. Elliott. A strongly aperiodic polycube. Zenodo, dataset v1.2, 27 September 2026. \doi{10.5281/zenodo.22997626}. Accompanying note v2.1, 25 September 2026, in particular \S5, Lemma 11, pp.~6--7.
+\bibitem{fl} F. Flicker. Matching rules for a three-dimensional strongly aperiodic monotile. \arx{2609.23783v2} (2026). Software, \href{https://github.com/felixflicker/The_Chair}{The Chair}, \code{enumerate\_figs.py}, tables \code{FACES} and \code{CHILDREN}.
+\bibitem{gs99} C. Goodman-Strauss. An aperiodic pair of tiles in $E^n$ for all $n\ge3$. \emph{European J. Combin.} \textbf{20} (1999), 385--395. \doi{10.1006/eujc.1998.0282}.
+\bibitem{gs} C. Goodman-Strauss. Notes on a strongly aperiodic monotile in $E^3$. \arx{2609.24779v2} (2026).
+\bibitem{gs2} C. Goodman-Strauss. Strongly aperiodic monotiles in each odd prime dimension of $E^n$. \arx{2612.27578v1} (2026), \S2.1.
+\bibitem{queens} Z. Halberstam, M. Lee and C. Schildkraut. Modular $n$-queens in higher dimensions. \arx{2611.14754} (2026), \S2, crediting D. A. Klarner, Queen squares, \emph{J. Recreational Math.} \textbf{12}(3) (1979/80), 177--178.
+\bibitem{hr} B. Hartshorn and T. Romanov. The internal space and boundary growth of the Spectre and Tsiokos's Chair44 tilings. \href{https://ai.vixra.org/abs/2610.0060}{ai.viXra:2610.0060v1} (26 October 2026), \S7.4, Theorem~5 and reference~7 (Romanov's computation).
+\bibitem{kam} D. Kamenetsky. Towards strongly aperiodic monotiles in higher dimensions. \arx{2610.00916v1} (2026), \S13, item~4 and Appendix~A.
+\bibitem{lm} J.-Y. Lee and R. V. Moody. Lattice substitution systems and model sets. \emph{Discrete Comput. Geom.} \textbf{25} (2001), 173--201. \doi{10.1007/s004540010083}.
+\bibitem{net} S. C. Power, I. A. Baburin and D. M. Proserpio. Isotopy classes for 3-periodic net embeddings. \emph{Acta Cryst. A} \textbf{76} (2020), 275--301. \doi{10.1107/S2053273320000625}.
+\bibitem{tsi} I. Tsiokos. A strongly aperiodic monotile in three dimensions. \arx{2609.19214} (2026). Paper v2 on Zenodo, \doi{10.5281/zenodo.22792358}. Software, \href{https://github.com/ioannist/six-birds-tiles}{Chair44 repository}.
+\end{thebibliography}
+\endgroup
+\end{document}

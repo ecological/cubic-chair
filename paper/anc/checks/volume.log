@@ -1,0 +1,11 @@
+Node cubes 34787016. Exactly one owner in all 382657176 period cells.
+All 24 socket bottoms and 32 exchanges passed.
+Nonmanifold boundary edge at (-693,-715,z), -698 < z < -697.
+One face component, 243509112 cubes. Lower corners range from -728 to 727 in each direction.
+degree 0: 0
+degree 1: 24
+degree 2: 2195510
+degree 3: 40025504
+degree 4: 148923234
+degree 5: 21295196
+degree 6: 31069644
