@@ -5,7 +5,7 @@ The tasks below remain open except where the README records a checked component.
 ## Order of work
 
 1. **Checked on the registered grid.** Lemma 1, the unique grouping and aperiodicity in Proposition 1, and existence from the seed are proved. See [Existence](Chair/Existence.lean).
-2. **Finish the registered symmetry argument.** Derive the exact contact lists and the hand and symmetry conclusions of §§5–6.
+2. **Finish the registered symmetry argument.** Complete the common-hand and symmetry arguments of §§5–6.
 3. **Complete Theorem C first.** Prove existence, the sharp symmetry bounds and registration from two colors in Euclidean space. Develop the Euclidean definitions in parallel with the remaining symmetry arguments. The two-color rule must be proved for arbitrary placements.
 4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
 5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
@@ -36,7 +36,9 @@ The tasks below remain open except where the README records a checked component.
 
 ### Next registered targets
 
-Derive the 21 sibling contacts, equality of the ordinary closure with the 30-pose table and the extended closure of size 32. Prove that every registered binary contact lies in the extended list. Verify reflection invariance, and prove that registered full-rule tilings have one hand. Bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Prove the required statements on which unmarked partitions can be realized with which labels.
+[ContactClosure](Chair/ContactClosure.lean) derives the 21 sibling contacts and both closed lists of sizes 30 and 32. [Extension](Chair/Extension.lean) proves that every registered binary contact in proper frames is in the extended list and that the two rules realize the same unmarked grid partitions. The signed-frame stabilizers, conversion to proper binary poses, and reflection of the substitution are also checked.
+
+Prove that all poses in each registered full-rule tiling have a common hand. Verify reflection invariance of the extended contact set. Bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Distinguish the symmetry groups of the marked and erased seed.
 
 ## 3. Remove registration separately in each branch
 

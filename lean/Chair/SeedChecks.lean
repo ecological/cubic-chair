@@ -13,7 +13,7 @@ larger set of candidates consists entirely of ordinary relative poses.
 namespace Chair.Census
 open Chair.Dissection Chair.Contacts Chair.Panels Chair.Rotations
 
-private def near (p q : Pose) : Bool :=
+def near (p q : Pose) : Bool :=
   let w := sub q.d p.d
   let x := w.x.natAbs
   let y := w.y.natAbs
@@ -32,7 +32,7 @@ private theorem small_offset (r : Vec) {v : Vec} (hv : v ∈ V) :
     repeat' first | split | omega
   exact ⟨(one _).1,(one _).2,(one _).1,(one _).2,one _⟩
 
-private theorem near_of_adjacent {p q : Pose} (h : adjacent p q = true) : near p q = true := by
+theorem near_of_adjacent {p q : Pose} (h : adjacent p q = true) : near p q = true := by
   simp only [adjacent, List.any_eq_true, List.contains_iff_mem, cells, List.mem_map] at h
   obtain ⟨_,⟨v,hv,rfl⟩,n,hn,w,hw,e⟩ := h
   have hv' := small_offset p.h hv

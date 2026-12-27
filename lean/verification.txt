@@ -1,8 +1,8 @@
 Verification checkpoint, 27 December 2026
 Lean 4.31.0 on Linux
 
-This update built and replayed the 61 modules in the quick audit, including
-all 39 new modules. The axiom audit reported 257 distinct declarations.
+This update built and replayed the 66 modules in the quick audit, including
+all 44 new modules. The axiom audit reported 282 distinct declarations.
 The only dependencies reported were propext, Classical.choice and Quot.sound.
 No proof uses an admitted goal, a custom axiom or native_decide.
 
@@ -10,7 +10,7 @@ The 23 December checkpoint covered 145 declarations, including the 30
 standalone placement-count declarations omitted by the quick audit.
 The 24 computation modules and their dependencies are unchanged. Only a
 documentation comment changed in their summary module Chair.Census.
-The current full audit lists 287 declarations across 86 proof modules.
+The current full audit lists 312 declarations across 91 proof modules.
 The 25 standalone modules were not rebuilt in the December 27 pass.
 
 Reproduce the build, axiom checks and kernel replay in lean/
@@ -42,6 +42,13 @@ Registered hierarchy and existence
   Chair.Census.registered_binary_aperiodic
     Existence and aperiodicity for the registered binary model.
 
-These results assume a common grid and proper representatives for binary
-chairs. Euclidean registration and the sharp symmetry bounds in Theorem C
-are separate obligations. See PLAN.md.
+Signed frames and contacts
+  Chair.Census.registered_aperiodicity
+    Existence and universal aperiodicity for both rules in all 48 frames.
+  Chair.Census.contact_counts and Chair.Census.contact_closure
+    21 sibling, 30 ordinary, 32 extended. Both lists are closed.
+  Chair.Census.same_partitions
+    The two registered rules realize the same unmarked tile partitions.
+
+These results require a common grid. Euclidean registration and the sharp
+symmetry bounds in Theorem C are separate obligations. See PLAN.md.

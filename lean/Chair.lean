@@ -23,3 +23,5 @@ import Chair.Unique
 import Chair.Improper
 import Chair.PropositionOne
 import Chair.Existence
+import Chair.Extension
+import Chair.Stabilizers

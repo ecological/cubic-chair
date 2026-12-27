@@ -373,3 +373,42 @@ import Chair
 #print axioms Chair.Census.binaryCandidate_sound
 #print axioms Chair.Census.fullWitness_sound
 #print axioms Chair.Census.binaryWitness_sound
+
+/- Signed frames and contact closure -/
+
+/- FrameChoice -/
+#print axioms Chair.Census.proper_frame
+#print axioms Chair.Census.proper_center
+#print axioms Chair.Census.proper_cells
+#print axioms Chair.Census.proper_binary
+
+/- Stabilizers -/
+#print axioms Chair.Census.binary_stabilizer
+#print axioms Chair.Census.full_stabilizer
+#print axioms Chair.Census.reflected_substitution
+#print axioms Chair.Census.proper_representative
+
+/- Signed -/
+#print axioms Chair.Census.GridTiling.normalize_binary
+#print axioms Chair.Census.normalize_partition
+#print axioms Chair.Census.normalize_centers
+#print axioms Chair.Census.GridTiling.signed_no_center_period
+#print axioms Chair.Census.GridTiling.signed_no_period
+#print axioms Chair.Census.GridTiling.forget_vectors
+#print axioms Chair.Census.registered_aperiodicity
+
+/- SeedChecks -/
+#print axioms Chair.Census.near_of_adjacent
+
+/- ContactClosure -/
+#print axioms Chair.Census.retained_seam_closed
+#print axioms Chair.Census.mem_siblingContacts
+#print axioms Chair.Census.mem_contactStep
+#print axioms Chair.Census.contact_closure
+#print axioms Chair.Census.contact_counts
+
+/- Extension -/
+#print axioms Chair.Census.GridTiling.relative_retained
+#print axioms Chair.Census.GridTiling.contact_in_extension
+#print axioms Chair.Census.GridTiling.add_vectors
+#print axioms Chair.Census.same_partitions
