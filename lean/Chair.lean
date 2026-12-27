@@ -25,3 +25,8 @@ import Chair.PropositionOne
 import Chair.Existence
 import Chair.Extension
 import Chair.Stabilizers
+import Chair.RegisteredC
+import Chair.Protected
+import Chair.Cuts
+import Chair.Orthant
+import Chair.Cone

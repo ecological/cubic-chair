@@ -412,3 +412,122 @@ import Chair
 #print axioms Chair.Census.GridTiling.contact_in_extension
 #print axioms Chair.Census.GridTiling.add_vectors
 #print axioms Chair.Census.same_partitions
+
+/- Grid completion and symmetry orders -/
+
+/- Completion -/
+#print axioms Chair.Census.ring_site
+#print axioms Chair.Census.Packing.advance
+#print axioms Chair.Census.Packing.complete_ring
+#print axioms Chair.Census.Packing.neighbor
+#print axioms Chair.Census.grid_completion
+
+/- Cone -/
+#print axioms Chair.Orthant.cone_inside
+#print axioms Chair.Orthant.corner_axes
+
+/- Cuts -/
+#print axioms Chair.Cuts.coincide
+#print axioms Chair.Cuts.same_intervals
+#print axioms Chair.Cuts.slice_protected
+#print axioms Chair.Cuts.same_squares
+
+/- GapDefs -/
+#print axioms Chair.Census.gap_sizes
+
+/- GapPass -/
+#print axioms Chair.Census.blocked_one_sound
+#print axioms Chair.Census.pass_one
+#print axioms Chair.Census.blocked_two_sound
+#print axioms Chair.Census.pass_two
+
+/- GapStats -/
+#print axioms Chair.Census.surviving_one
+#print axioms Chair.Census.surviving_two
+#print axioms Chair.Census.gap_counts
+
+/- GapTree -/
+#print axioms Chair.Census.gapCheck_sound
+#print axioms Chair.Census.pass_of_triples
+
+/- HandLocal -/
+#print axioms Chair.Census.GridTiling.move_full_grid
+#print axioms Chair.Census.GridTiling.hand_local
+#print axioms Chair.Census.GridTiling.common_hand
+
+/- HandPropagation -/
+#print axioms Chair.Census.GridTiling.propagate_faces
+#print axioms Chair.Census.GridTiling.propagate_hand
+
+/- MarkedBound -/
+#print axioms Chair.Census.marked_bound
+
+/- MarkedContacts -/
+#print axioms Chair.Census.marked_extension
+#print axioms Chair.Census.GridTiling.marked_contact
+#print axioms Chair.Census.GridTiling.adjacent_iff_marked
+
+/- Orthant -/
+#print axioms Chair.Orthant.nonnegative_axes
+#print axioms Chair.Orthant.no_opposite_pair
+#print axioms Chair.Orthant.cube_vertex
+
+/- Pairing -/
+#print axioms Chair.Census.PartialChair.packing
+#print axioms Chair.Census.Paired.guarantees
+#print axioms Chair.Census.PartialChair.complete
+#print axioms Chair.Census.GridTiling.paired
+#print axioms Chair.Census.local_iff_grid
+
+/- PartialGrid -/
+#print axioms Chair.Census.Packing.recenter
+#print axioms Chair.Census.occupied_local
+#print axioms Chair.Census.Guaranteed.localize
+#print axioms Chair.Census.Guaranteed.including_tile
+#print axioms Chair.Census.Packing.owners
+
+/- Protected -/
+#print axioms Chair.Census.mem_edgeGuards
+#print axioms Chair.Census.protected_table
+#print axioms Chair.Census.protected_edges
+
+/- RegisteredC -/
+#print axioms Chair.Census.GridTiling.hierarchy
+#print axioms Chair.Census.registered_binary_rule
+
+/- SeedSymmetry -/
+#print axioms Chair.Census.seed_frame_counts
+#print axioms Chair.Census.marked_seed_symmetry
+#print axioms Chair.Census.bare_seed_symmetry
+#print axioms Chair.Census.seed_symmetries
+
+/- Sharp -/
+#print axioms Chair.Census.Enumerates.perm
+#print axioms Chair.Census.symmetry_bounds
+#print axioms Chair.Census.seed_enumerations
+#print axioms Chair.Census.proposition_two
+
+/- SignedMoves -/
+#print axioms Chair.Census.signed_product
+#print axioms Chair.Census.signed_undo
+#print axioms Chair.Census.signed_redo
+#print axioms Chair.Census.proper_move
+
+/- SymInj -/
+#print axioms Chair.Census.nodup_bound
+#print axioms Chair.Census.MarkedSym.bare
+#print axioms Chair.Census.bare_inj
+#print axioms Chair.Census.marked_inj
+#print axioms Chair.Census.bare_bound
+
+/- TwoHands -/
+#print axioms Chair.Census.contact_reflection
+#print axioms Chair.Census.exchange_twice
+#print axioms Chair.Census.exchange_spec
+#print axioms Chair.Census.exchange_cells
+#print axioms Chair.Census.GridTiling.other_hand
+#print axioms Chair.Census.GridTiling.normalize_other
+#print axioms Chair.Census.GridTiling.normalize_self
+#print axioms Chair.Census.GridTiling.distinct_hands
+#print axioms Chair.Census.GridTiling.recover_hand
+#print axioms Chair.Census.two_directions

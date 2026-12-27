@@ -1,17 +1,16 @@
 Verification checkpoint, 27 December 2026
 Lean 4.31.0 on Linux
 
-This update built and replayed the 66 modules in the quick audit, including
-all 44 new modules. The axiom audit reported 282 distinct declarations.
-The only dependencies reported were propext, Classical.choice and Quot.sound.
-No proof uses an admitted goal, a custom axiom or native_decide.
+The quick build covers 88 modules. The axiom audit checked 357 distinct
+declarations. The only dependencies were propext, Classical.choice and
+Quot.sound. No proof uses an admitted goal, custom axiom or native_decide.
+All 22 new modules were replayed with leanchecker. The previous checkpoint
+at 9f5ffa3 covered the other 66 modules, which are unchanged.
 
-The 23 December checkpoint covered 145 declarations, including the 30
-standalone placement-count declarations omitted by the quick audit.
-The 24 computation modules and their dependencies are unchanged. Only a
-documentation comment changed in their summary module Chair.Census.
-The current full audit lists 312 declarations across 91 proof modules.
-The 25 standalone modules were not rebuilt in the December 27 pass.
+The full audit lists 387 declarations across 113 proof modules, including
+the separate 24 placement computations and their summary. Those 25 modules
+were omitted from this update's quick build. Their counts were checked in
+the December 23 checkpoint.
 
 Reproduce the build, axiom checks and kernel replay in lean/
   python3 audit.py --quick     ordinary modules including the registered result
@@ -28,7 +27,7 @@ Shell census in the kernel
   Chair.Census.lemma_one                  all full shell poses proper, exact
                                            binary signatures and core partners
 
-The nine generated files reproduced byte for byte. The compiled shell
+The ten generated files reproduced byte for byte. The compiled shell
 enumeration agreed with the counts. All branching exclusions and all
 witness rows are checked in Lean independently of the Python generators.
 
@@ -50,5 +49,33 @@ Signed frames and contacts
   Chair.Census.same_partitions
     The two registered rules realize the same unmarked tile partitions.
 
-These results require a common grid. Euclidean registration and the sharp
-symmetry bounds in Theorem C are separate obligations. See PLAN.md.
+Registered symmetry, contact and decoration results
+  Chair.Census.proposition_two
+    At most 16 marked, 8 proper marked and 48 erased grid motions.
+    One infinite seed attains all three orders simultaneously.
+  Chair.Census.GridTiling.adjacent_iff_marked
+    Every face contact includes a marked pair.
+  Chair.Census.GridTiling.common_hand and Chair.Census.two_directions
+    The full rule forces a common hand. Exactly two directional
+    decorations give a specified binary tiling in proper representatives.
+
+From local hypotheses to a complete grid
+  Chair.Census.protected_table and Chair.Census.protected_edges
+    Two perpendicular guards for each of the eight marked panels.
+  Chair.Census.gap_counts
+    Guaranteed  Tested  Surviving  Possible centers  Next guarantee
+         8        14        6             4               18
+        18         4        0             0               22
+  Chair.Census.local_iff_grid and Chair.Census.registered_binary_rule
+    On a nonempty disjoint packing in proper grid frames, whole marked
+    partners and the corner rule suffice. Unique grouping at every level,
+    aperiodicity and sharp symmetry bounds follow.
+
+Conditional geometric lemmas
+  Chair.Cuts.same_squares
+    Uniqueness of aligned square subdivisions under generic cut hypotheses.
+  Chair.Orthant.cone_inside and Chair.Orthant.corner_axes
+    Octant containment and alignment under the stated cone conditions.
+
+The real-space hypotheses, including arbitrary placements, have yet to
+be connected to these results. See PLAN.md for the remaining obligations.

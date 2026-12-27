@@ -4,11 +4,25 @@ This is a **partial formalization** of Randal S. Pope, [From the cubic chair to 
 
 ## Main registered result
 
-[Existence.lean](Chair/Existence.lean) proves `Chair.Census.registered_binary_aperiodic`. There is a tiling satisfying the binary matching rule on the registered grid. For **every** such tiling, any lattice translation preserving the unmarked tile partition is zero. [PropositionOne.lean](Chair/PropositionOne.lean) also rules out a period of the center set alone.
+Start with [RegisteredC.lean](Chair/RegisteredC.lean). The theorem `Chair.Census.registered_binary_rule` combines infinite coverage, unique grouping at every level, absence of unmarked periods, sharp symmetry bounds and a single infinite example attaining them. The bounds are 16 for marked grid motions, 8 for orientation-preserving marked motions and 48 after erasure. [Sharp](Chair/Sharp.lean) requires an exhaustive list without repetitions for each group. Motions may have a nonzero translation component.
 
-[Signed.lean](Chair/Signed.lean) extends this result to all 48 signed frames for both rules. [Extension.lean](Chair/Extension.lean) proves `Chair.Census.same_partitions`. Every unmarked registered partition realizable by the binary rule can also be realized with the full directional table, and conversely.
+The input [PartialChair](Chair/Pairing.lean) is a **nonempty disjoint packing** in proper binary representatives on one grid, with two local conditions.
 
-The entry hypothesis [GridTiling](Chair/Registered.lean) requires poses on one cubic grid, coverage of every odd triple in doubled coordinates, separation and matching across all shared faces. The binary hierarchy proof uses proper representatives. Their existence and uniqueness for signed frames are checked in [FrameChoice](Chair/FrameChoice.lean) and [Stabilizers](Chair/Stabilizers.lean). [UnmarkedPeriod](Chair/Erasure.lean) compares entire seven-cell tiles up to permutation. It ignores their marks and chosen frame labels. No distinguished root, hierarchy or finite support is assumed. The reduction from arbitrary spatial placements to these hypotheses remains open.
+1. Each marked panel has a whole marked partner across it.
+2. A site with at least one occupied face neighbor on each of the three axes is occupied.
+
+The theorem `local_iff_grid` proves that this is equivalent to [GridTiling](Chair/Registered.lean) for the binary rule. Pairing and disjointness force agreement even at contacts initially left unspecified. For global coverage, [GapStats](Chair/GapStats.lean) verifies the complete table in §17. [Completion](Chair/Completion.lean) applies the exclusions in every chair's frame and propagates occupancy by lattice connectivity.
+
+| Guaranteed cells | Triples tested | Surviving triples | Distinct possible centers | Next guarantee |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 14 | 6 | 4 | 18 |
+| 18 | 4 | 0 | 0 | 22 |
+
+A surviving triple means the finite test admits a witness. It need not extend to an infinite tiling. The certificate for every failed triple checks the whole search, including each neighbor's transported guarantees.
+
+[FrameChoice](Chair/FrameChoice.lean) and [Stabilizers](Chair/Stabilizers.lean) justify unique proper representatives for binary chairs in all 48 signed frames. [Signed](Chair/Signed.lean) and [PropositionOne](Chair/PropositionOne.lean) exclude periods of the unmarked partition and even the center set. [Extension](Chair/Extension.lean) proves that both rules realize the same unmarked partitions. [TwoHands](Chair/TwoHands.lean) proves that each fixed **binary** tiling has exactly two full directional decorations before taking equivalence under motions. This count does not concern the number of binary markings on a given unmarked partition.
+
+**Scope.** The common grid is still a hypothesis. [Protected](Chair/Protected.lean), [Cuts](Chair/Cuts.lean), [Orthant](Chair/Orthant.lean) and [Cone](Chair/Cone.lean) prove parts of the spatial argument separately. Deriving the two local conditions from arbitrary placements with almost-everywhere color matching, and identifying the discrete tilings and motions with their spatial counterparts, remain open. See [PLAN.md](PLAN.md).
 
 ## Reproduce the audit
 
@@ -16,8 +30,8 @@ Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned v
 
 | Command | Scope |
 | --- | --- |
-| `python3 audit.py --quick` | Build and replay 66 modules, including all dependencies of the registered result, and check 282 public declarations. |
-| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 91 modules and 312 declarations. The wrapper builds those counts sequentially to limit memory use. |
+| `python3 audit.py --quick` | Build and replay 88 modules, including all dependencies of the registered result, and check 357 public declarations. |
+| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 113 modules and 387 declarations. The wrapper builds those counts sequentially to limit memory use. |
 | `lake exe shellcheck` | Independently run the [compiled enumeration](ShellCheck.lean). Its output is a regression check. |
 
 Use a fresh clone for a clean build. The initial toolchain installation may need network access. The project needs no Mathlib download. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
@@ -26,13 +40,14 @@ Use a fresh clone for a clean build. The initial toolchain installation may need
 
 [LemmaOne.lean](Chair/LemmaOne.lean) proves exact results about the original search. A lower bound comes from lists of valid shells, proved pairwise distinct up to reordering. For the upper bound, each branching certificate chooses an uncovered cell. Lean checks that every possible owner is included and that each skipped option conflicts with a previous choice. The evidence identifies overlapping cells or mismatched panels. A leaf must cover the ring. A dead end has no eligible owner. The two bounds coincide, so each output matches a supplied witness. The reversal test and the structural classification are then transported to the actual search.
 
-The committed certificates suffice to build the proofs. The following optional commands regenerate all nine data and check files from the paper's scripts. Lean checks the resulting terms regardless of how they were produced.
+The committed certificates suffice to build the proofs. The following optional commands regenerate all ten data and check files from the paper's scripts. Lean checks the resulting terms regardless of how they were produced.
 
 ```sh
 python3 -B generate_shells.py
 python3 -B generate_sparse.py
 python3 -B generate_owners.py
 python3 -B generate_tree_checks.py
+python3 -B generate_gaps.py
 ```
 
 ## Where to start reading
@@ -55,15 +70,20 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 | Improper, ShellTypes and LemmaOne | Of 307 full-rule matching poses, 245 are improper. All 34 poses in the 154 shells are proper. The 197 binary shells use 53 poses. Reversal leaves 145 shells and 33 poses. The split is 128, 16 and 1. | A retained shell need not extend to a whole tiling. |
 | Axial, Parity, LocalGroup, GroupGeometry, Outer, Grouping and CoreParity | The outer centers form one parity class. Each tile belongs to exactly one prescribed group with a doubled footprint. All group centers have common parity. | ParentDefs, ParentGrid and Seams rescale the groups and recover the binary rule. |
 | Period, Erasure and PropositionOne | Center periods halve under grouping. Erased tile periods preserve centers. Every registered binary tiling has an aperiodic unmarked partition. | Extend registration to arbitrary placements. |
-| SeedDefs, SeedMotion, SeedChecks, Inflation, SeedLimit and Existence | The nested seed gives a registered tiling obeying both rules. Its level i covers the cube of radius 2^i. | Prove the sharp symmetry bounds. |
+| SeedDefs, SeedMotion, SeedChecks, Inflation, SeedLimit and Existence | The nested seed gives a registered tiling obeying both rules. Its level i covers the cube of radius 2^i. | SeedSymmetry and Sharp count the symmetries of this same limit. |
 | Dissection | The 56 distinct child cells partition the doubled chair. The eight poses agree with a recentered Chair44 table. | Identify discrete footprints with closed Euclidean solids and transformations. |
 | Panels | The 48 internal squares force the two classes of labels, allowing the constant case. | Use the hierarchy to establish the aperiodicity part of Proposition 5. |
 | Transmission | Each parent face has four distinct subsquares with the correct number of marks. The marked and full rings have 8 and 22 cells. | Seams uses the counts across actual parent seams. |
 | Covers | Generic soundness and completeness up to permutation for finite exact covers with whole-pose compatibility. | Applied in Pivot, Unique and the certified enumeration. |
 | Descent | Repeated halving forces the zero period under explicit hierarchy hypotheses. The one-color mod-seven chair construction has a unique owner for every lattice cell and a nonzero period. | PropositionOne applies the descent argument to registered tilings. |
 | Contacts | The two appended panel tables have the recorded projection and switch properties. Thirty supplied poses satisfy the full, color and arrow tests in proper frames. The exceptional poses pass the full test but cannot lift. | ContactClosure and Extension prove the contact count and universal inclusion. |
-| FrameChoice, Stabilizers and Signed | The full stabilizer is trivial, the binary stabilizer consists of the identity and the exchange J of the first two axes, and reflection preserves the substitution after normalization. Both rules are aperiodic on the grid with all signed frames allowed. | Recover a single hand for full-rule tilings. |
+| FrameChoice, Stabilizers and Signed | The full stabilizer is trivial, the binary stabilizer consists of the identity and the exchange J of the first two axes, and reflection preserves the substitution after normalization. Both rules are aperiodic on the grid with all signed frames allowed. | HandLocal and HandPropagation prove the common hand. |
 | ContactClosure and Extension | The directed sibling set has size 21. The ordinary and extended lists of sizes 30 and 32 are closed under substitution. Every registered binary tiling in proper frames obeys the full rule. | Classify the global occurrences of the exceptions. |
+| MarkedContacts, HandLocal, HandPropagation and TwoHands | Every face contact has a marked pair. The directional rule forces a common hand. Both choices are legal and exhaustive. | These results concern registered chairs. |
+| SymDefs, SignedMoves, SymInj, MarkedBound, SeedSymmetry and Sharp | The linear part determines a grid symmetry. Three disjoint translates of the marked frames give the bounds 16 and 8. The erased bound is 48. All three are sharp. | Identify spatial symmetries with grid motions. |
+| Protected and Cuts | Check the blank panels or walls protecting perpendicular edges. For aligned squares with the stated generic cuts, protection on one side forces identical subdivisions. | Derive alignment and the cut hypotheses. |
+| Orthant and Cone | In a cone meeting the positive octant in an open box, exclusion of the adjacent open octants forces containment. The inward cube edges must be the coordinate axes. | Construct the cone at an actual corner and prove the premises. |
+| PartialGrid, GapDefs, GapTree, GapPass, GapStats, Completion, Pairing and RegisteredC | The two local conditions force all 22 ring cells and then all sites. The legal parent construction iterates to every natural level. | Obtain the conditions on the registered part of a spatial tiling. |
 | Rotations | All 24 proper signed permutations are covered. A power is a translation. For every nonidentity rotation, one projection is fixed and a fixed difference forces a zero projection. | Prove registration, handedness and the offset assumptions for the solid. |
 | Offsets | All lifts of the cyclic construction satisfy the 13 projection tests whenever the modulus is coprime to 210. | Show placements realize a tiling, establish Proposition 3 and prove the necessity and lower bound in Proposition 4. |
 | GroupCells | The full-frame product tiling condition is equivalent to a cell partition under the displayed assumptions. A left stabilizer carries the corresponding cell images onto one another. | Instantiate the action, prove faithfulness, relate the cell partition to Euclidean tilings and apply A. |
@@ -75,7 +95,7 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 
 ## The next proof
 
-The next targets are the sharp symmetry bounds and Euclidean registration needed for **Theorem C**. See PLAN.md for the obligations of each later result, including the supplementary tables. The project currently uses triples with named coordinates for poses, a three-coordinate function for descent, and lower-corner records for the ball certificate. Prove conversion lemmas before connecting these representations. The two different uses of 56 cells, the doubled chair and the edited ball, are intentionally distinct.
+The next target is Euclidean registration for **Theorem C**. See PLAN.md for the obligations of each later result, including the supplementary tables. The project currently uses triples with named coordinates for poses, a three-coordinate function for descent, and lower-corner records for the ball certificate. Prove conversion lemmas before connecting these representations. The two different uses of 56 cells, the doubled chair and the edited ball, are intentionally distinct.
 
 ## Sources and review boundary
 

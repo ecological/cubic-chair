@@ -24,7 +24,7 @@ On Windows, use `py -3` in place of `python3`. The script checks the paper's sou
 | --- | --- |
 | `python3 verify.py --volume` | Compiles the independent C++17 traversal for the 11-network example and compares it with [the archived log](paper/anc/checks/volume.log). Requires g++ and about 1 GiB of free memory. |
 | `python3 verify.py --pdf` | Runs pdfLaTeX twice and writes `build/Cubic_Chair.pdf`. See the [TeX requirements](paper/README.md#read-or-rebuild). |
-| `python3 verify.py --lean-fast` | Builds 66 Lean modules, checks the axiom dependencies of 282 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
+| `python3 verify.py --lean-fast` | Builds 88 Lean modules, checks the axiom dependencies of 357 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
 | `python3 verify.py --lean` | Builds the entire current Lean project, including 24 memory-intensive census computations, audits axiom dependencies and replays the proofs in Lean's kernel. Also runs the executable shell check. |
 | `python3 verify.py --zenodo DIR` | Checks both original downloads in `DIR` against [ZENODO.sha256](ZENODO.sha256). Use the downloaded PDF and ZIP with their original names. |
 
@@ -38,16 +38,19 @@ The [workflow](.github/workflows/verify.yml) has read-only repository permission
 
 ## What Lean verifies
 
-**The registered two-color rule admits a tiling, and every such tiling has an aperiodic unmarked partition.** Lean proves [existence and aperiodicity](lean/Chair/Signed.lean) with reflections allowed. Even the set of chair centers has no nonzero translation period. The [two rules give exactly the same unmarked partitions](lean/Chair/Extension.lean) on the grid.
+**On a common cubic grid, the two-color rule forces a unique hierarchy at every level and rules out every nonzero translation, even after erasing the colors.** The [main registered theorem](lean/Chair/RegisteredC.lean) also proves that the largest possible symmetry orders are **16 marked**, **8 proper marked** and **48 unmarked**. One infinite tiling attains all three.
 
-The [grid model](lean/Chair/Registered.lean) requires one common cubic lattice. All 48 signed frames are allowed. [FrameChoice](lean/Chair/FrameChoice.lean) proves that each binary chair can be converted to a proper frame without changing its footprint or breaking any match.
+The proof can start from a nonempty collection of disjoint chairs on the grid. Require a whole marked partner for every marked square, and require a cell to be occupied whenever it has at least one occupied face neighbor on each of the three axes. [Pairing](lean/Chair/Pairing.lean) proves these local conditions are equivalent to complete coverage with legal binary matches. [FrameChoice](lean/Chair/FrameChoice.lean) and [Stabilizers](lean/Chair/Stabilizers.lean) justify the use of proper representatives for binary chairs, including reflected copies.
 
 1. [Lemma 1](lean/Chair/LemmaOne.lean) proves the exact neighborhood counts. There are 154 full-rule shells and 197 binary shells. Reversal leaves 145 binary shells, with 128 outer I, 16 outer II and one core. The core fills the holes of exactly the seven prescribed partners.
 2. [Proposition 1](lean/Chair/PropositionOne.lean) proves unique grouping into eight-chair copies of the substitution. The rescaled groups form another legal binary tiling. A period would halve at every scale.
 3. [Existence](lean/Chair/Existence.lean) proves that the nested seed covers the infinite grid without overlaps and obeys both matching rules.
 4. [ContactClosure](lean/Chair/ContactClosure.lean) derives the 21 sibling, 30 ordinary and 32 extended contacts. Every actual binary contact in proper frames lies in the extended list and passes the full rule.
+5. [TwoHands](lean/Chair/TwoHands.lean) proves that each fixed registered binary tiling has exactly two full directional decorations, one in each hand. No mixture of hands is possible.
+6. [Proposition 2](lean/Chair/Sharp.lean) counts all symmetry motions on the grid, including those with a translation component. The [seed](lean/Chair/SeedSymmetry.lean) realizes all three bounds.
+7. [GapStats](lean/Chair/GapStats.lean) and [Completion](lean/Chair/Completion.lean) verify both passes of §17 and propagate the 8, then 18, then 22 guaranteed exterior cells to the whole lattice.
 
-The [Lean project](lean/README.md) is a partial formalization of the paper. Theorem C also requires passage from arbitrary Euclidean placements to the grid model and the sharp symmetry bounds. No main theorem A–E has a complete Lean proof yet. See the [verification record](lean/verification.txt) and [remaining steps](lean/PLAN.md).
+**What remains for Theorem C.** The paper allows arbitrary Euclidean placements and requires color agreement almost everywhere on shared area. Lean still needs to derive the local grid conditions from those hypotheses, exclude residual off-grid tiles and relate the spatial tilings and symmetries to their discrete representations. The [Lean project](lean/README.md) is partial. No main theorem A–E has a complete Lean proof yet. See the [verification record](lean/verification.txt) and [remaining steps](lean/PLAN.md).
 
 ## Citation and provenance
 

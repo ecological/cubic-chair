@@ -4,9 +4,9 @@ The tasks below remain open except where the README records a checked component.
 
 ## Order of work
 
-1. **Checked on the registered grid.** Lemma 1, the unique grouping and aperiodicity in Proposition 1, and existence from the seed are proved. See [Existence](Chair/Existence.lean).
-2. **Finish the registered symmetry argument.** Complete the common-hand and symmetry arguments of §§5–6.
-3. **Complete Theorem C first.** Prove existence, the sharp symmetry bounds and registration from two colors in Euclidean space. Develop the Euclidean definitions in parallel with the remaining symmetry arguments. The two-color rule must be proved for arbitrary placements.
+1. **Checked on the registered grid.** Lemma 1, Propositions 1 and 2, existence, repeated unique grouping, common handedness for the directional rule, and the two passes of §17 are proved. [RegisteredC](Chair/RegisteredC.lean) assembles the grid conclusions of Theorem C.
+2. **Derive the grid hypotheses.** Prove the two local conditions of [PartialChair](Chair/Pairing.lean) for the chairs on the grid of one chosen tile. The entire grid then follows.
+3. **Complete Theorem C first.** Transfer the seed, unmarked periods, hierarchy and symmetry results between real space and the discrete model. The starting hypotheses must allow arbitrary placements and color matching almost everywhere.
 4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
 5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
 
@@ -34,17 +34,26 @@ The tasks below remain open except where the README records a checked component.
 
 [PropositionOne](Chair/PropositionOne.lean) combines parent coverage, separation and mark transmission with descent of center periods. [Existence](Chair/Existence.lean) constructs the increasing seed and proves that the infinite union obeys both rules. The 30-pose table is a closed invariant for this construction.
 
-### Next registered targets
+### Common hand and sharp symmetry bounds
 
 [ContactClosure](Chair/ContactClosure.lean) derives the 21 sibling contacts and both closed lists of sizes 30 and 32. [Extension](Chair/Extension.lean) proves that every registered binary contact in proper frames is in the extended list and that the two rules realize the same unmarked grid partitions. The signed-frame stabilizers, conversion to proper binary poses, and reflection of the substitution are also checked.
 
-Prove that all poses in each registered full-rule tiling have a common hand. Verify reflection invariance of the extended contact set. Bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Distinguish the symmetry groups of the marked and erased seed.
+[HandLocal](Chair/HandLocal.lean) rules out a mixed pair by taking the proper tile as the reference. [HandPropagation](Chair/HandPropagation.lean) propagates the equality of determinants by walking the lattice. [TwoHands](Chair/TwoHands.lean) verifies reflection invariance of the extended list and classifies the two full decorations of a fixed binary tiling.
+
+[MarkedBound](Chair/MarkedBound.lean) uses one particular coordinate cycle. The linear parts of the symmetries and their two translates by this cycle are disjoint. Otherwise a grid symmetry with that cycle as linear part would cube to a translation, which must vanish. A fixed odd site would then force a fixed proper chair frame. [Sharp](Chair/Sharp.lean) proves upper bounds and exhibits exhaustive lists of sizes 16, 8 and 48 for one seed.
 
 ## 3. Remove registration separately in each branch
 
 ### C, §§16–17
 
-Recover exact equality of opposing unions of marked squares from almost-everywhere matching and local finiteness. Use the two protected perpendicular edges and a planar argument to prove coincident unit squares. Establish the forced filling of a missing cell adjacent to registered cells on three axes. Represent transported guaranteed cells in the finite search. Certify the two passes from 8 through 18 to 22 guaranteed cells and propagate by lattice connectivity. Exclude residual off-grid copies.
+**Proved for a partial grid.** [Pairing](Chair/Pairing.lean) deduces the initial eight cells and matched colors from whole marked pairs and separation. [GapStats](Chair/GapStats.lean) proves both rows of §17, including the six surviving triples and their four possible centers after the first pass. [Completion](Chair/Completion.lean) transports the guarantees and excludes an absent ring cell, using the corner rule. Axial closure then fills the lattice.
+
+**Remaining geometric steps**
+
+1. Choose one tile, fix its grid and retain every tile aligned with it. Derive local finiteness and equality of opposing planar marked unions from the spatial hypotheses.
+2. Turn the [protected edge table](Chair/Protected.lean) into boundary segments. Prove common axes within each planar component and across its two sides. Establish disjoint interiors, generic cuts and the protected-end condition. [Cuts](Chair/Cuts.lean) then gives identical squares, using protection on just one side. Deduce whole marked partners on the chosen grid.
+3. At a site with neighbors on all three axes, find a cube at the incident corner with inward directions containing an open box about a positive direction. Prove cone closure and exclusion of the three adjacent open octants by disjointness. [Cone](Chair/Cone.lean) uses a first crossing and a perturbation inside the box, including simultaneous crossings. [Orthant](Chair/Orthant.lean) identifies the cube vertex and axes. Instantiate the scalar laws over the reals and recover the entire registered chair containing the cube.
+4. Apply [RegisteredC](Chair/RegisteredC.lean), exclude remaining spatial copies and identify the spatial symmetries, including those of erased tilings. Conversely realize the discrete seed by closed tiles and prove the required area matching.
 
 ### B, §§14–15
 
