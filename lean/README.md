@@ -24,14 +24,29 @@ A surviving triple means the finite test admits a witness. It need not extend to
 
 **Scope.** The common grid is still a hypothesis. [Protected](Chair/Protected.lean), [Cuts](Chair/Cuts.lean), [Orthant](Chair/Orthant.lean) and [Cone](Chair/Cone.lean) prove parts of the spatial argument separately. Deriving the two local conditions from arbitrary placements with almost-everywhere color matching, and identifying the discrete tilings and motions with their spatial counterparts, remain open. See [PLAN.md](PLAN.md).
 
+## Why marked pairs alone do not suffice
+
+The following example supplements the paper. It tests whether the geometric corner argument could be dropped. [Porous.counterexample](Chair/Porous.lean) proves that the answer is **no** for the local grid criterion. Every marked panel has a whole marked partner. All contacts match, all chairs are disjoint in the cell model, and even the [marked contact graph is connected](Chair/PorousConnected.lean). The packing still has holes.
+
+Use ordinary units for the centers of the bounding boxes. At every point `v = (x,y,z)` satisfying both congruences
+
+* `x − y ≡ 0 (mod 3)`
+* `x + y + z ≡ 0 (mod 6)`
+
+place an identity chair at `v` and a second chair at `v + (0,0,2)` with signed row frame `(−2,−1,−3)`. This frame sends `(a,b,c)` to `(−b,−a,−c)` and is proper. [PorousPairs](Chair/PorousPairs.lean) checks the eight partners of each representative and transports them to every translate. The packing repeats every six units along each coordinate axis.
+
+For a **cell lower corner** `(i,j,k)`, the cell is empty precisely when `i − j` is nonzero modulo 3 and `i + j + k` is 2 or 3 modulo 6. [PorousCells](Chair/PorousCells.lean) uses the equivalent doubled-center coordinates `(2i+1,2j+1,2k+1)`. It proves that the two tiles occupy 14 distinct classes out of 18, giving density **7/9**. Each empty cell has exactly two perpendicular empty face neighbors. The other four neighbors supply at least one occupied cell on every axis, so the corner rule fails at every hole.
+
+This is a periodic **packing**. Theorem C concerns tilings of all of space. The example was found by a finite periodic search. Its Lean proof checks the explicit construction on the infinite lattice independently of the search.
+
 ## Reproduce the audit
 
 Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned version is Lean 4.31.0. The proofs import only Lean's standard library and local modules. From this directory run one of the following commands with Python 3.10 or later.
 
 | Command | Scope |
 | --- | --- |
-| `python3 audit.py --quick` | Build and replay 88 modules, including all dependencies of the registered result, and check 357 public declarations. |
-| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 113 modules and 387 declarations. The wrapper builds those counts sequentially to limit memory use. |
+| `python3 audit.py --quick` | Build and replay 93 modules, including all dependencies of the registered result, and check 373 public declarations. |
+| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 118 modules and 403 declarations. The wrapper builds those counts sequentially to limit memory use. |
 | `lake exe shellcheck` | Independently run the [compiled enumeration](ShellCheck.lean). Its output is a regression check. |
 
 Use a fresh clone for a clean build. The initial toolchain installation may need network access. The project needs no Mathlib download. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
@@ -84,6 +99,7 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 | Protected and Cuts | Check the blank panels or walls protecting perpendicular edges. For aligned squares with the stated generic cuts, protection on one side forces identical subdivisions. | Derive alignment and the cut hypotheses. |
 | Orthant and Cone | In a cone meeting the positive octant in an open box, exclusion of the adjacent open octants forces containment. The inward cube edges must be the coordinate axes. | Construct the cone at an actual corner and prove the premises. |
 | PartialGrid, GapDefs, GapTree, GapPass, GapStats, Completion, Pairing and RegisteredC | The two local conditions force all 22 ring cells and then all sites. The legal parent construction iterates to every natural level. | Obtain the conditions on the registered part of a spatial tiling. |
+| PorousDefs, PorousCells, PorousPairs, Porous and PorousConnected | An infinite periodic packing with connected marked contacts has density 7/9 and fails the corner rule at every hole. | Supplementary example distinguishing local pairing from coverage. |
 | Rotations | All 24 proper signed permutations are covered. A power is a translation. For every nonidentity rotation, one projection is fixed and a fixed difference forces a zero projection. | Prove registration, handedness and the offset assumptions for the solid. |
 | Offsets | All lifts of the cyclic construction satisfy the 13 projection tests whenever the modulus is coprime to 210. | Show placements realize a tiling, establish Proposition 3 and prove the necessity and lower bound in Proposition 4. |
 | GroupCells | The full-frame product tiling condition is equivalent to a cell partition under the displayed assumptions. A left stabilizer carries the corresponding cell images onto one another. | Instantiate the action, prove faithfulness, relate the cell partition to Euclidean tilings and apply A. |

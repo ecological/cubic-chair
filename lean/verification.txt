@@ -1,13 +1,13 @@
 Verification checkpoint, 27 December 2026
 Lean 4.31.0 on Linux
 
-The quick build covers 88 modules. The axiom audit checked 357 distinct
+The quick build covers 93 modules. The axiom audit checked 373 distinct
 declarations. The only dependencies were propext, Classical.choice and
 Quot.sound. No proof uses an admitted goal, custom axiom or native_decide.
-All 22 new modules were replayed with leanchecker. The previous checkpoint
+All 27 new modules were replayed with leanchecker. The previous checkpoint
 at 9f5ffa3 covered the other 66 modules, which are unchanged.
 
-The full audit lists 387 declarations across 113 proof modules, including
+The full audit lists 403 declarations across 118 proof modules, including
 the separate 24 placement computations and their summary. Those 25 modules
 were omitted from this update's quick build. Their counts were checked in
 the December 23 checkpoint.
@@ -70,6 +70,14 @@ From local hypotheses to a complete grid
     On a nonempty disjoint packing in proper grid frames, whole marked
     partners and the corner rule suffice. Unique grouping at every level,
     aperiodicity and sharp symmetry bounds follow.
+
+A separate test of the corner hypothesis
+  Chair.Census.Porous.counterexample and Chair.Census.Porous.connected
+    Connected periodic packing with every marked square paired.
+    All shared faces match. Four out of eighteen site classes are vacant.
+  Chair.Census.Porous.occupied_iff and Chair.Census.Porous.every_hole
+    Every hole has two perpendicular empty neighbors and four occupied
+    neighbors. The corner rule fails at all such sites.
 
 Conditional geometric lemmas
   Chair.Cuts.same_squares

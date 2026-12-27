@@ -473,6 +473,7 @@ import Chair
 #print axioms Chair.Orthant.cube_vertex
 
 /- Pairing -/
+#print axioms Chair.Census.Paired.packing
 #print axioms Chair.Census.PartialChair.packing
 #print axioms Chair.Census.Paired.guarantees
 #print axioms Chair.Census.PartialChair.complete
@@ -485,6 +486,29 @@ import Chair
 #print axioms Chair.Census.Guaranteed.localize
 #print axioms Chair.Census.Guaranteed.including_tile
 #print axioms Chair.Census.Packing.owners
+
+/- Porous -/
+#print axioms Chair.Census.Porous.packing
+#print axioms Chair.Census.Porous.periods
+#print axioms Chair.Census.Porous.periodic
+#print axioms Chair.Census.Porous.every_hole
+#print axioms Chair.Census.Porous.missing
+#print axioms Chair.Census.Porous.counterexample
+
+/- PorousCells -/
+#print axioms Chair.Census.Porous.class_counts
+#print axioms Chair.Census.Porous.same_class
+#print axioms Chair.Census.Porous.site_classes
+#print axioms Chair.Census.Porous.all_classes
+#print axioms Chair.Census.Porous.frames
+#print axioms Chair.Census.Porous.separate
+#print axioms Chair.Census.Porous.occupied_iff
+
+/- PorousConnected -/
+#print axioms Chair.Census.Porous.connected
+
+/- PorousPairs -/
+#print axioms Chair.Census.Porous.paired
 
 /- Protected -/
 #print axioms Chair.Census.mem_edgeGuards

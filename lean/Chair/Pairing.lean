@@ -56,9 +56,12 @@ private theorem other_cell (p : Pose) (v n : Vec) :
   simp only [cell,twice,act_add]
   simp only [add,Int.add_assoc]
 
-private theorem PartialChair.opposite_mark (t : PartialChair T) (hp : T p) (hq : T q)
+private theorem Paired.opposite_mark (t : Paired T)
+    (frames : ∀ p, T p → p.h ∈ rotations)
+    (sep : ∀ p, T p → ∀ q, T q → p ≠ q → ∀ x ∈ cells p, x ∉ cells q)
+    (hp : T p) (hq : T q)
     (h : (i,j) ∈ across p q) (hi : marked i = true) : marked j = true := by
-  obtain ⟨r,hr,_,l,hl,hm⟩ := t.paired p hp i (across_indices h).1 hi
+  obtain ⟨r,hr,_,l,hl,hm⟩ := t p hp i (across_indices h).1 hi
   obtain ⟨v,n,w,m,a,b,ho,he⟩ := (mem_across_iff _ _ _ _).mp h
   obtain ⟨v',n',w',m',a',b',ho',he'⟩ := (mem_across_iff _ _ _ _).mp hl
   have e : (v,n) = (v',n') := (panel_unique _ a _ a').mp rfl
@@ -67,12 +70,12 @@ private theorem PartialChair.opposite_mark (t : PartialChair T) (hp : T p) (hq :
   have er : q = r := by
     apply Classical.byContradiction
     intro ne
-    exact t.separate q hq r hr ne _ (List.mem_map.mpr ⟨w,(panel_spec _ b).1,rfl⟩)
+    exact sep q hq r hr ne _ (List.mem_map.mpr ⟨w,(panel_spec _ b).1,rfl⟩)
       (List.mem_map.mpr ⟨w',(panel_spec _ b').1,eq.symm⟩)
   subst r
-  have ew := cell_inj (t.frame _ hq) eq
+  have ew := cell_inj (frames _ hq) eq
   have em : m = m' := by
-    apply act_inj (t.frame _ hq)
+    apply act_inj (frames _ hq)
     have e : add (act p.h n) (act q.h m) = add (act p.h n) (act q.h m') := ho.trans ho'.symm
     simp [add] at e
     change (⟨(act q.h m).x,(act q.h m).y,(act q.h m).z⟩ : Vec) = _
@@ -80,13 +83,22 @@ private theorem PartialChair.opposite_mark (t : PartialChair T) (hp : T p) (hq :
   have ej : j = l := (panel_unique _ b _ b').mpr (Prod.ext ew em)
   exact ej.symm ▸ hm
 
-theorem PartialChair.packing (t : PartialChair T) : Packing T := by
-  refine ⟨t.frame,t.separate,?_⟩
+/-- Pairing all marked panels forces matching on every shared face
+of disjoint proper chairs, independently of coverage or the corner rule. -/
+theorem Paired.packing (t : Paired T)
+    (frames : ∀ p, T p → p.h ∈ rotations)
+    (sep : ∀ p, T p → ∀ q, T q → p ≠ q → ∀ x ∈ cells p, x ∉ cells q) :
+    Packing T := by
+  refine ⟨frames,sep,?_⟩
   intro p hp q hq _
   apply List.all_eq_true.mpr
   rintro ⟨i,j⟩ h
   apply beq_iff_eq.mpr
-  exact Bool.eq_iff_iff.mpr ⟨t.opposite_mark hp hq h,t.opposite_mark hq hp (reverse h)⟩
+  exact Bool.eq_iff_iff.mpr ⟨t.opposite_mark frames sep hp hq h,
+    t.opposite_mark frames sep hq hp (reverse h)⟩
+
+theorem PartialChair.packing (t : PartialChair T) : Packing T :=
+  t.paired.packing t.frame t.separate
 
 theorem Paired.guarantees (t : Paired T) : Guaranteed T initial := by
   intro p hp x hx

@@ -48,6 +48,8 @@ The tasks below remain open except where the README records a checked component.
 
 **Proved for a partial grid.** [Pairing](Chair/Pairing.lean) deduces the initial eight cells and matched colors from whole marked pairs and separation. [GapStats](Chair/GapStats.lean) proves both rows of §17, including the six surviving triples and their four possible centers after the first pass. [Completion](Chair/Completion.lean) transports the guarantees and excludes an absent ring cell, using the corner rule. Axial closure then fills the lattice.
 
+**Why both hypotheses appear.** The [periodic packing](Chair/Porous.lean) is a counterexample to deducing coverage solely from marked pairs and separation, even if the graph of marked contacts is connected. A proof of registration must use some additional consequence of the ambient tiling. The corner rule is sufficient.
+
 **Remaining geometric steps**
 
 1. Choose one tile, fix its grid and retain every tile aligned with it. Derive local finiteness and equality of opposing planar marked unions from the spatial hypotheses.

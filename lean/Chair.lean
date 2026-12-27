@@ -30,3 +30,5 @@ import Chair.Protected
 import Chair.Cuts
 import Chair.Orthant
 import Chair.Cone
+import Chair.Porous
+import Chair.PorousConnected

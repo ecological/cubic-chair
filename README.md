@@ -24,7 +24,7 @@ On Windows, use `py -3` in place of `python3`. The script checks the paper's sou
 | --- | --- |
 | `python3 verify.py --volume` | Compiles the independent C++17 traversal for the 11-network example and compares it with [the archived log](paper/anc/checks/volume.log). Requires g++ and about 1 GiB of free memory. |
 | `python3 verify.py --pdf` | Runs pdfLaTeX twice and writes `build/Cubic_Chair.pdf`. See the [TeX requirements](paper/README.md#read-or-rebuild). |
-| `python3 verify.py --lean-fast` | Builds 88 Lean modules, checks the axiom dependencies of 357 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
+| `python3 verify.py --lean-fast` | Builds 93 Lean modules, checks the axiom dependencies of 373 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
 | `python3 verify.py --lean` | Builds the entire current Lean project, including 24 memory-intensive census computations, audits axiom dependencies and replays the proofs in Lean's kernel. Also runs the executable shell check. |
 | `python3 verify.py --zenodo DIR` | Checks both original downloads in `DIR` against [ZENODO.sha256](ZENODO.sha256). Use the downloaded PDF and ZIP with their original names. |
 
@@ -49,6 +49,8 @@ The proof can start from a nonempty collection of disjoint chairs on the grid. R
 5. [TwoHands](lean/Chair/TwoHands.lean) proves that each fixed registered binary tiling has exactly two full directional decorations, one in each hand. No mixture of hands is possible.
 6. [Proposition 2](lean/Chair/Sharp.lean) counts all symmetry motions on the grid, including those with a translation component. The [seed](lean/Chair/SeedSymmetry.lean) realizes all three bounds.
 7. [GapStats](lean/Chair/GapStats.lean) and [Completion](lean/Chair/Completion.lean) verify both passes of §17 and propagate the 8, then 18, then 22 guaranteed exterior cells to the whole lattice.
+
+**Why the corner condition matters.** A [periodic packing](lean/README.md#why-marked-pairs-alone-do-not-suffice) satisfies every face match and pairs every marked square. All its chairs are connected through marked contacts, yet only 7/9 of the lattice cells are occupied. This example separates the two local conditions. It leaves holes and therefore falls outside Theorem C.
 
 **What remains for Theorem C.** The paper allows arbitrary Euclidean placements and requires color agreement almost everywhere on shared area. Lean still needs to derive the local grid conditions from those hypotheses, exclude residual off-grid tiles and relate the spatial tilings and symmetries to their discrete representations. The [Lean project](lean/README.md) is partial. No main theorem A–E has a complete Lean proof yet. See the [verification record](lean/verification.txt) and [remaining steps](lean/PLAN.md).
 
