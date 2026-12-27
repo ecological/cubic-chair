@@ -4,9 +4,9 @@ import Std
 # Descent in the chair hierarchy (§5) and the one-color example (§6)
 
 The first two results separate the infinite argument from recognizability.
-The hypotheses on `outer`, `period`, and `parent` must still be derived from
-the chair geometry. The last results concern actual lattice cells and
-prove the periodic example for an undecorated chair directly.
+Period and PropositionOne derive the geometric descent step and use
+vanishes_of_descent on the registered grid. The last results here prove
+the periodic example for an undecorated chair directly.
 -/
 
 namespace Chair.Descent

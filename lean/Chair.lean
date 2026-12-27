@@ -20,3 +20,6 @@ import Chair.Rotations
 import Chair.Transfers
 import Chair.Transmission
 import Chair.Unique
+import Chair.Improper
+import Chair.PropositionOne
+import Chair.Existence

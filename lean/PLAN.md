@@ -4,9 +4,9 @@ The tasks below remain open except where the README records a checked component.
 
 ## Order of work
 
-1. **Finish Lemma 1 on the registered grid.** Certify the concrete numerical results and shell types described below. The search itself is proved sound, complete and free of duplicate answers.
-2. **Prove Proposition 1.** Recover the unique grouping and transport any putative translation period down through that grouping. This is the common argument behind all three constructions.
-3. **Complete Theorem C first.** Prove existence, the sharp symmetry bounds and registration from two colors in Euclidean space. Start the Euclidean definitions and registration work in parallel with the integer search. The two-color rule must be proved for arbitrary placements.
+1. **Checked on the registered grid.** Lemma 1, the unique grouping and aperiodicity in Proposition 1, and existence from the seed are proved. See [Existence](Chair/Existence.lean).
+2. **Finish the registered symmetry argument.** Derive the exact contact lists and the hand and symmetry conclusions of §§5–6.
+3. **Complete Theorem C first.** Prove existence, the sharp symmetry bounds and registration from two colors in Euclidean space. Develop the Euclidean definitions in parallel with the remaining symmetry arguments. The two-color rule must be proved for arbitrary placements.
 4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
 5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
 
@@ -26,19 +26,17 @@ The tasks below remain open except where the README records a checked component.
 | Binary | 1,194 | 572 | 197 | 53 |
 | Binary after reversal | | | 145 | 33 |
 
-The kernel has verified the touching and compatible columns. [ShellCheck.lean](ShellCheck.lean) reproduces the last two columns by running the search. The remaining work for Lemma 1 is to prove their values and the structural tests in the kernel.
+[LemmaOne](Chair/LemmaOne.lean) proves the last two columns and the three structural types with multiplicities 128, 16 and 1. [Improper](Chair/Improper.lean) also verifies the 245 improper matches. No extension assumption enters these results.
 
-### Next proof target
+### Proposition 1 and existence
 
-* Assign stable indices to the two candidate pools. Prove that each cell mask represents exactly its owners and each compatibility mask agrees with the full pose test, including cells outside the ring.
-* Prove a checker for a finite branching certificate. A successful leaf has no uncovered cell. A failed leaf must have a specific uncovered cell with no eligible owner. At a branch, check **all** eligible owners of one pivot exactly once. Recompute each child state by removing the covered cells and intersecting the compatibility masks. This permits a different pivot order from the executable search.
-* Relate the certified answers to `Covers.Cover`, then use `search_exactly_once` to compare them with the search up to permutation. Verify the full-rule determinant test, both sets of distinct poses, the inverse filter and the split 128 + 16 + 1. Verify the axial and diagonal displacements, the filled holes and the seven partners in the core. Do not assume an enumerated shell extends to a tiling.
+[Grouping](Chair/Grouping.lean) proves the unique assignment of each tile to a group. The argument uses a finite packing contradiction for two full parity classes. They would require 245 occupied cells in a window containing only 216 sites. This 245 is unrelated to the number of improper matches. Every core has an outer child with an axial sibling, so the existence of an outer tile follows from the grouping itself. No face-graph connectivity assumption is needed.
 
-### Proposition 1
+[PropositionOne](Chair/PropositionOne.lean) combines parent coverage, separation and mark transmission with descent of center periods. [Existence](Chair/Existence.lean) constructs the increasing seed and proves that the infinite union obeys both rules. The 30-pose table is a closed invariant for this construction.
 
-Establish the hole-owner grouping, uniqueness from the unmarked footprints, legal parent panels, common parity and transfer of periods. Apply `Descent.no_period_of_hierarchy` to rule out nonzero translations.
+### Next registered targets
 
-Derive the 21 sibling contacts, ordinary closure of size 30 and extended closure of size 32. Check closure under substitution and reflection, and that full-rule tilings have one hand. Construct the increasing seed, prove coverage on all scales, and bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Prove that erasing labels preserves the subdivision as a partition.
+Derive the 21 sibling contacts, equality of the ordinary closure with the 30-pose table and the extended closure of size 32. Prove that every registered binary contact lies in the extended list. Verify reflection invariance, and prove that registered full-rule tilings have one hand. Bound and attain 16 marked, 8 proper marked and 48 unmarked symmetries. Prove the required statements on which unmarked partitions can be realized with which labels.
 
 ## 3. Remove registration separately in each branch
 

@@ -28,8 +28,8 @@ import Chair.CensusBinaryPool5x
 
 The imported modules split the kernel computations so each Lean process checks
 at most twelve touching frames or four matching frames. The final theorem
-recombines those independently verified counts. The optimized shell search and its logical connection to
-`Covers.search_spec` remain to be proved.
+recombines those independently verified counts. The separate proofs of the search and
+its counts are in Pivot, Unique and LemmaOne.
 -/
 
 namespace Chair.Census

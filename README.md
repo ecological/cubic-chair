@@ -24,7 +24,7 @@ On Windows, use `py -3` in place of `python3`. The script checks the paper's sou
 | --- | --- |
 | `python3 verify.py --volume` | Compiles the independent C++17 traversal for the 11-network example and compares it with [the archived log](paper/anc/checks/volume.log). Requires g++ and about 1 GiB of free memory. |
 | `python3 verify.py --pdf` | Runs pdfLaTeX twice and writes `build/Cubic_Chair.pdf`. See the [TeX requirements](paper/README.md#read-or-rebuild). |
-| `python3 verify.py --lean-fast` | Builds 22 Lean targets, then runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
+| `python3 verify.py --lean-fast` | Builds 61 Lean modules, checks the axiom dependencies of 257 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
 | `python3 verify.py --lean` | Builds the entire current Lean project, including 24 memory-intensive census computations, audits axiom dependencies and replays the proofs in Lean's kernel. Also runs the executable shell check. |
 | `python3 verify.py --zenodo DIR` | Checks both original downloads in `DIR` against [ZENODO.sha256](ZENODO.sha256). Use the downloaded PDF and ZIP with their original names. |
 
@@ -38,13 +38,15 @@ The [workflow](.github/workflows/verify.yml) has read-only repository permission
 
 ## What Lean verifies
 
-The [Lean project](lean/README.md) is a **partial formalization**. The [recorded audit](lean/verification.txt) covers 145 declarations across the project. For a registered tiling, [Registered.lean](lean/Chair/Registered.lean) proves that its neighbors occur in the shell search, [Unique.lean](lean/Chair/Unique.lean) rules out duplicate solutions up to permutation, and [Reroot.lean](lean/Chair/Reroot.lean) proves that the reversal test keeps every genuine binary neighborhood.
+**The registered two-color rule admits a tiling, and every such tiling has an aperiodic unmarked partition.** The Lean theorem [registered_binary_aperiodic](lean/Chair/Existence.lean) combines the explicit seed in §6 with the grouping and descent argument in Proposition 1. Even the set of chair centers has no nonzero translation period.
 
-The [compiled Lean check](lean/ShellCheck.lean) reproduces 154 full-rule shells and 197 binary shells, with 145 retained after reversal. A proof of these numerical results in the kernel is still open. The 145 surviving shells and 145 audited declarations are unrelated counts.
+The [grid model](lean/Chair/Registered.lean) uses a common cubic lattice and represents each binary chair in a proper frame. The proof has three main steps.
 
-Elsewhere in the proof, [Panels.lean](lean/Chair/Panels.lean) derives the two classes of panel labels for the prescribed child placements, and [Rotations.lean](lean/Chair/Rotations.lean) proves the final rotation obstruction under explicit hypotheses.
+1. [Lemma 1](lean/Chair/LemmaOne.lean) proves the exact neighborhood counts. There are 154 full-rule shells and 197 binary shells. Reversal leaves 145 binary shells, with 128 outer I, 16 outer II and one core. The core fills the holes of exactly the seven prescribed partners.
+2. [Proposition 1](lean/Chair/PropositionOne.lean) proves unique grouping into eight-chair copies of the substitution. The rescaled groups form another legal binary tiling. A period would halve at every scale.
+3. [Existence](lean/Chair/Existence.lean) proves that the nested seed covers the infinite grid without overlaps and obeys both matching rules.
 
-The passage from arbitrary physical tilings to those hypotheses still requires the arguments in the paper. No main theorem has an end-to-end Lean proof yet. The [proof plan](lean/PLAN.md) lists the remaining steps, starting with certifying the numerical results of Lemma 1.
+The [Lean project](lean/README.md) is a partial formalization of the paper. Theorem C also requires passage from arbitrary Euclidean placements to the grid model and the sharp symmetry bounds. No main theorem A–E has a complete Lean proof yet. See the [verification record](lean/verification.txt) and [remaining steps](lean/PLAN.md).
 
 ## Citation and provenance
 

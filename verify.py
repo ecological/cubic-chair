@@ -52,16 +52,6 @@ def build_pdf():
     print("Built", out / "Cubic_Chair.pdf")
 
 
-def check_lean_fast():
-    # Compile all ordinary proof modules and the census definitions. The
-    # 24 costly reductions and the axiom audit are part of the full run.
-    os.environ.setdefault("LEAN_NUM_THREADS", "1")
-    targets = ["Chair." + path.stem for path in sorted((LEAN / "Chair").glob("*.lean"))
-               if not path.stem.startswith("Census") or path.stem == "CensusCore"]
-    run(LEAN, "lake", "build", *targets)
-    print(f"Built {len(targets)} Lean targets in the quick check.")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true", help="run all Python checks (default with no flags)")
@@ -69,7 +59,7 @@ def main():
     parser.add_argument("--pdf", action="store_true", help="build the paper in build/ with pdfLaTeX")
     parser.add_argument("--zenodo", type=Path, metavar="DIR", help="check both downloaded Zenodo files in DIR")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--lean-fast", action="store_true", help="build ordinary Lean proofs and run the compiled shell cross-check")
+    group.add_argument("--lean-fast", action="store_true", help="build and audit ordinary Lean proofs and run the compiled shell cross-check")
     group.add_argument("--lean", action="store_true", help="run the full Lean build, axiom audit and replay")
     options = parser.parse_args()
     if sys.version_info < (3, 10) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
@@ -88,7 +78,7 @@ def main():
         if options.lean:
             run(LEAN, sys.executable, "audit.py")
         else:
-            check_lean_fast()
+            run(LEAN, sys.executable, "audit.py", "--quick", "--skip-replay")
         # This is a numerical regression test. Its output is never used as a proof.
         run(LEAN, "lake", "exe", "shellcheck")
 

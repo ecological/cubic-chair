@@ -1,36 +1,47 @@
-Verification checkpoint, 23 December 2026
+Verification checkpoint, 27 December 2026
 Lean 4.31.0 on Linux
 
-The project built with all 24 census computations. Audit.lean reported 145
-distinct theorem declarations. The dependency check found only propext,
-Classical.choice and Quot.sound. No proof uses an admitted goal, custom
-axiom or native_decide.
+This update built and replayed the 61 modules in the quick audit, including
+all 39 new modules. The axiom audit reported 257 distinct declarations.
+The only dependencies reported were propext, Classical.choice and Quot.sound.
+No proof uses an admitted goal, a custom axiom or native_decide.
 
-Replay coverage
-  40 modules in the previous clean build, including all census computations
-  22 modules replayed on this update, including the seven new modules
-  47 distinct proof modules in Chair/ across the two passes
+The 23 December checkpoint covered 145 declarations, including the 30
+standalone placement-count declarations omitted by the quick audit.
+The 24 computation modules and their dependencies are unchanged. Only a
+documentation comment changed in their summary module Chair.Census.
+The current full audit lists 287 declarations across 86 proof modules.
+The 25 standalone modules were not rebuilt in the December 27 pass.
 
-The 25 census modules omitted from the second pass had unchanged source
-and dependencies. Run python3 audit.py in a fresh clone to replay the
-entire project in one pass. The wrapper builds the 24 census computations
-in sequence to limit memory use.
+Reproduce the build, axiom checks and kernel replay in lean/
+  python3 audit.py --quick     ordinary modules including the registered result
+  python3 audit.py             also run the standalone placement counts
+  lake exe shellcheck          separate compiled regression test
 
-Kernel-checked counts from Chair.Census.candidate_counts
-  Full rule     2,388 touching placements, 307 matching placements
-  Binary rule   1,194 touching placements, 572 matching placements
+Shell census in the kernel
+  Chair.Census.candidate_counts           2388 to 307 full, 1194 to 572 binary
+  Chair.Census.Sparse.fullPool_improper   245 improper matches among 307
+  Chair.Census.shell_counts               154 full shells, 34 distinct poses
+                                           197 binary shells, 53 distinct poses
+                                           145 retained, 33 distinct poses
+  Chair.Census.type_counts                128 outer I, 16 outer II, 1 core
+  Chair.Census.lemma_one                  all full shell poses proper, exact
+                                           binary signatures and core partners
 
-The kernel also checked the search specification, absence of duplicates
-up to permutation, coverage of registered neighborhoods and safety of the
-binary reversal filter. The geometric passage from arbitrary placements
-to registered poses remains open.
+The nine generated files reproduced byte for byte. The compiled shell
+enumeration agreed with the counts. All branching exclusions and all
+witness rows are checked in Lean independently of the Python generators.
 
-Executable cross-check from lake exe shellcheck
-  Full rule     154 shells, 34 poses, all proper
-  Binary rule   197 shells, 53 poses
-  Retained      145 shells, 33 poses
-  Types         128 outer I, 16 outer II, 1 core
+Registered hierarchy and existence
+  Chair.Census.proposition_one
+    Unique grouping, legal rescaled parent and no unmarked period.
+  Chair.Census.GridTiling.no_center_period
+    Even the set of centers has no nonzero lattice period.
+  Chair.Census.seed_tiling
+    The nested union covers the infinite grid and obeys both rules.
+  Chair.Census.registered_binary_aperiodic
+    Existence and aperiodicity for the registered binary model.
 
-The compiled Lean program agreed with the paper's Python checks. The
-shell counts and classification above remain to be certified in the
-kernel. See PLAN.md for the remaining obligations.
+These results assume a common grid and proper representatives for binary
+chairs. Euclidean registration and the sharp symmetry bounds in Theorem C
+are separate obligations. See PLAN.md.

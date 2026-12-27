@@ -4,6 +4,7 @@ import Chair
 
 #print axioms Chair.BallSteps.ball_reduction
 
+/- Begin standalone placement counts -/
 #print axioms Chair.Census.full_touching_0
 #print axioms Chair.Census.full_touching_1
 #print axioms Chair.Census.full_touching_2
@@ -34,6 +35,7 @@ import Chair
 #print axioms Chair.Census.binary_touching_count
 #print axioms Chair.Census.binary_pool_count
 #print axioms Chair.Census.candidate_counts
+/- End standalone placement counts -/
 
 #print axioms Chair.Contacts.panel_data
 #print axioms Chair.Contacts.ordinary_check
@@ -163,3 +165,211 @@ import Chair
 #print axioms Chair.Census.FaceNeighbor.inverse
 #print axioms Chair.Census.GridTiling.inverse_used
 #print axioms Chair.Census.GridTiling.retained_shell
+
+/- Registered shell and hierarchy proofs -/
+
+/- Axial -/
+#print axioms Chair.Census.relative_offset
+#print axioms Chair.Census.undo_pose
+#print axioms Chair.Census.around_original
+#print axioms Chair.Census.axial_facts
+#print axioms Chair.Census.GridTiling.around_root
+#print axioms Chair.Census.axial_in_shell
+#print axioms Chair.Census.outer_step_of_shell
+#print axioms Chair.Census.core_of_no_axis
+
+/- BinaryOwners -/
+#print axioms Chair.Census.Sparse.binary_owners
+
+/- BinaryTreeCheck -/
+#print axioms Chair.Census.Sparse.binary_tree_check
+#print axioms Chair.Census.Sparse.binary_leaf_count
+
+/- Branch -/
+#print axioms Chair.Census.shell_upper_bound
+
+/- BranchSplit -/
+#print axioms Chair.Census.branchCheck_of_children
+
+/- CensusTransfer -/
+#print axioms Chair.Census.distinct_of_codes
+#print axioms Chair.Census.Represents.used_subset
+#print axioms Chair.Census.Represents.used_le
+#print axioms Chair.Census.Represents.reversal
+#print axioms Chair.Census.Represents.length_le
+#print axioms Chair.Census.Represents.converse
+#print axioms Chair.Census.shell_lower_bounds
+#print axioms Chair.Census.shell_exact_counts
+
+/- CoreParity -/
+#print axioms Chair.Census.GroupAt.outer_offset
+#print axioms Chair.Census.group_outer_exists
+#print axioms Chair.Census.group_parity
+#print axioms Chair.Census.OuterAt.translate
+#print axioms Chair.Census.center_period_even
+
+/- Erasure -/
+#print axioms Chair.Census.displacement_of_containment
+#print axioms Chair.Census.center_of_containment
+#print axioms Chair.Census.GridTiling.integral_shift
+#print axioms Chair.Census.GridTiling.center_of_unmarked
+
+/- ExampleStats -/
+#print axioms Chair.Census.Examples.full_distinct
+#print axioms Chair.Census.Examples.binary_distinct
+#print axioms Chair.Census.Examples.full_sizes
+#print axioms Chair.Census.Examples.binary_sizes
+
+/- Existence -/
+#print axioms Chair.Census.level_legal
+#print axioms Chair.Census.limit_pair
+#print axioms Chair.Census.limit_frame
+#print axioms Chair.Census.seed_tiling
+#print axioms Chair.Census.registered_binary_aperiodic
+
+/- FullOwners -/
+#print axioms Chair.Census.Sparse.full_owners
+
+/- FullTreeCheck -/
+#print axioms Chair.Census.Sparse.full_tree_check
+#print axioms Chair.Census.Sparse.full_leaf_count
+
+/- GroupGeometry -/
+#print axioms Chair.Census.GroupAt.mem
+#print axioms Chair.Census.GroupAt.child_outer
+#print axioms Chair.Census.group_footprint
+
+/- Grouping -/
+#print axioms Chair.Census.child_self
+#print axioms Chair.Census.pose_assoc
+#print axioms Chair.Census.pose_cancel
+#print axioms Chair.Census.GridTiling.group_iff
+#print axioms Chair.Census.GridTiling.child_of_filled
+#print axioms Chair.Census.GridTiling.unique_group
+#print axioms Chair.Census.GridTiling.grouping
+#print axioms Chair.Census.GridTiling.grouping_unique
+
+/- Improper -/
+#print axioms Chair.Census.Sparse.fullPool_perm
+#print axioms Chair.Census.Sparse.fullPool_length
+#print axioms Chair.Census.Sparse.fullPool_improper
+
+/- Inflation -/
+#print axioms Chair.Census.inflate_covers
+#print axioms Chair.Census.inflate_siblings
+#print axioms Chair.Census.inflate_pair
+
+/- LemmaOne -/
+#print axioms Chair.Census.full_upper
+#print axioms Chair.Census.binary_upper
+#print axioms Chair.Census.full_exhaustive
+#print axioms Chair.Census.binary_exhaustive
+#print axioms Chair.Census.shell_counts
+#print axioms Chair.Census.type_counts
+#print axioms Chair.Census.lemma_one
+#print axioms Chair.Census.GridTiling.binary_classification
+#print axioms Chair.Census.GridTiling.full_proper
+
+/- LocalGroup -/
+#print axioms Chair.Census.GridTiling.hole_neighbor
+#print axioms Chair.Census.GridTiling.hole_displacement
+#print axioms Chair.Census.GridTiling.hole_owner
+#print axioms Chair.Census.partner_hole
+#print axioms Chair.Census.Classified.core_of_partners
+#print axioms Chair.Census.partner_neighbor
+#print axioms Chair.Census.Classified.core_iff_group
+#print axioms Chair.Census.GridTiling.filled_neighbor
+
+/- Outer -/
+#print axioms Chair.Census.GridTiling.shell_at
+#print axioms Chair.Census.GridTiling.outer_step
+#print axioms Chair.Census.GridTiling.outer_class
+#print axioms Chair.Census.diagonal_odd
+#print axioms Chair.Census.GridTiling.outer_hole
+
+/- Owners -/
+#print axioms Chair.Census.poseAt_cell
+#print axioms Chair.Census.screen_full
+#print axioms Chair.Census.screen_binary
+
+/- ParentGrid -/
+#print axioms Chair.Census.expand_inj
+#print axioms Chair.Census.expand_of_parity
+#print axioms Chair.Census.expanded_group_footprint
+#print axioms Chair.Census.site_of_mem
+#print axioms Chair.Census.parent_occupancy
+
+/- Parity -/
+#print axioms Chair.Census.axial_closure
+#print axioms Chair.Census.GridTiling.unique_full_parity
+#print axioms Chair.Census.GridTiling.axial_class
+
+/- Period -/
+#print axioms Chair.Census.GridTiling.some_group
+#print axioms Chair.Census.GridTiling.outer_parity
+#print axioms Chair.Census.GridTiling.common_parity
+#print axioms Chair.Census.GridTiling.halve_period
+#print axioms Chair.Census.outer_period
+#print axioms Chair.Census.GridTiling.parent_center
+#print axioms Chair.Census.GridTiling.parent_period
+
+/- PropositionOne -/
+#print axioms Chair.Census.GridTiling.group_disjoint
+#print axioms Chair.Census.GridTiling.parent_grid
+#print axioms Chair.Census.GridTiling.no_center_period
+#print axioms Chair.Census.GridTiling.no_unmarked_period
+#print axioms Chair.Census.GridTiling.no_doubled_shift
+#print axioms Chair.Census.proposition_one
+
+/- Reject -/
+#print axioms Chair.Census.rejectFull_safe
+#print axioms Chair.Census.rejectBinary_safe
+
+/- Seams -/
+#print axioms Chair.Census.parent_match
+
+/- SeedChecks -/
+#print axioms Chair.Census.sibling_closed
+#print axioms Chair.Census.seam_closed
+#print axioms Chair.Census.ordinary_binary
+
+/- SeedLimit -/
+#print axioms Chair.Census.seed_facts
+#print axioms Chair.Census.level_mono
+#print axioms Chair.Census.level_frame
+#print axioms Chair.Census.level_cover
+#print axioms Chair.Census.limit_cover
+
+/- SeedMotion -/
+#print axioms Chair.Census.relative_move
+#print axioms Chair.Census.inflate_relative
+#print axioms Chair.Census.adjacent_spec
+#print axioms Chair.Census.adjacent_unmove
+#print axioms Chair.Census.adjacent_of_across
+#print axioms Chair.Census.ordinary_matches
+
+/- ShellTypes -/
+#print axioms Chair.Census.shellSignature_perm
+#print axioms Chair.Census.Classified.perm
+#print axioms Chair.Census.Examples.full_proper
+#print axioms Chair.Census.Examples.retained_classification
+#print axioms Chair.Census.Examples.type_counts
+#print axioms Chair.Census.full_proper_of_represents
+#print axioms Chair.Census.classified_of_represents
+#print axioms Chair.Census.Represents.countSignature_le
+#print axioms Chair.Census.type_counts_of_represents
+#print axioms Chair.Census.Classified.core_partners
+#print axioms Chair.Census.GridTiling.classified_shell
+#print axioms Chair.Census.GridTiling.proper_neighbor
+
+/- Valid -/
+#print axioms Chair.Census.Examples.full_valid
+#print axioms Chair.Census.Examples.binary_valid
+
+/- Witness -/
+#print axioms Chair.Census.fullPair_sound
+#print axioms Chair.Census.binaryPair_sound
+#print axioms Chair.Census.fullCandidate_sound
+#print axioms Chair.Census.binaryCandidate_sound
+#print axioms Chair.Census.fullWitness_sound
+#print axioms Chair.Census.binaryWitness_sound
