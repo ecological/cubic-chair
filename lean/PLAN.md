@@ -5,14 +5,14 @@ The tasks below remain open except where the README records a checked component.
 ## Order of work
 
 1. **Checked on the registered grid.** Lemma 1, Propositions 1 and 2, existence, repeated unique grouping, common handedness for the directional rule, and the two passes of §17 are proved. [RegisteredC](Chair/RegisteredC.lean) assembles the grid conclusions of Theorem C.
-2. **Derive the grid hypotheses.** Prove the two local conditions of [PartialChair](Chair/Pairing.lean) for the chairs on the grid of one chosen tile. The entire grid then follows.
-3. **Complete Theorem C first.** Transfer the seed, unmarked periods, hierarchy and symmetry results between real space and the discrete model. The starting hypotheses must allow arbitrary placements and color matching almost everywhere.
+2. **Checked in spatial coordinates.** [SpatialBinary](Chair/SpatialBinary.lean) proves existence, registration, the hierarchy on the resulting poses, and aperiodicity of unmarked closed solids and centers. Relative placements are arbitrary. The result is parametric in the scalar field and a predicate for negligible sets.
+3. **Complete Theorem C first.** Instantiate the real-space model, identify the geometric hierarchy, and prove the spatial symmetry correspondence in both directions.
 4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
 5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
 
 ## 1. Choose a common mathematical language
 
-* In a later Mathlib layer use Euclidean three-space, all its isometric equivalences, and finite face-connected sets of lower corners. Represent physical copies by the closed sets that are their images, with the transported markings when needed. A tiling covers all points and distinct copies have disjoint interiors. A symmetry permutes that family. The symmetry of the union alone is irrelevant. Prove local finiteness by placing disjoint interior balls in bounded regions.
+* In a later Mathlib layer use Euclidean three-space, all its isometric equivalences, and finite face-connected sets of lower corners. Represent physical copies by the closed sets that are their images, with the transported markings when needed. A tiling covers all points and distinct copies have disjoint interiors. A symmetry permutes that family. The symmetry of the union alone is irrelevant. For unit cubes, [LocalFinite](Chair/LocalFinite.lean) already gives a finite mesh proof in a unit window.
 * Distinguish signed frames from distinct copies. Prove the ordinary, binary, full-rule, P and Q frame stabilizers needed in each argument. A binary copy has a unique proper representative even when the original placement is improper. A common handedness is a conclusion for the physical solids. Theorems A, B and C must allow arbitrary relative placements at the outset.
 * Connect lower corners, doubled cell centers, box centers and scaled node coordinates. Prove the integer footprint results transfer to closed solids, including boundary points. Establish the equivalence between area matching and agreement on whole panels only after registration. Define erasure, the induced partition, symmetry and translation classes precisely.
 
@@ -50,12 +50,15 @@ The tasks below remain open except where the README records a checked component.
 
 **Why both hypotheses appear.** The [periodic packing](Chair/Porous.lean) is a counterexample to deducing coverage solely from marked pairs and separation, even if the graph of marked contacts is connected. A proof of registration must use some additional consequence of the ambient tiling. The corner rule is sufficient.
 
-**Remaining geometric steps**
+**Checked spatial argument.** The [rigid motion theorem](Chair/RigidSpace.lean) represents all distance-preserving placements. [SolidTiling](Chair/SolidTiling.lean) connects closed tiles to constituent cubes. [SpatialPairing](Chair/SpatialPairing.lean) gives a different proof of the marked-square assertion in §16. The opposite cube meets the protected corner, and its bottom face covers an open rectangle there. Agreement forces that face to be marked. A sideways extension across either protected edge would meet a blank panel or a wall. The corner theorem then identifies the entire square. Thus no additional planar path or cut lemmas are needed for this route.
 
-1. Choose one tile, fix its grid and retain every tile aligned with it. Derive local finiteness and equality of opposing planar marked unions from the spatial hypotheses.
-2. Turn the [protected edge table](Chair/Protected.lean) into boundary segments. Prove common axes within each planar component and across its two sides. Establish disjoint interiors, generic cuts and the protected-end condition. [Cuts](Chair/Cuts.lean) then gives identical squares, using protection on just one side. Deduce whole marked partners on the chosen grid.
-3. At a site with neighbors on all three axes, find a cube at the incident corner with inward directions containing an open box about a positive direction. Prove cone closure and exclusion of the three adjacent open octants by disjointness. [Cone](Chair/Cone.lean) uses a first crossing and a perturbation inside the box, including simultaneous crossings. [Orthant](Chair/Orthant.lean) identifies the cube vertex and axes. Instantiate the scalar laws over the reals and recover the entire registered chair containing the cube.
-4. Apply [RegisteredC](Chair/RegisteredC.lean), exclude remaining spatial copies and identify the spatial symmetries, including those of erased tilings. Conversely realize the discrete seed by closed tiles and prove the required area matching.
+[OneCube](Chair/OneCube.lean) registers the whole chair from one cube and supplies the corner rule. [SpatialCompletion](Chair/SpatialCompletion.lean) obtains the full grid and excludes every residual tile. [SpatialBinary](Chair/SpatialBinary.lean) gives existence from the registered seed and rules out translations of the original centers and unmarked solids. [PorousSpatial](Chair/PorousSpatial.lean) excludes a completion of the 7/9 packing even by arbitrarily oriented chairs without color restrictions.
+
+**Remaining steps for Theorem C**
+
+1. Specialize the ordered field to the reals and the negligible-set predicate to planar Lebesgue nullity. Verify integer floors and the three null-set laws. Identify the coordinate interiors and relative panel interiors with their Euclidean counterparts. Account for discarded edges when comparing with the paper's shared-area convention.
+2. Transport the registered groupings to unions of spatial tiles at every doubled scale. Check that every allowed physical decomposition gives a registered grouping, so uniqueness has the intended geometric meaning.
+3. Prove every spatial symmetry of the marked family or the erased partition gives the corresponding grid motion, and conversely. Carry the grid bounds and the example attaining them through this identification.
 
 ### B, §§14–15
 

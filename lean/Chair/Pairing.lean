@@ -130,35 +130,57 @@ private theorem direction : ∀ r ∈ rotations, ∀ u ∈ normals,
 private theorem normal_ok : ∀ r ∈ rotations, ∀ u ∈ normals, act r u ∈ normals := by
   decide +kernel
 
-/-- In a complete grid tiling, the owner of the opposite site exposes
-the required panel. This also proves the converse of the local test. -/
-theorem GridTiling.paired (t : GridTiling rotations binaryBetween T) : Paired T := by
+private theorem opposite_owner {v n w : Vec} (hf : p.h ∈ rotations)
+    (out : add v (twice n) ∉ V) (hw : w ∈ V)
+    (e : cell q w = add (cell p v) (twice (act p.h n))) : p ≠ q := by
+  rintro rfl
+  have eq := cell_inj hf (e.trans (other_cell p v n).symm)
+  exact out (eq ▸ hw)
+
+/-- To pair a marked square it suffices to occupy the opposite site
+and to know that any panel facing it there is marked. Separation
+ensures the opposite tile exposes such a panel. -/
+theorem paired_of_steps (fr : ∀ p, T p → p.h ∈ rotations)
+    (sep : ∀ p, T p → ∀ q, T q → p ≠ q → ∀ x ∈ cells p, x ∉ cells q)
+    (step : ∀ p, T p → ∀ v n i, ((v,n),i) ∈ panels.zipIdx 1 → marked i = true →
+      Occupied T (add (cell p v) (twice (act p.h n))) ∧
+      ∀ q, T q → ∀ w m j, ((w,m),j) ∈ panels.zipIdx 1 →
+        cell q w = add (cell p v) (twice (act p.h n)) →
+        add (act p.h n) (act q.h m) = zero → marked j = true) : Paired T := by
   intro p hp i hi mi
   obtain ⟨⟨⟨v,n⟩,j⟩,he,hij⟩ := List.mem_map.mp hi
   change j = i at hij
   subst j
   obtain ⟨hv,hn,hnv⟩ := panel_spec _ he
-  let x := add v (twice n)
-  have hx : x ∈ ring := (mem_ring_iff x).mpr ⟨hnv,v,hv,n,hn,rfl⟩
-  have hs := ring_site (t.frame p hp) hx
-  obtain ⟨q,hq,hxq⟩ := t.cover _ hs
+  obtain ⟨⟨q,hq,hxq⟩,matchMark⟩ := step p hp v n i he mi
   obtain ⟨w,hw,ew⟩ := List.mem_map.mp hxq
-  have ne : p ≠ q := by
-    rintro rfl
-    have heq : w = x := cell_inj (t.frame p hp) ew
-    exact hnv (show x ∈ V from heq ▸ hw)
-  have step := ew.trans (other_cell p v n)
-  obtain ⟨m,hm,op⟩ := direction _ (t.frame q hq) _ (normal_ok _ (t.frame p hp) _ hn)
+  have ne := opposite_owner (fr p hp) hnv hw ew
+  obtain ⟨m,hm,op⟩ := direction _ (fr q hq) _ (normal_ok _ (fr p hp) _ hn)
   have out : add w (twice m) ∉ V := by
     intro bad
-    have eq := (other_cell q w m).trans (back op step).symm
-    exact t.separate p hp q hq ne _ (List.mem_map.mpr ⟨_,hv,rfl⟩)
+    have eq := (other_cell q w m).trans (back op ew).symm
+    exact sep p hp q hq ne _ (List.mem_map.mpr ⟨_,hv,rfl⟩)
       (List.mem_map.mpr ⟨_,bad,eq⟩)
   obtain ⟨j,_,hj⟩ := panel_exists _ hw _ hm out
-  have h : (i,j) ∈ across p q := (mem_across_iff _ _ _ _).mpr ⟨v,n,w,m,he,hj,op,step⟩
-  have eq : marked i = marked j :=
-    beq_iff_eq.mp (List.all_eq_true.mp (t.matchFaces _ hp _ hq ne) _ h)
-  exact ⟨q,hq,ne,j,h,eq.symm.trans mi⟩
+  have h : (i,j) ∈ across p q := (mem_across_iff _ _ _ _).mpr ⟨v,n,w,m,he,hj,op,ew⟩
+  exact ⟨q,hq,ne,j,h,matchMark q hq w m j hj ew op⟩
+
+/-- In a complete grid tiling, the owner of the opposite site exposes
+the required panel. This also proves the converse of the local test. -/
+theorem GridTiling.paired (t : GridTiling rotations binaryBetween T) : Paired T := by
+  apply paired_of_steps t.frame t.separate
+  intro p hp v n i he mi
+  obtain ⟨hv,hn,hnv⟩ := panel_spec _ he
+  constructor
+  · have hx : add v (twice n) ∈ ring := (mem_ring_iff _).mpr ⟨hnv,v,hv,n,hn,rfl⟩
+    rw [← other_cell]
+    exact t.cover _ (ring_site (t.frame p hp) hx)
+  · intro q hq w m j hj ew op
+    have ne := opposite_owner (t.frame p hp) hnv (panel_spec _ hj).1 ew
+    have h : (i,j) ∈ across p q := (mem_across_iff _ _ _ _).mpr ⟨v,n,w,m,he,hj,op,ew⟩
+    have eq : marked i = marked j :=
+      beq_iff_eq.mp (List.all_eq_true.mp (t.matchFaces _ hp _ hq ne) _ h)
+    exact eq.symm.trans mi
 
 /-- A characterization with neither global coverage nor a separate
 matching assumption on blank faces in the left-hand predicate. -/

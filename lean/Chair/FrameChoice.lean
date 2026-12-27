@@ -46,7 +46,7 @@ private theorem swap_panels : ∀ e ∈ panels.zipIdx 1, ∃ f ∈ panels.zipIdx
 
 /-- Recover the original occupied cell, outward normal and mark of
 a panel given in the proper frame. -/
-private theorem proper_panel (p : Pose) {v n : Vec} {i : Nat}
+theorem proper_panel (p : Pose) {v n : Vec} {i : Nat}
     (h : ((v,n),i) ∈ panels.zipIdx 1) :
     ∃ u m j, ((u,m),j) ∈ panels.zipIdx 1 ∧ marked j = marked i ∧
       cell p u = cell (properPose p) v ∧ act p.h m = act (properPose p).h n := by

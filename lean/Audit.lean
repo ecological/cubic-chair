@@ -555,3 +555,245 @@ import Chair
 #print axioms Chair.Census.GridTiling.distinct_hands
 #print axioms Chair.Census.GridTiling.recover_hand
 #print axioms Chair.Census.two_directions
+
+/- Spatial cubes and registration -/
+
+/- FrameChoice -/
+#print axioms Chair.Census.proper_panel
+
+/- Pairing -/
+#print axioms Chair.Census.paired_of_steps
+
+/- AreaRule -/
+#print axioms Chair.Spatial.AreaRule.exposed
+
+/- BoxCover -/
+#print axioms Chair.Spatial.finite_box_cover
+
+/- CellChart -/
+#print axioms Chair.Spatial.corner_transport
+
+/- CenterSpace -/
+#print axioms Chair.Spatial.RepresentsPose.center
+#print axioms Chair.Spatial.center_iff_grid
+#print axioms Chair.Spatial.registered_no_center_period
+#print axioms Chair.Spatial.chart_center
+#print axioms Chair.Spatial.chart_no_center_period
+
+/- Chart -/
+#print axioms Chair.Spatial.chart_onto
+#print axioms Chair.Spatial.pull_coord
+#print axioms Chair.Spatial.pull_contains
+#print axioms Chair.Spatial.pull_inside
+
+/- ChooseAxes -/
+#print axioms Chair.Spatial.choose_axes
+
+/- ComposeChart -/
+#print axioms Chair.Spatial.cube_of_coord
+#print axioms Chair.Spatial.toSeed_part
+#print axioms Chair.Spatial.compose_chart
+
+/- Corner -/
+#print axioms Chair.Spatial.incident_cube
+#print axioms Chair.Spatial.corner_from_open
+#print axioms Chair.Spatial.corner_at_origin
+
+/- CornerCell -/
+#print axioms Chair.Spatial.neighbor_box
+#print axioms Chair.Spatial.avoid_open_neighbors
+#print axioms Chair.Spatial.corner_alignment
+#print axioms Chair.Spatial.dot_axis
+#print axioms Chair.Spatial.aligned_cell
+
+/- CubeClosed -/
+#print axioms Chair.Spatial.dot_box
+#print axioms Chair.Spatial.coord_box
+#print axioms Chair.Spatial.cube_closed
+
+/- CubeMotion -/
+#print axioms Chair.Spatial.dot_move
+#print axioms Chair.Spatial.dot_expand
+#print axioms Chair.Spatial.coord_move
+#print axioms Chair.Spatial.coord_origin
+
+/- EncodeFrame -/
+#print axioms Chair.Spatial.encode_frame
+#print axioms Chair.Spatial.place_frame
+
+/- ExposedRule -/
+#print axioms Chair.Spatial.ExposedRule.rectangles
+
+/- FacePatch -/
+#print axioms Chair.Spatial.bottom_coord
+#print axioms Chair.Spatial.bottom_projection
+#print axioms Chair.Spatial.bottom_patch
+#print axioms Chair.Spatial.bottom_whole
+
+/- GridPoints -/
+#print axioms Chair.Spatial.axial_normal
+#print axioms Chair.Spatial.site_plus
+#print axioms Chair.Spatial.site_minus
+#print axioms Chair.Spatial.lower_plus
+#print axioms Chair.Spatial.lower_minus
+#print axioms Chair.Spatial.lower_onto
+#print axioms Chair.Spatial.lower_injective
+
+/- GuardTransport -/
+#print axioms Chair.Spatial.registered_rotation
+#print axioms Chair.Spatial.guard_transport
+
+/- LayerCells -/
+#print axioms Chair.Spatial.axis_target
+#print axioms Chair.Spatial.axis_neighbor
+#print axioms Chair.Spatial.axis_below
+
+/- LayerFaces -/
+#print axioms Chair.Spatial.layer_inside
+#print axioms Chair.Spatial.under_face
+
+/- LocalFinite -/
+#print axioms Chair.Spatial.Cube.entry_bound
+#print axioms Chair.Spatial.local_finite
+
+/- MarkedSquare -/
+#print axioms Chair.Spatial.marked_square
+
+/- NoExtras -/
+#print axioms Chair.Spatial.Cube.inhabited_inside
+#print axioms Chair.Spatial.floor_cell
+#print axioms Chair.Spatial.grid_covers_space
+#print axioms Chair.Spatial.no_extras
+
+/- OneCube -/
+#print axioms Chair.Spatial.register_frame
+#print axioms Chair.Spatial.register_one
+#print axioms Chair.Spatial.registered_embedded
+#print axioms Chair.Spatial.registered_corner
+
+/- OpenBox -/
+#print axioms Chair.Spatial.Near.inter
+#print axioms Chair.Spatial.inside_near
+
+/- OrderField -/
+#print axioms Chair.Spatial.field_laws
+#print axioms Chair.Spatial.small_linear
+
+/- PanelCoord -/
+#print axioms Chair.Spatial.panel_coord
+
+/- PanelHeight -/
+#print axioms Chair.Spatial.face_slot
+
+/- PanelRead -/
+#print axioms Chair.Spatial.read_below
+#print axioms Chair.Spatial.read_above
+
+/- PanelTouch -/
+#print axioms Chair.Spatial.point_across
+#print axioms Chair.Spatial.touch_across
+
+/- PartCoordinates -/
+#print axioms Chair.Spatial.lower_oriented
+#print axioms Chair.Spatial.transport_part
+
+/- PlaneAxis -/
+#print axioms Chair.Spatial.plane_axis
+
+/- PlaneCover -/
+#print axioms Chair.Spatial.plane_cover
+
+/- PorousSpatial -/
+#print axioms Chair.Census.Porous.saturated
+#print axioms Chair.Census.Porous.maximal
+#print axioms Chair.Spatial.porous_no_completion
+
+/- Rational -/
+#print axioms Chair.Spatial.rational_floor
+
+/- RealizeArea -/
+#print axioms Chair.Spatial.realized_colors
+#print axioms Chair.Spatial.realized_area
+
+/- RealizeGrid -/
+#print axioms Chair.Spatial.realized_separated
+#print axioms Chair.Spatial.realized_cover
+
+/- RealizePose -/
+#print axioms Chair.Spatial.pose_normal
+#print axioms Chair.Spatial.pose_exists
+#print axioms Chair.Spatial.pose_part_coord
+#print axioms Chair.Spatial.pose_unique
+
+/- RectangleChange -/
+#print axioms Chair.Spatial.RectangleRule.change
+
+/- RectangleRule -/
+#print axioms Chair.Spatial.chart_sep
+#print axioms Chair.Spatial.chart_cover
+
+/- RegisteredSep -/
+#print axioms Chair.Spatial.AtCell.unique_lower
+#print axioms Chair.Spatial.represents_unique
+#print axioms Chair.Spatial.parts_disjoint
+#print axioms Chair.Spatial.registered_sep
+
+/- RigidSpace -/
+#print axioms Chair.Spatial.isometry_chart
+#print axioms Chair.Spatial.isometry_iff_seed
+#print axioms Chair.Spatial.isometry_bijective
+
+/- Sampling -/
+#print axioms Chair.Spatial.finite_net
+#print axioms Chair.Spatial.finite_net3
+
+/- SeedChart -/
+#print axioms Chair.Spatial.coord_seedInv
+#print axioms Chair.Spatial.seedInv_coord
+#print axioms Chair.Spatial.toSeed_coord
+#print axioms Chair.Spatial.toSeed_part_coord
+#print axioms Chair.Spatial.toSeed_separated
+#print axioms Chair.Spatial.toSeed_cover
+#print axioms Chair.Spatial.coord_distance
+#print axioms Chair.Spatial.seed_chart
+
+/- ShiftPart -/
+#print axioms Chair.Spatial.cell_alignment
+#print axioms Chair.Spatial.part_alignment
+#print axioms Chair.Spatial.coords_cell
+
+/- ShortMoves -/
+#print axioms Chair.Spatial.Along.weaken
+#print axioms Chair.Spatial.Along.both
+#print axioms Chair.Spatial.Along.witness
+#print axioms Chair.Spatial.along_three
+#print axioms Chair.Spatial.along_interval
+#print axioms Chair.Spatial.move_to_inside
+#print axioms Chair.Spatial.inside_in_box
+
+/- SolidSpace -/
+#print axioms Chair.Spatial.solid_center
+#print axioms Chair.Spatial.SolidPeriod.centers
+
+/- SolidTiling -/
+#print axioms Chair.Spatial.Separated.solid_disjoint
+#print axioms Chair.Spatial.solid_tiling_iff
+
+/- SpatialBinary -/
+#print axioms Chair.Spatial.spatial_binary
+#print axioms Chair.Spatial.noPoints_law
+#print axioms Chair.Spatial.rational_binary
+
+/- SpatialCompletion -/
+#print axioms Chair.Spatial.complete_chart
+#print axioms Chair.Spatial.spatial_registration
+#print axioms Chair.Spatial.spatial_center_aperiodic
+
+/- SpatialPairing -/
+#print axioms Chair.Spatial.rectangle_paired
+
+/- Tangent -/
+#print axioms Chair.Spatial.contains_inward
+#print axioms Chair.Spatial.inward_cone
+#print axioms Chair.Spatial.inward_segment
+#print axioms Chair.Spatial.inward_rays

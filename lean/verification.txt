@@ -1,13 +1,13 @@
 Verification checkpoint, 27 December 2026
 Lean 4.31.0 on Linux
 
-The quick build covers 93 modules. The axiom audit checked 373 distinct
+The quick build covers 147 modules. The axiom audit checked 509 distinct
 declarations. The only dependencies were propext, Classical.choice and
 Quot.sound. No proof uses an admitted goal, custom axiom or native_decide.
-All 27 new modules were replayed with leanchecker. The previous checkpoint
-at 9f5ffa3 covered the other 66 modules, which are unchanged.
+This update adds 54 modules to the 93 at e70139d. The new and changed
+proof modules were replayed with leanchecker.
 
-The full audit lists 403 declarations across 118 proof modules, including
+The full audit lists 539 declarations across 172 proof modules, including
 the separate 24 placement computations and their summary. Those 25 modules
 were omitted from this update's quick build. Their counts were checked in
 the December 23 checkpoint.
@@ -79,11 +79,32 @@ A separate test of the corner hypothesis
     Every hole has two perpendicular empty neighbors and four occupied
     neighbors. The corner rule fails at all such sites.
 
-Conditional geometric lemmas
-  Chair.Cuts.same_squares
-    Uniqueness of aligned square subdivisions under generic cut hypotheses.
-  Chair.Orthant.cone_inside and Chair.Orthant.corner_axes
-    Octant containment and alignment under the stated cone conditions.
+  Chair.Spatial.porous_no_completion
+    No spatial chair tiling can contain the registered packing.
+    This conclusion needs no matching rule.
 
-The real-space hypotheses, including arbitrary placements, have yet to
-be connected to these results. See PLAN.md for the remaining obligations.
+Spatial results for the two-color rule
+  Chair.Spatial.isometry_iff_seed and Chair.Spatial.solid_tiling_iff
+    Orthonormal frames capture every squared-distance isometry.
+    Closed solid coverage with disjoint interiors is equivalent to
+    coverage and separation for the labeled constituent cubes.
+  Chair.Spatial.local_finite and Chair.Spatial.registered_corner
+    Finite sampling proves local finiteness. Spatial coverage and
+    separation force the three-neighbor rule in the chosen frame.
+  Chair.Spatial.marked_square and Chair.Spatial.rectangle_paired
+    The opposite cube at a protected corner fills the entire cell.
+    The actual eight panel labels give whole marked partners.
+  Chair.Spatial.spatial_registration and Chair.Spatial.no_extras
+    One chair supplies a common grid. Every chair has a registered
+    representative, with no residual off-grid copies.
+  Chair.Spatial.spatial_binary
+    Explicit spatial seed, registration, hierarchy on the recovered
+    poses and no translation period of the unmarked solids or centers.
+    Assumes an ordered field with integer floors and a predicate for
+    negligible planar sets with the three properties in SpatialBinary.
+  Chair.Spatial.rational_binary
+    Concrete instance for rational coordinates and pointwise matching.
+
+The real Euclidean and Lebesgue measure specialization, geometric
+interpretation of grouping and spatial symmetry correspondence remain
+open. See PLAN.md for the scope of each statement.

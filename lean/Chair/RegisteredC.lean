@@ -8,9 +8,9 @@ import Chair.TwoHands
 
 The input on the left of local_iff_grid is a nonempty, disjoint packing
 in proper binary representatives, with paired whole marks and the corner
-rule. No global covering axiom is included. For arbitrary spatial tilings,
-it remains to recover this input geometrically and identify the grid
-motions with the spatial symmetries.
+rule. No global covering axiom is included. SpatialCompletion recovers this input
+from spatial placements. The identification of grid motions with
+spatial symmetries is a separate step.
 -/
 
 namespace Chair.Census

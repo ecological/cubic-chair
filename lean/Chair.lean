@@ -32,3 +32,6 @@ import Chair.Orthant
 import Chair.Cone
 import Chair.Porous
 import Chair.PorousConnected
+import Chair.SpatialBinary
+import Chair.RigidSpace
+import Chair.PorousSpatial
