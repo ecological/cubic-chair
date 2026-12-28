@@ -36,7 +36,7 @@ jobs:
         run: python3 verify.py --pdf
 
   lean:
-    name: Partial Lean formalization
+    name: Lean core and Euclidean Theorem C
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -58,3 +58,5 @@ jobs:
       - name: Run the full audit and kernel replay
         if: inputs.full_lean == true
         run: python3 verify.py --lean
+      - name: Verify Theorem C in real Euclidean space
+        run: python3 verify.py --lean-real
