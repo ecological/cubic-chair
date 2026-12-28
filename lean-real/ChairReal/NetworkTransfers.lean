@@ -254,4 +254,34 @@ theorem chair_partition [NeZero q] (hq : 1 < q) (cop : q.Coprime 210)
     · obtain ⟨_,a,ha,_,_,_,e⟩ := incoming j u hu add
       exact (cut (edited.mpr ⟨a,ha,e⟩)).elim
 
+/-- Swapping ownership at matched ports leaves the occupied set of a
+single network unchanged, even without any other networks present. -/
+theorem chair_occupancy [NeZero q] (hq : 1 < q) (cop : q.Coprime 210)
+    (t : GridTiling rotations binaryBetween T) {b u : Vec} (hb : b ∈ blocks)
+    (hu : Inside q u) (d k : Vec) :
+    (∃ p, T p ∧ Owns q d p (chair q) (ambient q k b u)) ↔ Occupied q (sub k d) b u := by
+  have large := Offsets.projection_lower_bound hq (Offsets.direction_projects cop)
+  have odd : (q : ℤ) = 2*radius q+1 := by
+    obtain ⟨a,ha⟩ := Offsets.admissible_odd (q := q) (by simpa using cop)
+    unfold radius
+    omega
+  rw [← bare_occupancy odd t hb hu]
+  constructor
+  · rintro ⟨s,hs,owns⟩
+    rcases (chair_iff (t.frame _ hs)).mp owns with ⟨old,_⟩ | peg
+    · exact ⟨s,hs,old⟩
+    obtain ⟨a,ha,e⟩ := edited.mp peg
+    obtain ⟨p,c,hp,hc,m⟩ := matched_transfer t hs ha
+    have cut : Owns q d p (edits q false) (ambient q k b u) :=
+      edited.mpr ⟨c,hc,(hit q d ha hc m).symm.trans e⟩
+    obtain ⟨y,hy,eq⟩ := cut
+    exact ⟨p,hp,y,sockets_inside large odd hy,eq⟩
+  · rintro ⟨p,hp,old⟩
+    by_cases cut : Owns q d p (edits q false) (ambient q k b u)
+    · obtain ⟨a,ha,e⟩ := edited.mp cut
+      obtain ⟨s,c,hs,hc,m⟩ := matched_transfer t hp ha
+      exact ⟨s,hs,(chair_iff (t.frame _ hs)).mpr
+        (Or.inr (edited.mpr ⟨c,hc,(hit q d hc ha m.reverse).trans e⟩))⟩
+    · exact ⟨p,hp,(chair_iff (t.frame _ hp)).mpr (.inl ⟨old,cut⟩)⟩
+
 end Chair.Network

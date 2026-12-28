@@ -166,4 +166,9 @@ theorem group_corollary {L : Set Vec} (finite : L.Finite)
   rw [geometric_iff,image_preimage_eq_of_subset reg]
   exact til
 
+theorem disjoint_solids {A B : Set Vec} (h : ∀ x ∈ A, x ∉ B) :
+    Disjoint (interior (solid A)) (interior (solid B)) := by
+  rw [Set.disjoint_left]
+  exact fun _ ha hb => h _ (idx_of_interior ha) (idx_of_interior hb)
+
 end Chair.Lattice

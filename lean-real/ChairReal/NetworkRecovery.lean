@@ -2,9 +2,10 @@ import ChairReal.NetworkRealization
 import ChairReal.NetworkSymmetry
 
 /-!
-# The geometric input still needed for universal asymmetry
+# An alternative sufficient condition for universal asymmetry
 
-It suffices to recover the network regions, node lattices and logical
+The main proof in TheoremA uses the weaker NormalForm condition.
+This module records another approach. It suffices to recover the network regions, node lattices and logical
 chair centers equivariantly. The offset tests, parity obstruction and
 lattice group argument then apply without further assumptions on a
 candidate symmetry. No absence of translation periods is assumed here.

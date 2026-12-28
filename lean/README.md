@@ -1,6 +1,6 @@
 # The cubic chair in Lean 4
 
-This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C and the spatial results in the [proof plan](PLAN.md). Theorems D and E are proved on the registered grid. The universal parts of A, B and Corollary 1 still have open steps. The code and accompanying notes were produced with OpenAI Codex.
+This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C and the spatial results in the [proof plan](PLAN.md). Theorems D and E are proved on the registered grid. [Theorem A](../lean-real/ChairReal/TheoremA.lean) and [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) are proved. The universal part of B still needs a kernel certificate for the finite search. The code and accompanying notes were produced with OpenAI Codex.
 
 ## Theorem C in real Euclidean space
 

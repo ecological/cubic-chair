@@ -285,6 +285,7 @@ import ChairReal
 #print axioms Chair.Lattice.geometric_iff
 #print axioms Chair.Lattice.stabilizer_trivial
 #print axioms Chair.Lattice.group_corollary
+#print axioms Chair.Lattice.disjoint_solids
 
 -- LatticeGroup.lean
 #print axioms Chair.Lattice.frame_count
@@ -303,6 +304,10 @@ import ChairReal
 #print axioms Chair.Lattice.voxel_move
 #print axioms Chair.Lattice.solid_move
 
+-- NetworkAlignCopy.lean
+#print axioms Chair.Network.reanchor
+#print axioms Chair.Network.translate_registered
+
 -- NetworkAlignment.lean
 #print axioms Chair.Network.field_alignment
 #print axioms Chair.Network.translated_mem
@@ -314,6 +319,58 @@ import ChairReal
 #print axioms Chair.Network.region_count
 #print axioms Chair.Network.normalized_iff
 
+-- NetworkAsymmetry.lean
+#print axioms Chair.Lattice.asymmetric_of_stabilizer
+#print axioms Chair.Lattice.asymmetric_from_chart
+#print axioms Chair.Network.asymmetric_of_normal_form
+#print axioms Chair.Network.constructed_asymmetric
+#print axioms Chair.Network.group_of_normal_form
+
+-- NetworkAxis.lean
+
+-- NetworkCavity.lean
+#print axioms Chair.Network.Cavity.direct_onto
+#print axioms Chair.Network.Cavity.direct_coords
+#print axioms Chair.Network.Cavity.three_walls
+#print axioms Chair.Network.Cavity.chart_separation
+#print axioms Chair.Network.Cavity.bottom
+#print axioms Chair.Network.chart_links
+
+-- NetworkClasses.lean
+#print axioms Chair.Network.shift_motion
+#print axioms Chair.Network.at_placement
+#print axioms Chair.Network.represents_unique
+#print axioms Chair.Network.represents_exists
+
+-- NetworkConnected.lean
+#print axioms Chair.Network.Connectivity.valid_iff
+#print axioms Chair.Network.Connectivity.inside_bare
+#print axioms Chair.Network.Connectivity.margin
+#print axioms Chair.Network.Connectivity.edit_iff
+#print axioms Chair.Network.Connectivity.beyond_not_mem
+#print axioms Chair.Network.Connectivity.intact
+#print axioms Chair.Network.Connectivity.safe_chair
+#print axioms Chair.Network.Connectivity.attached
+#print axioms Chair.Network.bare_face_path
+#print axioms Chair.Network.chair_connected
+
+-- NetworkCorollary.lean
+#print axioms Chair.Network.offset_placement
+#print axioms Chair.Network.registered_classes
+#print axioms Chair.Network.group_registration
+#print axioms Chair.Network.corollaryOne
+
+-- NetworkCross.lean
+#print axioms Chair.Network.AxisCross.aligned
+#print axioms Chair.Network.cross_axes
+
+-- NetworkEdge.lean
+#print axioms Chair.Network.edge_away_from_edits
+#print axioms Chair.Network.edge_quadrant
+#print axioms Chair.Network.singular_edge
+#print axioms Chair.Network.edge_form
+#print axioms Chair.Network.edge_frontier
+
 -- NetworkField.lean
 #print axioms Chair.Network.orbit_table
 #print axioms Chair.Network.orbit_coverage
@@ -323,6 +380,31 @@ import ChairReal
 #print axioms Chair.Network.simultaneous
 #print axioms Chair.Network.mask_partition_iff
 #print axioms Chair.Network.direction_partition
+
+-- NetworkInteriors.lean
+#print axioms Chair.Network.allows_open
+#print axioms Chair.Network.choose_cube
+
+-- NetworkLines.lean
+#print axioms Chair.Network.block_mem
+#print axioms Chair.Network.block_closed
+#print axioms Chair.Network.block_inside
+#print axioms Chair.Network.block_dense
+#print axioms Chair.Network.axis_line
+
+-- NetworkLinks.lean
+#print axioms Chair.Network.reciprocal
+#print axioms Chair.Network.separated
+#print axioms Chair.Network.forced
+
+-- NetworkLogical.lean
+#print axioms Chair.Network.AtGrid.signed
+#print axioms Chair.Network.logical_unique
+#print axioms Chair.Network.logical_link
+#print axioms Chair.Network.logical_cover
+#print axioms Chair.Network.logical_match
+#print axioms Chair.Network.logical_full
+#print axioms Chair.Network.logical_grid
 
 -- NetworkNodes.lean
 #print axioms Chair.Network.dbl_inj
@@ -338,6 +420,16 @@ import ChairReal
 #print axioms Chair.Network.ambient_cover
 #print axioms Chair.Network.ambient_unique
 #print axioms Chair.Network.bare_partition
+#print axioms Chair.Network.bare_occupancy
+
+-- NetworkPatch.lean
+#print axioms Chair.Network.looking_tiles
+#print axioms Chair.Network.region_cover
+
+-- NetworkPorts.lean
+
+-- NetworkProjection.lean
+#print axioms Chair.Network.projection_onto
 
 -- NetworkRealization.lean
 #print axioms Chair.Network.physical_eq
@@ -347,9 +439,37 @@ import ChairReal
 #print axioms Chair.Network.theoremA_construction
 #print axioms Chair.Network.corollaryOne_of_asymmetry
 
+-- NetworkRecognition.lean
+#print axioms Chair.Network.common_axes
+#print axioms Chair.Network.registered_copy
+#print axioms Chair.Network.recognize
+
 -- NetworkRecovery.lean
 #print axioms Chair.Network.asymmetric_of_recovered
 #print axioms Chair.Network.group_of_recovery
+
+-- NetworkRegion.lean
+#print axioms Chair.Network.network_region
+#print axioms Chair.Network.occupied_move
+#print axioms Chair.Network.regions_tile
+
+-- NetworkRigid.lean
+#print axioms Chair.Network.Rigidity.signed_frame
+#print axioms Chair.Network.Rigidity.rigidity
+#print axioms Chair.Network.chair_rigid
+
+-- NetworkSlices.lean
+#print axioms Chair.Network.view_tiles
+#print axioms Chair.Network.cell_links
+#print axioms Chair.Network.Classes.cover
+#print axioms Chair.Network.Classes.unique
+#print axioms Chair.Network.Classes.logical_tiling
+#print axioms Chair.Network.Classes.part_eq
+#print axioms Chair.Network.Classes.partition
+
+-- NetworkStabilizer.lean
+#print axioms Chair.Network.placements_stabilizer
+#print axioms Chair.Network.free_group_example
 
 -- NetworkSymmetry.lean
 #print axioms Chair.Network.centers_no_translation
@@ -357,10 +477,21 @@ import ChairReal
 #print axioms Chair.Network.network_proper
 #print axioms Chair.Network.network_trivial
 
+-- NetworkTips.lean
+#print axioms Chair.Network.socket_faces
+#print axioms Chair.Network.heart
+#print axioms Chair.Network.tip_degree
+
 -- NetworkTransfers.lean
 #print axioms Chair.Network.Matched.reverse
 #print axioms Chair.Network.matched_transfer
 #print axioms Chair.Network.chair_partition
+#print axioms Chair.Network.chair_occupancy
+
+-- NetworkUnit.lean
+#print axioms Chair.Network.unit_image
+#print axioms Chair.Network.unit_tiling
+#print axioms Chair.Network.unit_axis
 
 -- NetworkVolume.lean
 #print axioms Chair.Network.node_count
@@ -399,3 +530,8 @@ import ChairReal
 #print axioms Chair.Census.Shells.mem_window
 #print axioms Chair.Census.Shells.window_lower
 #print axioms Chair.Census.Shells.window_upper
+
+-- TheoremA.lean
+#print axioms Chair.Network.propositionThree
+#print axioms Chair.Network.theoremA
+#print axioms Chair.Network.example_eleven

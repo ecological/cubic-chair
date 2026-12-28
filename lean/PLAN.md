@@ -1,14 +1,16 @@
 # Formalization status and remaining proofs
 
-Theorem C is proved for arbitrary real isometric placements. Theorems D and E are proved on the fixed grid of Appendices A and B. Both edited solids have checked existence proofs. The open steps in the universal conclusions for A and B are different.
+Theorems [A](../lean-real/ChairReal/TheoremA.lean) and [C](../lean-real/ChairReal/TheoremC.lean) are proved for arbitrary real isometric placements. [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) also has a direct proof on the lattice. Theorems D and E are proved on the fixed grid of Appendices A and B.
 
 ## 1. What remains
 
-| Target | Missing implication | What already follows |
-| --- | --- | --- |
-| A, §§7–13 | Show the edited voxel set is face connected for all admissible parameters. Recover the network data from an arbitrary tiling as in [Recovered](../lean-real/ChairReal/NetworkRecovery.lean). | `asymmetric_of_recovered` gives a common hand, a unit grid and a trivial symmetry group. |
-| Corollary 1 | Universal asymmetry for the Euclidean solid. | [NetworkRealization](../lean-real/ChairReal/NetworkRealization.lean) gives the finite group tile and a left tiling. `group_of_recovery` gives the stabilizer conclusion under the same recovery hypothesis as A. |
-| B, §§14–15 | Prove the closed equality `Chair.BallTopology.Search.test Chair.BallTopology.Search.survivors = true` in the kernel. | [theoremB_of_test](../lean-real/ChairReal/BallSearch.lean) gives common handedness and at most eight symmetries of any Euclidean tiling. |
+The universal conclusion of Theorem B still needs a kernel certificate for the closed Boolean equality
+
+```lean
+Chair.BallTopology.Search.test Chair.BallTopology.Search.survivors = true
+```
+
+[theoremB_of_test](../lean-real/ChairReal/BallSearch.lean) proves that this equality implies common handedness and at most eight symmetries in **every** Euclidean tiling by the 56-cube ball. Neither a grid nor a local recognition rule must be supplied by the caller.
 
 The [compiled search](BallCheck.lean) and the paper's [independent Python check](../paper/anc/checks/independent56.py) agree. The directed lists have lengths 645, 163, 67 and 31. Of 225 covers, 21 survive the simultaneous completion test. Two rounds of forced additions suffice for all 22 ring sites. Neither program supplies an axiom. A kernel proof may split the computation into certified intermediate lists, as the core already does for Lemma 1.
 
@@ -70,7 +72,13 @@ For the converse, [BallCavity](../lean-real/ChairReal/BallCavity.lean) derives t
 
 [NetworkVolume](../lean-real/ChairReal/NetworkVolume.lean) counts the actual edited set, including its 32 removals and additions. [NetworkNodes](../lean-real/ChairReal/NetworkNodes.lean) verifies proper rotation invariance of nodes. [NetworkPacking](../lean-real/ChairReal/NetworkPacking.lean) partitions sites by unedited chairs. [NetworkTransfers](../lean-real/ChairReal/NetworkTransfers.lean) proves that all exchanges cancel for arbitrary independent registered tilings. [NetworkRealization](../lean-real/ChairReal/NetworkRealization.lean) gives the physical placements and left tilings for the whole family. The [group action](../lean-real/ChairReal/LatticeGroup.lean) is faithful and uses all 48 frames.
 
-The remaining geometric work includes uniform connectivity, the intrinsic frame and socket argument, the six axial steps and reconstruction of networks from arbitrary physical copies. Prove common unsigned axes before using the parallel-region result. Show that every symmetry transports the recovered node lattices, regions and logical centers. [NetworkSymmetry](../lean-real/ChairReal/NetworkSymmetry.lean) then excludes improper motions, translation powers and nonidentity rotations. The checked voxel traversal for $q=11$ covers a single instance.
+[NetworkConnected](../lean-real/ChairReal/NetworkConnected.lean) proves whole-face connectivity uniformly over all admissible parameters. [NetworkRigid](../lean-real/ChairReal/NetworkRigid.lean) recovers the coordinate axes from extreme faces and excludes all nonidentity signed frames by the outer pegs. The singular edge in §9 is verified by [NetworkEdge](../lean-real/ChairReal/NetworkEdge.lean) at the level of actual voxel membership and the local Euclidean boundary.
+
+**Recognition.** [NetworkCavity](../lean-real/ChairReal/NetworkCavity.lean) starts in the grid of one arbitrary physical copy. The socket bottom must be filled by a whole cube from a copy on this grid. [NetworkTips](../lean-real/ChairReal/NetworkTips.lean) identifies the possible donors by their face neighbors. [NetworkLinks](../lean-real/ChairReal/NetworkLinks.lean) uses the return step and the intact central cubes to force a reciprocal match. From the six axial steps, [NetworkLogical](../lean-real/ChairReal/NetworkLogical.lean) recovers an entire legal logical tiling. [NetworkRegion](../lean-real/ChairReal/NetworkRegion.lean) and [NetworkPatch](../lean-real/ChairReal/NetworkPatch.lean) identify the periodic region it fills.
+
+**Common axes.** [NetworkLines](../lean-real/ChairReal/NetworkLines.lean) uses open face patches and local finiteness in place of the almost-everywhere argument of §10. [NetworkProjection](../lean-real/ChairReal/NetworkProjection.lean) projects the interior of a region onto every line. [NetworkCross](../lean-real/ChairReal/NetworkCross.lean) rules out two oblique axes by making their lines intersect. [NetworkRecognition](../lean-real/ChairReal/NetworkRecognition.lean) perturbs the intersection and both starting points together into cube interiors. Their common cube can have only equal, opposite or orthogonal axis directions. After this alignment, either the two networks share a placement or the block-label argument forces a common hand and integral offset.
+
+**Conclusion.** [NetworkSlices](../lean-real/ChairReal/NetworkSlices.lean) partitions the lattice placements into congruence classes. [NetworkCorollary](../lean-real/ChairReal/NetworkCorollary.lean) recovers the admissible offsets and proves the group conclusion for arbitrary left tilings. [NetworkStabilizer](../lean-real/ChairReal/NetworkStabilizer.lean) and [NetworkAsymmetry](../lean-real/ChairReal/NetworkAsymmetry.lean) transport the trivial stabilizer to unmarked Euclidean partitions. [TheoremA](../lean-real/ChairReal/TheoremA.lean) packages the two directions of Proposition 3, the universal statement of Theorem A and the explicit example.
 
 ## 4. Classification and frequencies
 

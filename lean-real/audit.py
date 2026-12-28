@@ -33,6 +33,13 @@ results = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not d
 names = [name for name, _ in results]
 required = {
     "Chair.Spatial.RealSpace.theoremC",
+    "Chair.Network.theoremA",
+    "Chair.Network.example_eleven",
+    "Chair.Network.propositionThree",
+    "Chair.Network.corollaryOne",
+    "Chair.Network.recognize",
+    "Chair.Network.axis_line",
+    "Chair.Network.chart_links",
     "Chair.Network.theoremA_construction",
     "Chair.Network.asymmetric_of_recovered",
     "Chair.Network.group_of_recovery",

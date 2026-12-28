@@ -210,4 +210,19 @@ theorem bare_partition [NeZero q] (odd : (q : ℤ) = 2*radius q+1)
     exact (t i).separate _ hs _ hp ne _ hc hz
   rw [same]
 
+/-- In a single legal network, the unedited grid occupies exactly the
+sites selected by the mask at the network's offset. -/
+theorem bare_occupancy [NeZero q] (odd : (q : ℤ) = 2*radius q+1)
+    {T : Pose → Prop} (t : GridTiling rotations binaryBetween T)
+    {b u : Vec} (hb : b ∈ blocks) (hu : Inside q u) (d k : Vec) :
+    (∃ p, T p ∧ Owns q d p (bare q) (ambient q k b u)) ↔ Occupied q (sub k d) b u := by
+  constructor
+  · rintro ⟨p,hp,hw⟩
+    obtain ⟨z,_,hn⟩ := (owns_bare odd (t.frame _ hp)).mp hw
+    exact ((at_address (NeZero.pos q) hb hu _ _ _).mp hn).1
+  · intro occ
+    obtain ⟨p,hp,hz⟩ := t.cover _ (site_eq (loc q (sub k d)))
+    exact ⟨_,hp,(owns_bare odd (t.frame _ hp)).mpr
+      ⟨_,hz,(at_address (NeZero.pos q) hb hu _ _ _).mpr ⟨occ,rfl⟩⟩⟩
+
 end Chair.Network
