@@ -8,8 +8,9 @@ a directed filling pose if the two-tile seed has no compatible completion.
 The same test is used on the lists of root owners. The final growth step
 keeps all consequences common to the available stars at a patch member.
 
-This module proves the implication from a successful finite check. It
-does not assert that the computation has been certified.
+This module proves the implication from a successful finite check.
+TheoremB uses a separate certificate for the same neighborhood rule,
+given in BallPrune and BallFinal.
 -/
 
 namespace Chair.BallTopology.Search
@@ -17,14 +18,14 @@ open Chair.BallSteps Chair.Census Chair.Dissection Chair.Rotations Chair.Contact
 
 variable {T : Pose → Prop} {p q : Pose} {live patch : List Pose}
 
-private theorem unit_right (h : p.h ∈ allFrames) : composePose p root = p := by
+theorem unit_right (h : p.h ∈ allFrames) : composePose p root = p := by
   have e : act p.h identity = p.h :=
     (show ∀ r ∈ allFrames, act r identity = r by decide +kernel) _ h
   change (⟨act p.h identity,add p.d (act p.h zero)⟩ : Pose) = _
   rw [e,act_zero]
   simp [add,zero]
 
-private theorem undo (h : p.h ∈ allFrames) (q : Pose) :
+theorem undo (h : p.h ∈ allFrames) (q : Pose) :
     composePose (inversePose p) (composePose p q) = q := by
   have e : act (transposeFrame p.h) p.h = identity :=
     (show ∀ r ∈ allFrames, act (transposeFrame r) r = identity by decide +kernel) _ h
@@ -35,7 +36,7 @@ private theorem undo (h : p.h ∈ allFrames) (q : Pose) :
   rw [a]
   simp [root,composePose,add,act,Dissection.coord]
 
-private theorem redo (h : p.h ∈ allFrames) (q : Pose) :
+theorem redo (h : p.h ∈ allFrames) (q : Pose) :
     composePose p (relative p q) = q := by
   have hi : (inversePose p).h ∈ allFrames :=
     (show ∀ r ∈ allFrames, transposeFrame r ∈ allFrames by decide +kernel) _ h
@@ -43,16 +44,16 @@ private theorem redo (h : p.h ∈ allFrames) (q : Pose) :
     Function.LeftInverse.injective (g := composePose (inversePose (inversePose p))) (undo hi)
   exact undo h _
 
-private def centered (T : Pose → Prop) (p q : Pose) : Prop :=
+def centered (T : Pose → Prop) (p q : Pose) : Prop :=
   q.h ∈ allFrames ∧ T (composePose p q)
 
-private theorem relative_mem (t : Neighborhood T) (hp : T p) (hq : T q) :
+theorem relative_mem (t : Neighborhood T) (hp : T p) (hq : T q) :
     centered T p (relative p q) := by
   have hi : (inversePose p).h ∈ allFrames :=
     (show ∀ r ∈ allFrames, transposeFrame r ∈ allFrames by decide +kernel) _ (t.signed _ hp)
   exact ⟨signed_product _ hi _ (t.signed _ hq),by rw [redo (t.signed _ hp)]; exact hq⟩
 
-private theorem around (t : Neighborhood T) (hp : T p) : Neighborhood (centered T p) := by
+theorem around (t : Neighborhood T) (hp : T p) : Neighborhood (centered T p) := by
   have fp := t.signed _ hp
   constructor
   · exact ⟨by decide +kernel,by rwa [unit_right fp]⟩
@@ -96,16 +97,16 @@ private theorem apart (t : Neighborhood T) (hp : T p) (hq : T q) (ne : p ≠ q) 
   obtain ⟨b,hb,e⟩ := k
   exact ne (t.apart _ hp _ hq _ ha _ hb e.symm)
 
-private theorem root_cell (x : Vec) : cell root x = x := by
+theorem root_cell (x : Vec) : cell root x = x := by
   simp [cell,root,twice,act,Dissection.coord,add]
 
-private theorem hit_relative (t : Neighborhood T) (hp : T p) (h : hits p q) :
+theorem hit_relative (t : Neighborhood T) (hp : T p) (h : hits p q) :
     hits root (relative p q) := by
   simp only [hits,owns,List.any_eq_true,beq_iff_eq] at h ⊢
   obtain ⟨d,hd,a,ha,e⟩ := h
   exact ⟨d,hd,a,ha,by rw [relative,compose_cell,e,signed_undo (t.signed _ hp),root_cell]⟩
 
-private theorem coexist_ok (v : Valid live) (t : Neighborhood T) (hp : T p) (hq : T q) :
+theorem coexist_ok (v : Valid live) (t : Neighborhood T) (hp : T p) (hq : T q) :
     coexist live p q := by
   have dir {a b : Pose} (ha : T a) (hb : T b) : directed live a b := by
     apply Bool.or_eq_true_iff.mpr
@@ -142,7 +143,7 @@ theorem initial_valid : Valid initial := by
 
 def Occurs (T : Pose → Prop) (s : List Pose) : Prop := ∀ p ∈ s, T p
 
-private theorem options_ok (v : Valid live) (t : Neighborhood T)
+theorem options_ok (v : Valid live) (t : Neighborhood T)
     (m : Occurs T patch) (hp : T p) {d : Cell} (hd : d ∈ demands) :
     ∃ q ∈ options live patch p d, T q := by
   obtain ⟨q,hq,_,a,ha,e⟩ := t.fill p hp d hd
@@ -267,8 +268,7 @@ theorem sound (v : Valid live) (ok : test live) : NeighborhoodRule := by
   obtain ⟨r,hr,a,b⟩ := h
   exact ⟨r,hr,a,grow_ok v t (grow_ok v t os) _ b⟩
 
-/-- The concrete remaining goal is the closed Boolean equality
-`test survivors = true`. No geometric hypotheses remain. -/
+/-- A successful run of the compiled search suffices for the local rule. -/
 theorem rule_of_test (ok : test survivors) : NeighborhoodRule :=
   sound survivors_valid ok
 
@@ -277,8 +277,7 @@ end Chair.BallTopology.Search
 namespace Chair.BallTopology
 open Chair.BallSteps Chair.Spatial.RealSpace
 
-/-- The remaining premise for the universal part of Theorem B is a
-single closed Boolean computation on the integer data. -/
+/-- An alternative sufficient condition for the bound in Theorem B. -/
 theorem theoremB_of_test (ok : Search.test Search.survivors) {F : Family} (t : tiles paper F) :
     (∃ c : E3 ≃ᵢ E3, ∀ f ∈ F, Proper (f.trans c)) ∧
     ∃ es : List (E3 ≃ᵢ E3), es.Nodup ∧

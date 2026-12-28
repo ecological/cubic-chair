@@ -1,18 +1,17 @@
-# Formalization status and remaining proofs
+# Guide to the Lean proofs
 
-Theorems [A](../lean-real/ChairReal/TheoremA.lean) and [C](../lean-real/ChairReal/TheoremC.lean) are proved for arbitrary real isometric placements. [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) also has a direct proof on the lattice. Theorems D and E are proved on the fixed grid of Appendices A and B.
+Theorems [A](../lean-real/ChairReal/TheoremA.lean), [B](../lean-real/ChairReal/TheoremB.lean) and [C](../lean-real/ChairReal/TheoremC.lean) start with arbitrary isometries of real Euclidean space. [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) has a direct proof on the lattice. Theorems [D](Chair/TheoremD.lean) and [E](Chair/TheoremE.lean) use the fixed grid of Appendices A and B.
 
-## 1. What remains
+## 1. Recognizing the 56-cube ball
 
-The universal conclusion of Theorem B still needs a kernel certificate for the closed Boolean equality
+The key finite implication is [NeighborhoodRule](../lean-real/ChairReal/BallNeighborhood.lean). Take a packing in the coordinates of one tile. Suppose every member has the seven fillings forced by the physical cavities. Then every site in the 22-cell ring of the underlying logical chair has a legal owner. No assumption about the rest of the grid is needed.
 
-```lean
-Chair.BallTopology.Search.test Chair.BallTopology.Search.survivors = true
-```
+1. [BallInitialData](../lean-real/ChairReal/BallInitialData.lean) checks $7 \times 48 \times 56 = 18{,}816$ choices of demand, signed frame and filling cube. Each choice gives an entry in the corresponding [list](../lean-real/ChairReal/BallOptions.lean) or a collision with the root. [BallInitial](../lean-real/ChairReal/BallInitial.lean) proves that the lists include every actual owner.
+2. To exclude a pair, [BallReject](../lean-real/ChairReal/BallReject.lean) asks who could fill a particular demand on one of its tiles. A witness identifies two overlapping cubes or a previously excluded pair in either order. If an option survives, a second demand can rule out the resulting three-tile patch. [BallRejectSound](../lean-real/ChairReal/BallRejectSound.lean) proves that a real owner survives every such exclusion.
+3. [BallStages](../lean-real/ChairReal/BallStages.lean) checks the transition from each set of lists to the next. The [first](../lean-real/ChairReal/BallRound1.lean) through [eighth](../lean-real/ChairReal/BallRound8.lean) rounds use 858 rows. The numbers of distinct poses are 645, 306, 220, 173, 163, 91, 60, 38 and 30. [BallPrune](../lean-real/ChairReal/BallPrune.lean) proves that every actual owner is in the last list.
+4. [BallFinal](../lean-real/ChairReal/BallFinal.lean) checks the [branching certificates](../lean-real/ChairReal/BallFinalTables.lean) and proves that one of 21 patches occurs around the root. Thirteen give the entire ring immediately. One needs another case split centered at a patch member, and seven need two. The proof only needs an upper bound on the possibilities. It makes no claim that every listed patch extends to an infinite tiling.
 
-[theoremB_of_test](../lean-real/ChairReal/BallSearch.lean) proves that this equality implies common handedness and at most eight symmetries in **every** Euclidean tiling by the 56-cube ball. Neither a grid nor a local recognition rule must be supplied by the caller.
-
-The [compiled search](BallCheck.lean) and the paper's [independent Python check](../paper/anc/checks/independent56.py) agree. The directed lists have lengths 645, 163, 67 and 31. Of 225 covers, 21 survive the simultaneous completion test. Two rounds of forced additions suffice for all 22 ring sites. Neither program supplies an axiom. A kernel proof may split the computation into certified intermediate lists, as the core already does for Lemma 1.
+**Why the executable reports 31.** The [compiled search](BallCheck.lean) and the paper's [independent Python check](../paper/anc/checks/independent56.py) follow a different sequence of passes. They keep 645, 163, 67 and 31 directed poses, then retain 21 of 225 covers. The kernel proof can reuse a forbidden pair in either order and branches on individual demands. It proves the ring conclusion directly. [BallSearch](../lean-real/ChairReal/BallSearch.lean) also proves the sufficiency of the executable's Boolean test. [Theorem B](../lean-real/ChairReal/TheoremB.lean) does not assume the result of that test.
 
 ## 2. Registered chair results in §§3–6
 
@@ -64,7 +63,7 @@ The [compiled search](BallCheck.lean) and the paper's [independent Python check]
 
 [BallPacking](Chair/BallPacking.lean) proves that the eight transfers pair up for any registered binary tiling, including exceptional contacts. [BallRealization](../lean-real/ChairReal/BallRealization.lean) turns the resulting partition into actual closed sets with disjoint interiors. [BallRigidity](../lean-real/ChairReal/BallRigidity.lean) fixes four vertices by their six squared distances. This lets [BallConstruction](../lean-real/ChairReal/BallConstruction.lean) identify the entire symmetry group with the proper marked group of the original tiling. The edited seed has exactly eight symmetries.
 
-For the converse, [BallCavity](../lean-real/ChairReal/BallCavity.lean) derives the seven demands from an arbitrary tiling. The soundness argument for [BallTest](Chair/BallTest.lean) works on directed contacts, like the independent checker. A real completion survives every narrowing pass. At each continuation the intersection of all compatible choices contains only forced poses. The finite test asks for the 22 restored ring sites with legal relative owners. [BallRestoration](Chair/BallRestoration.lean) proves that overlapping restored blocks would share a retained cube. [BallRecognition](../lean-real/ChairReal/BallRecognition.lean) propagates the ring, excludes all other components and transports the symmetry bound back to the original coordinates.
+For the converse, [BallCavity](../lean-real/ChairReal/BallCavity.lean) derives the seven demands from an arbitrary tiling. The [certificates](#1-recognizing-the-56-cube-ball) supply all 22 legal ring owners. [BallRestoration](Chair/BallRestoration.lean) proves that overlapping restored blocks would share a retained cube. [BallRecognition](../lean-real/ChairReal/BallRecognition.lean) propagates the ring, excludes all other components and transports the symmetry bound back to the original coordinates.
 
 ### A, §§7–13
 
@@ -87,6 +86,6 @@ For the converse, [BallCavity](../lean-real/ChairReal/BallCavity.lean) derives t
 * [ShellOccurrence](Chair/ShellOccurrence.lean) derives the 81 inputs, 18 outputs and 17 realized shells. [ShellCounts](Chair/ShellCounts.lean) ties the substitution to actual supertiles. [PropositionSix](../lean-real/ChairReal/PropositionSix.lean) bounds the boundary contribution and proves convergence for all integral half-open cubes in registered coordinates, uniformly in position and tiling.
 * The supplementary rotation and tag comparisons, including the 611, 44 and 30 single-contact counts and the comparison with Kamenetsky, have independent [Python checks](../paper/anc/checks/classification.py). These comparisons are separate from the statements of D and E.
 
-## 5. Acceptance
+## 5. Verification and scope
 
-Review the public statements against the published prose before auditing their proofs. Every open bridge above must be proved or replaced by a proved alternative. The final theorem statements should take only the hypotheses in the paper. Run the clean build, dependency audit and replay on the complete declarations. Inspect the definitions for unintended restrictions or vacuous quantification. Historical attribution, correspondence with other authors’ rules and priority are matters for source review.
+Run `python3 verify.py --lean --lean-real` at the repository root for the full build, axiom audit, compiled cross-checks and kernel replay. The two audit files list the [core](Audit.lean) and [Euclidean](../lean-real/Audit.lean) declarations. Comparing their definitions and hypotheses to the manuscript remains a human review step. Historical attribution, correspondence with other authors’ rules and priority are matters for source review.

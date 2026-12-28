@@ -1,6 +1,6 @@
 # Cubic chairs and polycubes in real space
 
-The main entry points are [Chair.Network.theoremA](ChairReal/TheoremA.lean) and [Chair.Spatial.RealSpace.theoremC](ChairReal/TheoremC.lean). This Lake package uses the [standard-library core](../lean/) from the same checkout. It imports the registration theorem and uses Mathlib for Euclidean space, topology and Lebesgue measure.
+The main entry points are [Chair.Network.theoremA](ChairReal/TheoremA.lean), [Chair.BallTopology.theoremB](ChairReal/TheoremB.lean) and [Chair.Spatial.RealSpace.theoremC](ChairReal/TheoremC.lean). This Lake package uses the [standard-library core](../lean/) from the same checkout. It imports the registration theorem and uses Mathlib for Euclidean space, topology and Lebesgue measure.
 
 ## Theorem A and Corollary 1
 
@@ -11,6 +11,16 @@ The main entry points are [Chair.Network.theoremA](ChairReal/TheoremA.lean) and 
 * [NetworkLines](ChairReal/NetworkLines.lean) propagates a direction by steps of length at most one. Inside each open patch on the outgoing face there is a smaller patch on a single neighboring face. This suffices for propagation through open sets even when the line itself touches an edge. [NetworkCross](ChairReal/NetworkCross.lean) uses [projection surjectivity](ChairReal/NetworkProjection.lean) to test every pair of oblique directions.
 * [NetworkRecognition](ChairReal/NetworkRecognition.lean) registers the entire family. Two networks either share a physical copy or have disjoint interiors. In the second case the block labels force the offset. [NetworkCorollary](ChairReal/NetworkCorollary.lean) classifies the resulting lattice tilings and proves the group corollary independently.
 * [NetworkRigid](ChairReal/NetworkRigid.lean) proves that the unmarked solid has trivial stabilizer. [NetworkStabilizer](ChairReal/NetworkStabilizer.lean) excludes left symmetries of the registered placements. [NetworkAsymmetry](ChairReal/NetworkAsymmetry.lean) uses both results to exclude every nonidentity isometry of the unmarked partition. [Proposition 3](ChairReal/TheoremA.lean) proves the normal form in both directions.
+
+## Theorem B
+
+[TheoremB](ChairReal/TheoremB.lean) proves that the 56-cube ball admits a tiling with eight symmetries, that every tiling uses a single hand and that its full symmetry group has at most eight elements, all orientation-preserving. The [tiling predicate](ChairReal/BallRealization.lean) permits arbitrary Euclidean isometries. [Symmetries](ChairReal/BallSymmetry.lean) act on sets of unmarked closed solids.
+
+[BallRadial](ChairReal/BallRadial.lean), [BallGeometry](ChairReal/BallGeometry.lean) and [BallReduction](ChairReal/BallReduction.lean) turn the deletion certificate into a homeomorphism to a closed unit ball. [BallRigidity](ChairReal/BallRigidity.lean) fixes four vertices using their six pairwise distances. [BallConstruction](ChairReal/BallConstruction.lean) proves the edited seed has exactly eight symmetries of its unmarked partition.
+
+For the universal bound, [BallCavity](ChairReal/BallCavity.lean) forces seven fillings around a tile. [BallNeighborhood](ChairReal/BallNeighborhood.lean) records what this implies in that tile's coordinates. [BallInitial](ChairReal/BallInitial.lean) accounts for each possible owner. [BallPrune](ChairReal/BallPrune.lean) checks eight rounds of exclusions and [BallFinal](ChairReal/BallFinal.lean) proves that every one of the 22 ring sites has a legal owner. [BallRecognition](ChairReal/BallRecognition.lean) promotes these local choices to the full grid and rules out extra copies.
+
+The [certificate guide](../lean/PLAN.md#1-recognizing-the-56-cube-ball) explains why this proof and the compiled regression check have different intermediate counts.
 
 ## Theorem C
 
@@ -41,8 +51,6 @@ The proof supplies an explicit infinite example. In every admissible family it p
 
 * **The network family.** [NetworkVolume](ChairReal/NetworkVolume.lean) counts the edited lattice set. [NetworkNodes](ChairReal/NetworkNodes.lean) verifies rotations of the mask, [NetworkPacking](ChairReal/NetworkPacking.lean) assigns owners, and [NetworkTransfers](ChairReal/NetworkTransfers.lean) accounts for each reciprocal change. [NetworkRealization](ChairReal/NetworkRealization.lean) proves Euclidean and group tiling existence for every admissible parameter.
 * **Offsets and symmetries.** [ProjectionBounds](ChairReal/ProjectionBounds.lean) proves the lower bound 11 for arbitrary offset sets and the exact coprimality criterion for cyclic offsets. [NetworkAlignment](ChairReal/NetworkAlignment.lean) treats real displacements of parallel network regions. [NetworkSymmetry](ChairReal/NetworkSymmetry.lean) uses the 13 projections and the hierarchy to exclude rotations and translations. [NetworkRecovery](ChairReal/NetworkRecovery.lean) records an alternative sufficient condition. Theorem A uses the placement classification directly.
-* **The three-ball.** [BallRadial](ChairReal/BallRadial.lean), [BallGeometry](ChairReal/BallGeometry.lean) and [BallReduction](ChairReal/BallReduction.lean) turn the deletion certificate into a homeomorphism to a closed unit ball. [BallRigidity](ChairReal/BallRigidity.lean) fixes four vertices using their six pairwise distances. [BallConstruction](ChairReal/BallConstruction.lean) proves the edited seed has exactly eight symmetries of its unmarked partition.
-* **Recognition of the three-ball.** [BallCavity](ChairReal/BallCavity.lean) forces seven specific fillings without assuming grid alignment. [BallNeighborhood](ChairReal/BallNeighborhood.lean) records the implication for integer poses in one chart. [BallRecognition](ChairReal/BallRecognition.lean) promotes local ring owners to the full grid and rules out extra copies. [BallSearch](ChairReal/BallSearch.lean) joins these implications. Its theorem `theoremB_of_test` still requires a proof of `Search.test Search.survivors = true`.
 * **Labels and frequencies.** [EqualityLabels](ChairReal/EqualityLabels.lean) proves Proposition 5 over Euclidean space, including the periodic example when the labels coincide. [PropositionSix](ChairReal/PropositionSix.lean) counts centers in half-open, grid-aligned cubes of integral position and side. Its threshold works simultaneously for all tilings, shells and positions. For level $n \ge 2$ and side $N \ge 2^{n+1}$ the proportion error is at most $6/8^n + 256000 \cdot 2^n/N$. The large boundary constant comes from bounding all candidate frames at every boundary site.
 
 ## Reproduce
@@ -55,7 +63,7 @@ From the repository root, run
 python3 verify.py --lean-real
 ```
 
-This checks the source manifests and toolchain, fetches the Mathlib artifacts, builds the core dependencies and the extension, checks the axiom reports, and runs Lean's kernel checker separately on all 65 extension modules. The [audit](Audit.lean) covers 404 declarations, including the imported registration theorem. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The extension treats warnings as errors.
+This checks the source manifests and toolchain, fetches the Mathlib artifacts, builds the core dependencies and the extension, checks the axiom reports, and runs Lean's kernel checker separately on all 84 extension modules. The [audit](Audit.lean) covers 437 declarations, including the imported registration theorem. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The extension treats warnings as errors.
 
 To check all core modules too, including the separate placement census, run the two checks together from the repository root.
 
@@ -65,4 +73,4 @@ python3 verify.py --lean --lean-real
 
 For a closer look after building, run `lake env lean Audit.lean` inside `lean-real/` to see the dependencies of each declaration. In the same directory, `python3 audit.py --core` repeats the extension audit and replays the core modules already built. Use `import ChairReal` in downstream Lean code.
 
-The proof fixes the numbered panels and the substitution explicitly. Checking these definitions against the manuscript remains a human review step. See the [proof plan](../lean/PLAN.md) for the status of the other theorems.
+The proof fixes the numbered panels and the substitution explicitly. Checking these definitions against the manuscript remains a human review step. See the [proof guide](../lean/PLAN.md) for the other theorems.

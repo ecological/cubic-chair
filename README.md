@@ -2,7 +2,7 @@
 
 **Randal S. Pope** · 22 December 2026 · [Zenodo DOI 10.5281/zenodo.25548250](https://doi.org/10.5281/zenodo.25548250)
 
-[Read the paper (PDF)](https://zenodo.org/records/25548250/files/Cubic_Chair.pdf?download=1) · [Download the archived sources (ZIP)](https://zenodo.org/records/25548250/files/Cubic_Chair_Source.zip?download=1) · [Browse the manuscript](paper/Cubic_Chair.tex) · [Read Theorem A in Lean](lean-real/ChairReal/TheoremA.lean) · [Read Theorem C in Lean](lean-real/ChairReal/TheoremC.lean) · [Follow the Lean proof plan](lean/PLAN.md)
+[Read the paper (PDF)](https://zenodo.org/records/25548250/files/Cubic_Chair.pdf?download=1) · [Download the archived sources (ZIP)](https://zenodo.org/records/25548250/files/Cubic_Chair_Source.zip?download=1) · [Browse the manuscript](paper/Cubic_Chair.tex) · [Read Theorem A in Lean](lean-real/ChairReal/TheoremA.lean) · [Read Theorem B in Lean](lean-real/ChairReal/TheoremB.lean) · [Read Theorem C in Lean](lean-real/ChairReal/TheoremC.lean) · [Follow the Lean proofs](lean/PLAN.md)
 
 An aperiodic tiling can still have a rotation symmetry. Can one solid tile three-dimensional space and force **every** tiling to have no symmetry beyond the identity?
 
@@ -18,12 +18,12 @@ The paper also gives a 56-cube topological ball whose tilings have at most eight
 | --- | --- |
 | [Proposition 3](lean-real/ChairReal/TheoremA.lean) | A tiling is equivalent, up to one global isometry, to independent chair tilings on the admissible offsets. |
 | [Corollary 1](lean-real/ChairReal/NetworkCorollary.lean) | The finite group tile admits left tilings. Every cotiler has trivial left stabilizer. There is a separate proof directly on the lattice. |
-| [Theorem B](lean-real/ChairReal/BallConstruction.lean) | The 56-cube solid is face-connected, is homeomorphic to a closed three-ball, has no intrinsic symmetry and gives a tiling with **exactly eight** symmetries. [The universal bound](lean-real/ChairReal/BallSearch.lean) is conditional on one Boolean computation. |
+| [Theorem B](lean-real/ChairReal/TheoremB.lean) | The 56-cube solid is a face-connected topological ball with no intrinsic symmetry. Every tiling uses one hand and has at most **eight** symmetries, all orientation-preserving. A tiling attains eight. |
 | [Theorem C](lean-real/ChairReal/TheoremC.lean) | Real-space registration, unique grouping at every scale, aperiodicity after erasure and sharp symmetry bounds. The matching condition tests positive-area face overlaps. |
 | [Theorem D](lean/Chair/TheoremD.lean) and [Theorem E](lean/Chair/TheoremE.lean) | On the registered grid, six exceptional translation classes, the exact lifting criterion and equality of the unmarked partitions. |
 | Propositions [4](lean-real/ChairReal/ProjectionBounds.lean), [5](lean-real/ChairReal/EqualityLabels.lean) and [6](lean-real/ChairReal/PropositionSix.lean) | The projection lower bound and cyclic criterion, equality-label classification, and uniform neighborhood frequencies in integral grid-aligned windows. |
 
-**Remaining kernel proof for B.** The compiled Lean search and an independent Python check agree on all 21 surviving neighborhoods. The kernel has checked that a successful search implies the universal theorem. Certifying the computation itself is the [remaining step](lean/PLAN.md). Theorem A and Corollary 1 do not use this test.
+**How the 56-cube proof reaches real space.** Start with any one copy. Its cavities [force seven neighboring sites to be filled](lean-real/ChairReal/BallCavity.lean). Lean checks [which placements can fill them](lean-real/ChairReal/BallPrune.lean) and [recovers all 22 sites](lean-real/ChairReal/BallFinal.lean) around the underlying chair. This lets the proof restore a single chair grid throughout space. The [recognition proof](lean/PLAN.md#1-recognizing-the-56-cube-ball) uses no assumption about the output of an external search.
 
 ## Check the Lean proofs
 
@@ -33,7 +33,7 @@ From the repository root, run the following with Git, Python 3.10 or later and [
 python3 verify.py --lean-fast --lean-real
 ```
 
-This checks 650 declarations in the standard-library core and 404 in the Mathlib extension. It also replays all 65 extension modules in the kernel. For all 188 core modules, the full placement census, both compiled searches and both kernel replays, run `python3 verify.py --lean --lean-real`. See the [real-space proof guide](lean-real/README.md) for the definitions and audit details.
+This checks 650 declarations in the standard-library core and 437 in the Mathlib extension. It also replays all 84 extension modules in the kernel. For all 188 core modules, the audit of 680 core declarations, the full placement census, both compiled searches and both kernel replays, run `python3 verify.py --lean --lean-real`. See the [real-space proof guide](lean-real/README.md) for the definitions and audit details.
 
 ## Reproduce the finite checks
 
@@ -49,7 +49,7 @@ On Windows, use `py -3` in place of `python3`. The script checks the paper's sou
 | --- | --- |
 | `python3 verify.py --volume` | Compiles the independent C++17 traversal for the 11-network example and compares it with [the archived log](paper/anc/checks/volume.log). Requires g++ and about 1 GiB of free memory. |
 | `python3 verify.py --pdf` | Runs pdfLaTeX twice and writes `build/Cubic_Chair.pdf`. See the [TeX requirements](paper/README.md#read-or-rebuild). |
-| `python3 verify.py --lean-real` | Builds the Euclidean proofs, audits 404 declarations and replays all 65 extension modules. Requires Lean 4.31.0, Lake and Git. |
+| `python3 verify.py --lean-real` | Builds the Euclidean proofs, audits 437 declarations and replays all 84 extension modules. Requires Lean 4.31.0, Lake and Git. |
 | `python3 verify.py --lean-fast` | Builds 163 Lean modules, checks the axiom dependencies of 650 declarations and runs the compiled shell enumeration. Requires Lean 4.31.0 and Lake. |
 | `python3 verify.py --lean` | Builds all modules in the standard-library core under `lean/`, including 24 memory-intensive census computations, audits axiom dependencies and replays the proofs in Lean's kernel. Audits 680 declarations and runs the shell and ball executables. |
 | `python3 verify.py --ball` | Runs the compiled [56-cube search](lean/BallCheck.lean) on its own. Checks the successive counts 645, 163, 67 and 31, the 225 covers, the 21 retained neighborhoods and all 22 sites of the ring. |
@@ -98,7 +98,7 @@ The discrete part starts from a nonempty collection of disjoint chairs on the gr
 
 [Theorem D](lean/Chair/TheoremD.lean) gives six exceptional translation classes. In each representative there are four exceptional pairs, two of each type. Their eight endpoints meet at one junction. [Theorem E](lean/Chair/TheoremE.lean) proves that ordinary binary tilings have exactly two lifts under either three-color rule, while exceptional tilings have none. All three models have the same unmarked partitions.
 
-[Proposition 6](lean-real/ChairReal/PropositionSix.lean) counts shells by tile centers in translated, grid-aligned cubes. Of the 17 types, 15 occur in every level-three supertile. The other two occur four times each at an exceptional junction and have frequency zero. The convergence threshold is independent of position and tiling.
+[Proposition 6](lean-real/ChairReal/PropositionSix.lean) counts shells by tile centers in half-open, grid-aligned cubes with integral position and side length. Of the 17 types, 15 occur in every level-three supertile. The other two occur four times each at an exceptional junction and have frequency zero. The convergence threshold is independent of position and tiling.
 
 See the [core proof guide](lean/README.md), [Euclidean proof guide](lean-real/README.md) and [verification history](lean/verification.txt).
 

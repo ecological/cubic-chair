@@ -1,6 +1,6 @@
 # The cubic chair in Lean 4
 
-This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C and the spatial results in the [proof plan](PLAN.md). Theorems D and E are proved on the registered grid. [Theorem A](../lean-real/ChairReal/TheoremA.lean) and [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) are proved. The universal part of B still needs a kernel certificate for the finite search. The code and accompanying notes were produced with OpenAI Codex.
+This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorems [A](../lean-real/ChairReal/TheoremA.lean), [B](../lean-real/ChairReal/TheoremB.lean) and [C](../lean-real/ChairReal/TheoremC.lean) in Euclidean space and [Corollary 1](../lean-real/ChairReal/NetworkCorollary.lean) on the lattice. The core proves Theorems [D](Chair/TheoremD.lean) and [E](Chair/TheoremE.lean) on the registered grid. The code and accompanying notes were produced with OpenAI Codex.
 
 ## Theorem C in real Euclidean space
 
@@ -95,7 +95,7 @@ python3 -B generate_gaps.py
 Open [Chair.lean](Chair.lean) for the core imports. Every module includes its scope. In the editor, inspect the formal statements before expanding their proofs. These three illustrate different levels of completion.
 
 * **Chair.Panels.classification** is a conclusion for arbitrary labels on the 24 panels in the prescribed poses. It recovers the graph from placed panels, including multiplicities. A labeling is compatible exactly when it has the value at panel 3 on marked panels and the value at panel 1 elsewhere. These values may coincide. The result concerns the prescribed child frames and contributes to Proposition 5.
-* **Chair.Rotations.obstruction** is the final implication of §13. Positions are integer vectors in units of D. The set S can represent the full inverse image of the residue offsets. The theorem requires an odd modulus, a proper rotation, the projection condition, zero and a different residue, forward preservation of the lifts and exclusion of nonzero translation powers. It deduces that the rotation and the displacement are both trivial. A geometric proof must still supply these inputs for every symmetry of every tiling. Separating all offsets is essential, including sets other than the cyclic construction.
+* **Chair.Rotations.obstruction** is the final implication of §13. Positions are integer vectors in units of D. The set S can represent the full inverse image of the residue offsets. The theorem requires an odd modulus, a proper rotation, the projection condition, zero and a different residue, forward preservation of the lifts and exclusion of nonzero translation powers. It deduces that the rotation and the displacement are both trivial. [NetworkSymmetry](../lean-real/ChairReal/NetworkSymmetry.lean) applies this obstruction to the registered networks. Separating all offsets is essential, including sets other than the cyclic construction.
 * **Chair.BallSteps.ball_reduction** verifies a new finite certificate. It proves that the specified solid with 56 distinct cells reduces in 55 permitted steps to the singleton with lower corner (3,1,2). The meaning of a permitted step is fully defined in the file. [BallReduction](../lean-real/ChairReal/BallReduction.lean) relates the steps to homeomorphisms of unions of closed cubes.
 
 ## Module index
@@ -130,15 +130,15 @@ Open [Chair.lean](Chair.lean) for the core imports. Every module includes its sc
 | GroupCells | The full-frame product tiling condition is equivalent to a cell partition under the displayed assumptions. A left stabilizer carries the corresponding cell images onto one another. | [LatticeGroup](../lean-real/ChairReal/LatticeGroup.lean) and [GroupBridge](../lean-real/ChairReal/GroupBridge.lean) instantiate the faithful action and the tiling equivalence. The asymmetry input from A remains open. |
 | Transfers | Computing the eight moves from marked panels and tangent vectors gives both lists of edits in §14. | Prove cancellation in infinite tilings. |
 | BallSteps, BallConnectivity | The exact 56 cubes are connected through faces. A chain of 55 permitted deletions ends at a single cube. | [BallReduction](../lean-real/ChairReal/BallReduction.lean) gives the three-ball homeomorphism. |
-| BallPacking, BallRestoration, BallTest | The eight edits are reciprocal on every binary grid. Supplying legal owners of the logical ring recovers a tiling from a nonempty, disjoint component. | [BallSearch](../lean-real/ChairReal/BallSearch.lean) proves the search is sufficient. Its final computation still needs a kernel certificate. |
+| BallPacking, BallRestoration, BallTest | The eight edits are reciprocal on every binary grid. Supplying legal owners of the logical ring recovers a tiling from a nonempty, disjoint component. | [BallPrune](../lean-real/ChairReal/BallPrune.lean) and [BallFinal](../lean-real/ChairReal/BallFinal.lean) certify the required owners. [Theorem B](../lean-real/ChairReal/TheoremB.lean) applies this to arbitrary Euclidean tilings. |
 | Junctions, JunctionTable, JunctionDescent, JunctionLimit, TheoremD | Nine possible junctions, six exceptional classes, a unique junction point and four exceptional pairs. | [Theorem D](Chair/TheoremD.lean) includes both existence and exhaustiveness. |
 | Lifts, Flicker, TheoremE | The projected color and arrow spaces, two lifts of each ordinary tiling and equality of all unmarked partitions. | [Theorem E](Chair/TheoremE.lean) includes all signed placements on the fixed grid. |
 | ShellTable, ShellGeometry, ShellNames, ShellOccurrence | The exhaustive search gives 81 inputs and 18 possible child outputs. The extra shell H cannot occur. | [ShellOccurrence](Chair/ShellOccurrence.lean) proves all 17 remaining shells occur and counts both exceptional types. |
 | Frequencies, ShellCounts, ShellDiameter | The table counts actual supertiles. The count error is at most six, and all ordinary counts are positive from level three. | [PropositionSix](../lean-real/ChairReal/PropositionSix.lean) gives the uniform limit in translated grid cubes. |
 
-## Remaining work
+## Related proofs
 
-The [proof plan](PLAN.md) separates the network and offset arguments of Theorem A, the topology and recognition problems of Theorem B, and the classification and frequency results. The 56-cell doubled chair in the hierarchy and the edited 56-cell ball of Theorem B are different solids.
+The [proof guide](PLAN.md) separates the network and offset arguments of Theorem A, the topology and recognition problems of Theorem B, and the classification and frequency results. The 56-cell doubled chair in the hierarchy and the edited 56-cell ball of Theorem B are different solids.
 
 ## Sources and review boundary
 

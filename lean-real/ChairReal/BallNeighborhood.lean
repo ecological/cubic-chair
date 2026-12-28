@@ -26,7 +26,7 @@ structure Neighborhood (T : Pose → Prop) : Prop where
   fill : ∀ p, T p → ∀ d ∈ demands, ∃ q, T q ∧ q ≠ p ∧
     ∃ a ∈ paper, cell q (small a) = cell p (small d)
 
-/-- The remaining assertion of the finite neighborhood analysis in §15. -/
+/-- The finite neighborhood conclusion of §15, proved in BallFinal. -/
 def NeighborhoodRule : Prop :=
   ∀ T, Neighborhood T → ∀ x ∈ ring, ∃ r ∈ ordinary ++ exceptional,
     x ∈ cells r ∧ T (scale r)

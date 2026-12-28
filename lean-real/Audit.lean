@@ -197,6 +197,12 @@ import ChairReal
 #print axioms Chair.BallTopology.edited_bound
 #print axioms Chair.BallTopology.theoremB_construction
 
+-- BallFinal.lean
+#print axioms Chair.BallTopology.Search.Final.enlarged_ok
+#print axioms Chair.BallTopology.Search.final_rule
+
+-- BallFinalTables.lean
+
 -- BallGeometry.lean
 #print axioms Chair.BallTopology.cube_compact
 #print axioms Chair.BallTopology.solid_cons
@@ -208,9 +214,24 @@ import ChairReal
 #print axioms Chair.BallTopology.inner_mem
 #print axioms Chair.BallTopology.cube_ball
 
+-- BallInitial.lean
+#print axioms Chair.BallTopology.Search.choice_of_owner
+#print axioms Chair.BallTopology.Search.initial_choices
+
+-- BallInitialData.lean
+#print axioms Chair.BallTopology.Search.Initial.accounted
+
+-- BallLive.lean
+
 -- BallNeighborhood.lean
 #print axioms Chair.BallTopology.chart_neighborhood
 #print axioms Chair.BallTopology.local_owners_of_neighborhood
+
+-- BallOptions.lean
+#print axioms Chair.BallTopology.Search.choices_count
+
+-- BallPrune.lean
+#print axioms Chair.BallTopology.Search.live30_valid
 
 -- BallRadial.lean
 #print axioms Chair.BallTopology.Radius.closed
@@ -241,11 +262,50 @@ import ChairReal
 #print axioms Chair.BallTopology.reduce_ball
 #print axioms Chair.BallTopology.paper_ball
 
+-- BallReject.lean
+
+-- BallRejectSound.lean
+#print axioms Chair.BallTopology.Search.keep_owner
+#print axioms Chair.BallTopology.Search.reject_sound
+
 -- BallRigidity.lean
 #print axioms Chair.BallTopology.paper_rigid
 
+-- BallRound1.lean
+#print axioms Chair.BallTopology.Search.stage1
+
+-- BallRound2.lean
+#print axioms Chair.BallTopology.Search.stage2
+
+-- BallRound3.lean
+#print axioms Chair.BallTopology.Search.stage3
+
+-- BallRound4.lean
+#print axioms Chair.BallTopology.Search.stage4
+
+-- BallRound5.lean
+#print axioms Chair.BallTopology.Search.stage5
+
+-- BallRound6.lean
+#print axioms Chair.BallTopology.Search.stage6
+
+-- BallRound7.lean
+#print axioms Chair.BallTopology.Search.stage7
+
+-- BallRound8.lean
+#print axioms Chair.BallTopology.Search.stage8
+
 -- BallSearch.lean
+#print axioms Chair.BallTopology.Search.unit_right
+#print axioms Chair.BallTopology.Search.undo
+#print axioms Chair.BallTopology.Search.redo
+#print axioms Chair.BallTopology.Search.relative_mem
+#print axioms Chair.BallTopology.Search.around
+#print axioms Chair.BallTopology.Search.root_cell
+#print axioms Chair.BallTopology.Search.hit_relative
+#print axioms Chair.BallTopology.Search.coexist_ok
 #print axioms Chair.BallTopology.Search.initial_valid
+#print axioms Chair.BallTopology.Search.options_ok
 #print axioms Chair.BallTopology.Search.complete_ok
 #print axioms Chair.BallTopology.Search.narrow_valid
 #print axioms Chair.BallTopology.Search.stars_ok
@@ -254,6 +314,13 @@ import ChairReal
 #print axioms Chair.BallTopology.Search.sound
 #print axioms Chair.BallTopology.Search.rule_of_test
 #print axioms Chair.BallTopology.theoremB_of_test
+
+-- BallStages.lean
+#print axioms Chair.BallTopology.Search.start_elimination
+#print axioms Chair.BallTopology.Search.batch_ok
+#print axioms Chair.BallTopology.Search.combine_dead
+#print axioms Chair.BallTopology.Search.shorten
+#print axioms Chair.BallTopology.Search.end_elimination
 
 -- BallSymmetry.lean
 #print axioms Chair.BallTopology.physical
@@ -535,3 +602,7 @@ import ChairReal
 #print axioms Chair.Network.propositionThree
 #print axioms Chair.Network.theoremA
 #print axioms Chair.Network.example_eleven
+
+-- TheoremB.lean
+#print axioms Chair.BallTopology.theoremB_bound
+#print axioms Chair.BallTopology.theoremB

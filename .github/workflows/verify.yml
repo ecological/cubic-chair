@@ -36,7 +36,7 @@ jobs:
         run: python3 verify.py --pdf
 
   lean:
-    name: Lean core and Euclidean Theorem C
+    name: Lean core and Euclidean proofs
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -58,5 +58,5 @@ jobs:
       - name: Run the full audit and kernel replay
         if: inputs.full_lean == true
         run: python3 verify.py --lean
-      - name: Verify Theorem C in real Euclidean space
+      - name: Verify the Euclidean proofs and replay the kernel
         run: python3 verify.py --lean-real

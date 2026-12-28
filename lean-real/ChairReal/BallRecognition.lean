@@ -4,7 +4,7 @@ import ChairReal.BallConstruction
 /-!
 # Reduction of the universal assertion of Theorem B to local witnesses
 
-The missing finite test must produce one admissible relative owner at
+The finite certificate supplies one admissible relative owner at
 each of 22 sites around a given tile. It need not prove common axes,
 consistent choices of owners, handedness or global coverage. Those
 conclusions follow here for any Euclidean tiling with those witnesses.
