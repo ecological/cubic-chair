@@ -62,8 +62,9 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--lean-fast", action="store_true", help="build and audit ordinary Lean proofs and run the compiled shell cross-check")
     group.add_argument("--lean", action="store_true", help="run the full Lean build, axiom audit and replay")
+    parser.add_argument("--ball", action="store_true", help="run the compiled 56-cube neighborhood test")
     parser.add_argument("--lean-real", action="store_true",
-                        help="build Euclidean Theorem C, audit axioms and replay its extension modules")
+                        help="build and audit the Euclidean proofs and replay all extension modules")
     options = parser.parse_args()
     if sys.version_info < (3, 10) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise SystemExit("Use Python 3.10 or newer without optimization.")
@@ -76,7 +77,7 @@ def main():
         check_volume()
     if options.pdf:
         build_pdf()
-    if options.lean or options.lean_fast or options.lean_real:
+    if options.lean or options.lean_fast or options.lean_real or options.ball:
         verify_manifest(LEAN / "SHA256SUMS.txt", LEAN)
     if options.lean or options.lean_fast:
         if options.lean:
@@ -85,13 +86,16 @@ def main():
             run(LEAN, sys.executable, "audit.py", "--quick", "--skip-replay")
         # This is a numerical regression test. Its output is never used as a proof.
         run(LEAN, "lake", "exe", "shellcheck")
+    if options.lean or options.ball:
+        run(LEAN, "lake", "exe", "ballcheck")
     if options.lean_real:
         verify_manifest(REAL / "SHA256SUMS.txt", REAL)
         if (REAL / "lean-toolchain").read_bytes() != (LEAN / "lean-toolchain").read_bytes():
             raise SystemExit("The core and real-space packages require the same Lean toolchain.")
         run(REAL, "lake", "exe", "cache", "get", "--repo=leanprover-community/mathlib4",
             "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
-            "Mathlib.Analysis.InnerProductSpace.PiL2", "Mathlib.Tactic.Linarith")
+            "Mathlib.Analysis.InnerProductSpace.PiL2", "Mathlib.Tactic.Linarith",
+            "Mathlib.Data.ZMod.Basic", "Mathlib.Data.Int.Interval", "Mathlib.Tactic.Ring")
         run(REAL, sys.executable, "audit.py")
 
 

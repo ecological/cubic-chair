@@ -1,6 +1,6 @@
 # The cubic chair in Lean 4
 
-This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C. Theorems A, B, D and E and Corollary 1 remain partially formalized. The code and accompanying notes were produced with OpenAI Codex.
+This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C and the spatial results in the [proof plan](PLAN.md). Theorems D and E are proved on the registered grid. The universal parts of A, B and Corollary 1 still have open steps. The code and accompanying notes were produced with OpenAI Codex.
 
 ## Theorem C in real Euclidean space
 
@@ -67,11 +67,12 @@ Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned v
 
 | Command | Scope |
 | --- | --- |
-| `python3 audit.py --quick` | Build and replay 147 modules, including all dependencies of the registered result, and check 509 public declarations. |
-| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 172 modules and 539 declarations. The wrapper builds those counts sequentially by default to limit memory use. |
+| `python3 audit.py --quick` | Build and replay 163 modules, including all dependencies of the registered result, and check 650 declarations. |
+| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 188 modules and 680 declarations. The wrapper builds those counts sequentially by default to limit memory use. |
 | `lake exe shellcheck` | Independently run the [compiled enumeration](ShellCheck.lean). Its output is a regression check. |
+| `lake exe ballcheck` | Run the [integer neighborhood search](Chair/BallTest.lean) for the 56-cube ball. See its [soundness proof](../lean-real/ChairReal/BallSearch.lean). |
 
-Use a fresh clone for a clean build. The initial toolchain installation may need network access. The core builds without Mathlib. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
+Use a fresh clone for a clean build. The initial toolchain installation may need network access. The core builds without Mathlib. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the earlier verification checkpoints. No proof uses an admitted goal, custom axiom or `native_decide`.
 
 Each placement count splits a list equality into one `decide +kernel` proof per frame. This limits peak memory without changing the counts or the axiom policy. On machines with spare memory, set `CHAIR_AUDIT_JOBS=2` to batch two independent census modules at a time and run two kernel replays concurrently. The default is one. Lake and Lean use `LEAN_NUM_THREADS` separately.
 
@@ -95,7 +96,7 @@ Open [Chair.lean](Chair.lean) for the core imports. Every module includes its sc
 
 * **Chair.Panels.classification** is a conclusion for arbitrary labels on the 24 panels in the prescribed poses. It recovers the graph from placed panels, including multiplicities. A labeling is compatible exactly when it has the value at panel 3 on marked panels and the value at panel 1 elsewhere. These values may coincide. The result concerns the prescribed child frames and contributes to Proposition 5.
 * **Chair.Rotations.obstruction** is the final implication of §13. Positions are integer vectors in units of D. The set S can represent the full inverse image of the residue offsets. The theorem requires an odd modulus, a proper rotation, the projection condition, zero and a different residue, forward preservation of the lifts and exclusion of nonzero translation powers. It deduces that the rotation and the displacement are both trivial. A geometric proof must still supply these inputs for every symmetry of every tiling. Separating all offsets is essential, including sets other than the cyclic construction.
-* **Chair.BallSteps.ball_reduction** verifies a new finite certificate. It proves that the specified solid with 56 distinct cells reduces in 55 permitted steps to the singleton with lower corner (3,1,2). The meaning of a permitted step is fully defined in the file. A separate theorem must relate the steps to homeomorphisms of unions of closed cubes.
+* **Chair.BallSteps.ball_reduction** verifies a new finite certificate. It proves that the specified solid with 56 distinct cells reduces in 55 permitted steps to the singleton with lower corner (3,1,2). The meaning of a permitted step is fully defined in the file. [BallReduction](../lean-real/ChairReal/BallReduction.lean) relates the steps to homeomorphisms of unions of closed cubes.
 
 ## Module index
 
@@ -125,13 +126,15 @@ Open [Chair.lean](Chair.lean) for the core imports. Every module includes its sc
 | PartialGrid, GapDefs, GapTree, GapPass, GapStats, Completion, Pairing and RegisteredC | The two local conditions force all 22 ring cells and then all sites. The legal parent construction iterates to every natural level. | SpatialCompletion supplies both conditions. |
 | PorousDefs, PorousCells, PorousPairs, Porous and PorousConnected | An infinite periodic packing with connected marked contacts has density 7/9 and fails the corner rule at every hole. | Supplementary example distinguishing local pairing from coverage. |
 | Rotations | All 24 proper signed permutations are covered. A power is a translation. For every nonidentity rotation, one projection is fixed and a fixed difference forces a zero projection. | Prove registration, handedness and the offset assumptions for the solid. |
-| Offsets | All lifts of the cyclic construction satisfy the 13 projection tests whenever the modulus is coprime to 210. | Show placements realize a tiling, establish Proposition 3 and prove the necessity and lower bound in Proposition 4. |
-| GroupCells | The full-frame product tiling condition is equivalent to a cell partition under the displayed assumptions. A left stabilizer carries the corresponding cell images onto one another. | Instantiate the action, prove faithfulness, relate the cell partition to Euclidean tilings and apply A. |
+| Offsets | All lifts of the cyclic construction satisfy the 13 projection tests whenever the modulus is coprime to 210. | [ProjectionBounds](../lean-real/ChairReal/ProjectionBounds.lean) proves necessity and the lower bound. [NetworkRealization](../lean-real/ChairReal/NetworkRealization.lean) constructs the tilings. The converse in Proposition 3 needs geometric recovery. |
+| GroupCells | The full-frame product tiling condition is equivalent to a cell partition under the displayed assumptions. A left stabilizer carries the corresponding cell images onto one another. | [LatticeGroup](../lean-real/ChairReal/LatticeGroup.lean) and [GroupBridge](../lean-real/ChairReal/GroupBridge.lean) instantiate the faithful action and the tiling equivalence. The asymmetry input from A remains open. |
 | Transfers | Computing the eight moves from marked panels and tangent vectors gives both lists of edits in §14. | Prove cancellation in infinite tilings. |
-| BallSteps | A certificate of 55 permitted deletions reduces the actual 56-cell list to one cube. | Prove the homeomorphism lemma, then independently prove the tiling and recognition claims. |
-| Junctions | Derive the twelve adjacency tests from 24 proper frames. Filter all 6,561 outward words to the nine listed words. | Prove persistence, extension and classification by translation. |
-| Lifts | On a connected graph with the specified ordinary contacts, the only legal switch functions are the two distinct constant choices. An exceptional contact excludes any lift. | Identify switches with the geometric frame choices and prove equality of unmarked partitions. |
-| Frequencies | Starting from the 17-name table, prove all depth counts for n at least 2, error at most six and positivity of the ordinary counts for n at least 3. | Derive the table from geometry, exclude H and prove uniform convergence for spatial windows. |
+| BallSteps, BallConnectivity | The exact 56 cubes are connected through faces. A chain of 55 permitted deletions ends at a single cube. | [BallReduction](../lean-real/ChairReal/BallReduction.lean) gives the three-ball homeomorphism. |
+| BallPacking, BallRestoration, BallTest | The eight edits are reciprocal on every binary grid. Supplying legal owners of the logical ring recovers a tiling from a nonempty, disjoint component. | [BallSearch](../lean-real/ChairReal/BallSearch.lean) proves the search is sufficient. Its final computation still needs a kernel certificate. |
+| Junctions, JunctionTable, JunctionDescent, JunctionLimit, TheoremD | Nine possible junctions, six exceptional classes, a unique junction point and four exceptional pairs. | [Theorem D](Chair/TheoremD.lean) includes both existence and exhaustiveness. |
+| Lifts, Flicker, TheoremE | The projected color and arrow spaces, two lifts of each ordinary tiling and equality of all unmarked partitions. | [Theorem E](Chair/TheoremE.lean) includes all signed placements on the fixed grid. |
+| ShellTable, ShellGeometry, ShellNames, ShellOccurrence | The exhaustive search gives 81 inputs and 18 possible child outputs. The extra shell H cannot occur. | [ShellOccurrence](Chair/ShellOccurrence.lean) proves all 17 remaining shells occur and counts both exceptional types. |
+| Frequencies, ShellCounts, ShellDiameter | The table counts actual supertiles. The count error is at most six, and all ordinary counts are positive from level three. | [PropositionSix](../lean-real/ChairReal/PropositionSix.lean) gives the uniform limit in translated grid cubes. |
 
 ## Remaining work
 
@@ -141,7 +144,7 @@ The [proof plan](PLAN.md) separates the network and offset arguments of Theorem 
 
 The [published files](https://zenodo.org/records/25548250) were corrected in place on version 1.0 after the first Lean checkpoint. [ZENODO.sha256](../ZENODO.sha256) records the SHA-256 digests of both corrected downloads. The [paper source](../paper/) includes the comparison with Kamenetsky's Appendix A. This comparison currently runs in Python. The Lean project has continued independently of the archived sources.
 
-The data in Contacts.lean come from the article and its source scripts. The 30 listed poses form a verified invariant for the seed. ContactClosure also proves equality with the list generated by a substitution step from the sibling contacts. This does not rely on a claim that all locally allowed shells extend to tilings. The cached tables in Panels.lean and Junctions.lean are compared to computations from the definitions by the kernel. The 17-name transition table is an input to Frequencies.lean. It must eventually be derived. No Python output is imported as a Lean axiom.
+The data in Contacts.lean come from the article and its source scripts. The 30 listed poses form a verified invariant for the seed. ContactClosure also proves equality with the list generated by a substitution step from the sibling contacts. This does not rely on a claim that all locally allowed shells extend to tilings. The cached tables in Panels.lean and Junctions.lean are compared to computations from the definitions by the kernel. ShellNames.lean verifies the 17-name transition table in Frequencies.lean against the geometric substitution. No Python output is imported as a Lean axiom.
 
 The Chair44 comparison in Dissection.lean uses Table 1 of Ioannis Tsiokos, [A Strongly Aperiodic Monotile in Three Dimensions](https://arxiv.org/abs/2609.19214) and the [associated data](https://github.com/ioannist/six-birds-tiles/tree/main/lean/R44), with attribution in the source. The project imports no Chair44 proofs. Its common subdivision does not identify the two sets of matching rules or physical objects.
 

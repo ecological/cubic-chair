@@ -1,22 +1,18 @@
-# Plan for a complete formalization
+# Formalization status and remaining proofs
 
-[Theorem C](../lean-real/ChairReal/TheoremC.lean) is proved over real Euclidean three-space. The sections below distinguish the checked results from the open work on the other theorems. For each remaining theorem, check both existence and the universal assertions against the preprint.
+Theorem C is proved for arbitrary real isometric placements. Theorems D and E are proved on the fixed grid of Appendices A and B. Both edited solids have checked existence proofs. The open steps in the universal conclusions for A and B are different.
 
-## Order of work
+## 1. What remains
 
-1. **Checked on the registered grid.** Lemma 1, Propositions 1 and 2, existence, repeated unique grouping, common handedness for the directional rule, and the two passes of §17 are proved. [RegisteredC](Chair/RegisteredC.lean) assembles the grid conclusions of Theorem C.
-2. **Checked in spatial coordinates.** [SpatialBinary](Chair/SpatialBinary.lean) proves existence, registration, the hierarchy on the resulting poses, and aperiodicity of unmarked closed solids and centers. Relative placements are arbitrary. The result is parametric in the scalar field and a predicate for negligible sets.
-3. **Checked in Euclidean space.** The [Mathlib extension](../lean-real/README.md) instantiates the real-space model, proves physical uniqueness at every scale and identifies the marked and erased symmetry groups in both directions.
-4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Use the chair hierarchy for Theorems D and E and the frequency results.
-5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
+| Target | Missing implication | What already follows |
+| --- | --- | --- |
+| A, §§7–13 | Show the edited voxel set is face connected for all admissible parameters. Recover the network data from an arbitrary tiling as in [Recovered](../lean-real/ChairReal/NetworkRecovery.lean). | `asymmetric_of_recovered` gives a common hand, a unit grid and a trivial symmetry group. |
+| Corollary 1 | Universal asymmetry for the Euclidean solid. | [NetworkRealization](../lean-real/ChairReal/NetworkRealization.lean) gives the finite group tile and a left tiling. `group_of_recovery` gives the stabilizer conclusion under the same recovery hypothesis as A. |
+| B, §§14–15 | Prove the closed equality `Chair.BallTopology.Search.test Chair.BallTopology.Search.survivors = true` in the kernel. | [theoremB_of_test](../lean-real/ChairReal/BallSearch.lean) gives common handedness and at most eight symmetries of any Euclidean tiling. |
 
-## 1. Reuse the Euclidean model
+The [compiled search](BallCheck.lean) and the paper's [independent Python check](../paper/anc/checks/independent56.py) agree. The directed lists have lengths 645, 163, 67 and 31. Of 225 covers, 21 survive the simultaneous completion test. Two rounds of forced additions suffice for all 22 ring sites. Neither program supplies an axiom. A kernel proof may split the computation into certified intermediate lists, as the core already does for Lemma 1.
 
-* [Euclidean](../lean-real/ChairReal/Euclidean.lean) and [Registration](../lean-real/ChairReal/Registration.lean) model arbitrary isometries, closed sets, coverage and disjoint interiors. For A and B extend the model to the edited solids, starting with finite face-connected sets of lower corners. [LocalFinite](Chair/LocalFinite.lean) provides a finite mesh argument for unit cubes in a unit window.
-* [Ink](../lean-real/ChairReal/Ink.lean) justifies the unique proper representative of a registered binary chair even when the original placement is improper. Establish the corresponding frame and stabilizer results for the other solids. Derive any common handedness from arbitrary placements.
-* Connect lower corners, doubled cell centers, box centers and scaled node coordinates for A and B. Show that the integer footprint results transfer to the corresponding closed solids. Define the induced partitions, symmetries and translation classes for each construction.
-
-## 2. Prove the registered chair results in §§3–6
+## 2. Registered chair results in §§3–6
 
 [Neighbor](Chair/Neighbor.lean) proves the displacement bound, the face-contact criterion and both candidate-pool descriptions on the registered grid. [Pivot](Chair/Pivot.lean) and [Unique](Chair/Unique.lean) prove that the executable search represents each exact cover exactly once up to permutation. [Registered](Chair/Registered.lean) proves that the finite list contains the neighborhood of any tiling satisfying the discrete hypotheses. [Reroot](Chair/Reroot.lean) justifies the reversal filter by changing the reference chair. All of these statements precede numerical evaluation.
 
@@ -42,7 +38,7 @@
 
 [MarkedBound](Chair/MarkedBound.lean) uses one particular coordinate cycle. The linear parts of the symmetries and their two translates by this cycle are disjoint. Otherwise a grid symmetry with that cycle as linear part would cube to a translation, which must vanish. A fixed odd site would then force a fixed proper chair frame. [Sharp](Chair/Sharp.lean) proves upper bounds and exhibits exhaustive lists of sizes 16, 8 and 48 for one seed.
 
-## 3. Remove registration separately in each branch
+## 3. Registration and the edited solids
 
 ### C, §§16–17
 
@@ -62,24 +58,26 @@
 
 ### B, §§14–15
 
-A proposed alternative topology proof uses BallSteps.lean. Orient a deletion so its k selected face neighbors are negative, one to three axes. The block is B = [−1,1]^k × [0,1]^(3−k). The retained part B' consists of points with at least one of the first k coordinates nonpositive. It is a union of k boxes containing a common interior point c with first k coordinates −1/2 and remaining coordinates 1/2. On each ray from c compare radial lengths in B and B'. Show positive continuous radial lengths, construct the homeomorphism and its inverse, prove continuity at c and prove it fixes the common part of the two boundaries. The checked contact condition should let it glue to the identity on every other cube. Finish by identifying the final cube with a closed ball. To reproduce the printed argument itself one would also certify the boundary links and surface counts and supply the relevant topological theorems.
+[BallConnectivity](Chair/BallConnectivity.lean) proves face connectivity. [BallReduction](../lean-real/ChairReal/BallReduction.lean) realizes the 55 steps in [BallSteps](Chair/BallSteps.lean) by homeomorphisms. In each elementary box, radial rescaling from a common interior point removes a corner while fixing the overlap with the other cubes. The last cube maps to the Euclidean closed unit ball. This route avoids the surface classification argument in the paper.
 
-Independently prove the frame and cavity lemmas and that the edits match in all legal tilings. Derive the seven distinct filling demands, 645 initial poses and 1,033 with inverses. Prove safety of successive necessary-support eliminations to 237, 76, 33 and 33 poses. Verify 225 root covers, 21 surviving neighborhoods and 32 inverse-closed contacts. Prove all continuations restore the logical ring within one component. Use the registered results to prove existence, common hand and the attained bound of eight.
+[BallPacking](Chair/BallPacking.lean) proves that the eight transfers pair up for any registered binary tiling, including exceptional contacts. [BallRealization](../lean-real/ChairReal/BallRealization.lean) turns the resulting partition into actual closed sets with disjoint interiors. [BallRigidity](../lean-real/ChairReal/BallRigidity.lean) fixes four vertices by their six squared distances. This lets [BallConstruction](../lean-real/ChairReal/BallConstruction.lean) identify the entire symmetry group with the proper marked group of the original tiling. The edited seed has exactly eight symmetries.
+
+For the converse, [BallCavity](../lean-real/ChairReal/BallCavity.lean) derives the seven demands from an arbitrary tiling. The soundness argument for [BallTest](Chair/BallTest.lean) works on directed contacts, like the independent checker. A real completion survives every narrowing pass. At each continuation the intersection of all compatible choices contains only forced poses. The finite test asks for the 22 restored ring sites with legal relative owners. [BallRestoration](Chair/BallRestoration.lean) proves that overlapping restored blocks would share a retained cube. [BallRecognition](../lean-real/ChairReal/BallRecognition.lean) propagates the ring, excludes all other components and transports the symmetry bound back to the original coordinates.
 
 ### A, §§7–13
 
-Define the solid for every natural q greater than one with gcd(q,210)=1. Prove the 216-block field, uniform connectivity and occupancy, reciprocal transfers, the count 1512 q^5, intrinsic frame, tips and singular edge. Supply the cavity proof for arbitrary real placements. Recover the six axial steps, intrinsic networks, their lattice partitions, the full rule, handedness within networks and cancellation of transfers. Check that lifting back to physical space gives existence.
+[NetworkField](../lean-real/ChairReal/NetworkField.lean) checks the 216-block label field, its distinguishing probes and the mask partition criterion. [ProjectionBounds](../lean-real/ChairReal/ProjectionBounds.lean) proves Proposition 4 for arbitrary indexed offset sets and the cyclic construction. [NetworkAlignment](../lean-real/ChairReal/NetworkAlignment.lean) proves the normalized classification for **parallel** regions with arbitrary real displacements and either hand. There are exactly $q$ regions, all of one hand, with the required integer offsets and thirteen projection conditions.
 
-Prove there are exactly q networks and that no nonzero translation preserves a tiling. Prove common unsigned axes and use the block labels to force common hand and offsets in the scaled integer lattice. Prove the disjointness and coverage equivalence with the thirteen projection tests for arbitrary offset sets. Prove independence and reconstruction of networks (Proposition 3) and both parts of Proposition 4, including the lower bound for noncyclic sets. For every candidate symmetry derive the hypotheses of Rotations.obstruction, then transport its conclusion back to the original coordinates. The 11-network voxel traversal is an instance check and cannot prove the quantified statement.
+[NetworkVolume](../lean-real/ChairReal/NetworkVolume.lean) counts the actual edited set, including its 32 removals and additions. [NetworkNodes](../lean-real/ChairReal/NetworkNodes.lean) verifies proper rotation invariance of nodes. [NetworkPacking](../lean-real/ChairReal/NetworkPacking.lean) partitions sites by unedited chairs. [NetworkTransfers](../lean-real/ChairReal/NetworkTransfers.lean) proves that all exchanges cancel for arbitrary independent registered tilings. [NetworkRealization](../lean-real/ChairReal/NetworkRealization.lean) gives the physical placements and left tilings for the whole family. The [group action](../lean-real/ChairReal/LatticeGroup.lean) is faithful and uses all 48 frames.
 
-Finally instantiate GroupCells with the full 48-element signed permutation group. Convert registered cube centers to the lattice by the common half-unit shift. Prove faithfulness of the action, existence of a left tiling and triviality of the stabilizer of each left cotiler.
+The remaining geometric work includes uniform connectivity, the intrinsic frame and socket argument, the six axial steps and reconstruction of networks from arbitrary physical copies. Prove common unsigned axes before using the parallel-region result. Show that every symmetry transports the recovered node lattices, regions and logical centers. [NetworkSymmetry](../lean-real/ChairReal/NetworkSymmetry.lean) then excludes improper motions, translation powers and nonidentity rotations. The checked voxel traversal for $q=11$ covers a single instance.
 
-## 4. Finish the classification and frequency arguments
+## 4. Classification and frequencies
 
-* **Proposition 5 and D.** Apply Theorem C and the periodic one-color example to the label classification. Prove the exceptional child-seam test, persistence through parents and uniqueness of the far corner by repeated halving. Show two expansions force an outward junction and that child zero preserves its word. Classify the nine words into three ordinary and six exceptional, locate the four pairs and prove the extension and translation claims. Check the finite rotation orbits and stabilizers and their passage to the limits.
-* **E.** Confirm the transcription of Flicker’s color and arrow rule. Identify the two switch choices with the lifts and derive the contact graph edges and connectivity. Prove every exceptional unmarked partition also has an ordinary realization. Verify the supplementary single-contact census of 611 color and 44 arrow poses and the five tagged panels excluding precisely 14. Derive the coordinate change used in Appendix B and check both sets against Kamenetsky’s Appendix A. The Python comparison is in [classification.py](../paper/anc/checks/classification.py).
-* **Proposition 6.** Derive the 81 inputs and 18 child outputs. Exclude H using D, prove realization of the remaining 17, and prove the X and Y multiplicities at exceptional junctions. Identify the geometric substitution with Frequencies.children. Count the supertiles that intersect a window boundary to obtain uniform convergence, with error bounded by 6/8^n plus a constant times 2^n divided by the side length.
-* **Appendix D.** Track every printed finite assertion to a theorem or mark it as an independent replication. For optional claims about program output use separate executable checks. Keep proofs about the whole family independent of direct enumeration of the q = 11 example.
+* [EqualityLabels](../lean-real/ChairReal/EqualityLabels.lean) proves Proposition 5, including the periodic alternative. [TheoremD](Chair/TheoremD.lean) uses persistence, the unique junction and extension of all nine words to classify the six exceptional classes.
+* [Flicker](Chair/Flicker.lean) verifies both three-color rules on actual signed poses. [TheoremE](Chair/TheoremE.lean) proves the two lifts, the exact image of the projection and equality after erasure.
+* [ShellOccurrence](Chair/ShellOccurrence.lean) derives the 81 inputs, 18 outputs and 17 realized shells. [ShellCounts](Chair/ShellCounts.lean) ties the substitution to actual supertiles. [PropositionSix](../lean-real/ChairReal/PropositionSix.lean) bounds the boundary contribution and proves convergence for all integral half-open cubes in registered coordinates, uniformly in position and tiling.
+* The supplementary rotation and tag comparisons, including the 611, 44 and 30 single-contact counts and the comparison with Kamenetsky, have independent [Python checks](../paper/anc/checks/classification.py). These comparisons are separate from the statements of D and E.
 
 ## 5. Acceptance
 

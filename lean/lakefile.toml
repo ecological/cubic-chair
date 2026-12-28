@@ -8,3 +8,7 @@ name = "Chair"
 [[lean_exe]]
 name = "shellcheck"
 root = "ShellCheck"
+
+[[lean_exe]]
+name = "ballcheck"
+root = "BallCheck"

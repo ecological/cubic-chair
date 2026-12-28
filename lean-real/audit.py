@@ -31,8 +31,19 @@ expected = re.findall(r"^#print axioms (\S+)", audit, flags=re.M)
 report = run(*lake, "env", "lean", "-DwarningAsError=true", "Audit.lean")
 results = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", report)
 names = [name for name, _ in results]
-if "Chair.Spatial.RealSpace.theoremC" not in expected:
-    sys.exit("Missing Theorem C from the axiom audit")
+required = {
+    "Chair.Spatial.RealSpace.theoremC",
+    "Chair.Network.theoremA_construction",
+    "Chair.Network.asymmetric_of_recovered",
+    "Chair.Network.group_of_recovery",
+    "Chair.BallTopology.theoremB_construction",
+    "Chair.BallTopology.theoremB_of_test",
+    "Chair.Offsets.proposition_four",
+    "Chair.Spatial.RealSpace.Labels.propositionFive",
+    "Chair.Census.Shells.propositionSix",
+}
+if missing := required - set(expected):
+    sys.exit(f"Missing extension declarations from the axiom audit: {sorted(missing)}")
 if sorted(expected) != sorted(names) or len(names) != len(set(names)):
     sys.exit("The list of checked declarations is incomplete or duplicated")
 allowed = {"propext", "Classical.choice", "Quot.sound"}

@@ -17,7 +17,7 @@ open Chair.Dissection Chair.Panels Chair.Contacts Chair.Rotations
 def seedFrames := allFrames.filter fun r => r.z.natAbs == 3
 
 private def turn (r : Vec) := composePose ⟨r,zero⟩
-private def bare (p : Pose) := (p.d,act p.h ones)
+def bare (p : Pose) := (p.d,act p.h ones)
 private def childData {α} (f : Pose → α) (r : Vec) := K.map fun k => f (turn r k)
 
 set_option maxRecDepth 100000
@@ -77,7 +77,7 @@ private theorem translate_bare (p : Pose) :
   intro k _
   simp only [Function.comp_apply,translated,bare,shift]
 
-private theorem bare_cells {p q : Pose} (hp : p.h ∈ allFrames) (hq : q.h ∈ allFrames)
+theorem bare_cells {p q : Pose} (hp : p.h ∈ allFrames) (hq : q.h ∈ allFrames)
     (h : bare p = bare q) : (cells p).Perm (cells q) := by
   obtain ⟨hd,he⟩ := Prod.mk.inj h
   have s := (bare_step _ hp).1
@@ -101,7 +101,7 @@ private theorem children_marked {p q : Pose} (hp : p.h ∈ allFrames) (hq : q.h 
   rw [translate_marked,translate_marked,hd]
   exact (s.trans (marked_step _ hq).symm).map _
 
-private theorem children_bare {p q : Pose} (hp : p.h ∈ allFrames) (hq : q.h ∈ allFrames)
+theorem children_bare {p q : Pose} (hp : p.h ∈ allFrames) (hq : q.h ∈ allFrames)
     (h : bare p = bare q) :
     (K.map (bare ∘ inflate p)).Perm (K.map (bare ∘ inflate q)) := by
   obtain ⟨hd,he⟩ := Prod.mk.inj h

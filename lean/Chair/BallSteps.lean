@@ -8,15 +8,14 @@ paper. Each deletion replaces a small rectangular box by the same box with one
 corner cube removed. Other cubes only meet that corner cube on the faces along
 which it is attached. The last remaining cube has lower corner (3, 1, 2).
 
-The geometric interpretation remains to be proved. Orient the attached faces
+ChairReal.BallReduction proves the geometric interpretation. Orient the attached faces
 as the first k negative faces of [0,1]³. The box is B = [-1,1]ᵏ × [0,1]^(3-k).
 The union B' of the remaining closed cubes in this box consists of points in B
 with at least one of the first k coordinates ≤ 0. It is a union of k boxes sharing
-an interior point. Rescaling rays about this point should give a homeomorphism B → B'
+an interior point. Rescaling rays about this point gives a homeomorphism B → B'
 fixing the intersection of the boundary of B with B'. The contact condition
-allows this map to be joined to the identity on the other cubes. A proof of
-this lemma and the homeomorphism from a cube to a closed ball would complete
-this route to the topology assertion of Theorem B.
+allows this map to be joined to the identity on the other cubes. The final cube is
+homeomorphic to a closed ball by the same radial method.
 -/
 
 namespace Chair.BallSteps

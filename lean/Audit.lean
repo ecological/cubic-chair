@@ -797,3 +797,178 @@ import Chair
 #print axioms Chair.Spatial.inward_cone
 #print axioms Chair.Spatial.inward_segment
 #print axioms Chair.Spatial.inward_rays
+
+-- Shared unmarked substitution lemmas
+#print axioms Chair.Census.bare_cells
+#print axioms Chair.Census.children_bare
+
+-- BallConnectivity.lean
+#print axioms Chair.BallSteps.paper_connected
+
+-- BallPacking.lean
+#print axioms Chair.BallPacking.edits_table
+#print axioms Chair.BallPacking.reciprocal
+#print axioms Chair.BallPacking.after_iff
+#print axioms Chair.BallPacking.partition
+
+-- BallRestoration.lean
+#print axioms Chair.BallPacking.restored_overlap
+#print axioms Chair.BallPacking.restore
+
+-- BallTest.lean
+
+-- Flicker.lean
+#print axioms Chair.Census.Flicker.Xₐ.forget
+#print axioms Chair.Census.Flicker.color_projects
+#print axioms Chair.Census.Flicker.X₃.project
+#print axioms Chair.Census.Flicker.ordinary_iff
+#print axioms Chair.Census.Flicker.choose_projects
+#print axioms Chair.Census.Flicker.color_iff
+#print axioms Chair.Census.Flicker.arrows_iff
+#print axioms Chair.Census.Flicker.connected
+#print axioms Chair.Census.Flicker.realize_projects
+#print axioms Chair.Census.Flicker.realize_injective
+#print axioms Chair.Census.Flicker.recover
+#print axioms Chair.Census.Flicker.realize_iff
+#print axioms Chair.Census.Flicker.X₃.ordinary
+#print axioms Chair.Census.Flicker.X₃.add_arrows
+#print axioms Chair.Census.Flicker.arrow_iff_color
+#print axioms Chair.Census.Flicker.choices_iff
+#print axioms Chair.Census.Flicker.two_lifts
+#print axioms Chair.Census.Flicker.image_iff
+#print axioms Chair.Census.Flicker.arrow_image_iff
+#print axioms Chair.Census.Flicker.missing_iff
+#print axioms Chair.Census.Flicker.pigment_faithful
+#print axioms Chair.Census.Flicker.faithful
+#print axioms Chair.Census.Flicker.exceptional_obstruction
+#print axioms Chair.Census.Flicker.ordinary_example
+
+-- JunctionDescent.lean
+#print axioms Chair.Census.Junction.shift_eq
+#print axioms Chair.Census.Junction.id_rot
+#print axioms Chair.Census.Junction.child_frame
+#print axioms Chair.Census.Junction.frame_inflate
+#print axioms Chair.Census.Junction.ascend
+#print axioms Chair.Census.Junction.unique_corner
+#print axioms Chair.Census.Junction.parent
+#print axioms Chair.Census.Junction.out_iff
+#print axioms Chair.Census.Junction.edge_data
+#print axioms Chair.Census.Junction.outside_origin
+#print axioms Chair.Census.Junction.forced
+#print axioms Chair.Census.Junction.contains_star
+#print axioms Chair.Census.Junction.star_info
+#print axioms Chair.Census.Junction.far_mem
+#print axioms Chair.Census.Junction.star_unique
+#print axioms Chair.Census.Junction.parent_contains
+#print axioms Chair.Census.Junction.exact_edges
+
+-- JunctionLimit.lean
+#print axioms Chair.Census.Junction.patch_frame
+#print axioms Chair.Census.Junction.patch_step
+#print axioms Chair.Census.Junction.patch_mono
+#print axioms Chair.Census.Junction.match_patch
+#print axioms Chair.Census.Junction.match_tiling
+#print axioms Chair.Census.Junction.same_partition
+#print axioms Chair.Census.Junction.seed_eq
+#print axioms Chair.Census.Junction.patch_legal
+#print axioms Chair.Census.Junction.tiling_pair
+#print axioms Chair.Census.Junction.legal_limit
+#print axioms Chair.Census.Junction.starts
+#print axioms Chair.Census.Junction.every_patch
+#print axioms Chair.Census.Junction.determined
+#print axioms Chair.Census.Junction.six_iff
+#print axioms Chair.Census.Junction.centered_limit
+#print axioms Chair.Census.Junction.classify_centered
+
+-- JunctionTable.lean
+#print axioms Chair.Census.Junction.first_mem
+#print axioms Chair.Census.Junction.table
+#print axioms Chair.Census.Junction.choice_spec
+#print axioms Chair.Census.Junction.choice_data
+#print axioms Chair.Census.Junction.neighbor
+#print axioms Chair.Census.Junction.star_data
+#print axioms Chair.Census.Junction.star_separation
+#print axioms Chair.Census.Junction.seeds
+#print axioms Chair.Census.Junction.pair_counts
+#print axioms Chair.Census.Junction.directed_iff
+#print axioms Chair.Census.Junction.no_both
+#print axioms Chair.Census.Junction.across_exception
+#print axioms Chair.Census.Junction.far_data
+
+-- ShellCounts.lean
+#print axioms Chair.Census.Shells.tower
+#print axioms Chair.Census.Shells.Tower.legal
+#print axioms Chair.Census.Shells.mem_step
+#print axioms Chair.Census.Shells.Tower.live
+#print axioms Chair.Census.Shells.Tower.covers
+#print axioms Chair.Census.Shells.Tower.unique
+#print axioms Chair.Census.Shells.Tower.nodup
+#print axioms Chair.Census.Shells.Tower.shells
+#print axioms Chair.Census.Shells.Tower.length
+#print axioms Chair.Census.Shells.Tower.counts
+#print axioms Chair.Census.Shells.Tower.error
+#print axioms Chair.Census.Shells.Tower.ordinary
+
+-- ShellDiameter.lean
+#print axioms Chair.Census.Shells.Tower.diameter
+
+-- ShellGeometry.lean
+#print axioms Chair.Census.Shells.Has.perm
+#print axioms Chair.Census.Shells.input
+#print axioms Chair.Census.Shells.output_iff
+#print axioms Chair.Census.Shells.parent_of
+#print axioms Chair.Census.Shells.descend
+
+-- ShellNames.lean
+#print axioms Chair.Census.Shells.complete
+#print axioms Chair.Census.Shells.unique
+#print axioms Chair.Census.Shells.incidence
+#print axioms Chair.Census.Shells.incident_iff
+#print axioms Chair.Census.Shells.no_H
+#print axioms Chair.Census.Shells.shell_exists
+#print axioms Chair.Census.Shells.has_shell
+#print axioms Chair.Census.Shells.shell_iff
+#print axioms Chair.Census.Shells.named_transitions
+#print axioms Chair.Census.Shells.child_names
+
+-- ShellOccurrence.lean
+#print axioms Chair.Census.Shells.eighty_one
+#print axioms Chair.Census.Shells.eighteen
+#print axioms Chair.Census.Shells.exceptional_names
+#print axioms Chair.Census.Shells.four_each
+#print axioms Chair.Census.Shells.occurs
+#print axioms Chair.Census.Shells.seventeen
+#print axioms Chair.Census.Shells.search_outputs
+#print axioms Chair.Census.Shells.patterns_distinct
+#print axioms Chair.Census.Shells.special_iff
+
+-- ShellTable.lean
+#print axioms Chair.Census.Shells.names_complete
+#print axioms Chair.Census.Shells.sizes
+#print axioms Chair.Census.Shells.row_counts
+#print axioms Chair.Census.Shells.named
+#print axioms Chair.Census.Shells.transitions
+
+-- TheoremD.lean
+#print axioms Chair.Census.Junction.unshift
+#print axioms Chair.Census.Junction.translate_zero
+#print axioms Chair.Census.Junction.translate_add
+#print axioms Chair.Census.Junction.translate_legal
+#print axioms Chair.Census.Junction.adjacent_shift
+#print axioms Chair.Census.Junction.far_shift
+#print axioms Chair.Census.Junction.shift_edge
+#print axioms Chair.Census.Junction.shift_corner
+#print axioms Chair.Census.Junction.anchor
+#print axioms Chair.Census.Junction.classify
+#print axioms Chair.Census.Junction.unique_class
+#print axioms Chair.Census.Junction.partition_translate
+#print axioms Chair.Census.Junction.all_pairs
+#print axioms Chair.Census.Junction.theoremD
+
+-- TheoremE.lean
+#print axioms Chair.Census.Flicker.ordinary_seed
+#print axioms Chair.Census.Flicker.replace_exception
+#print axioms Chair.Census.Flicker.erase_projection
+#print axioms Chair.Census.Flicker.same_erased
+#print axioms Chair.Census.Flicker.six_missing
+#print axioms Chair.Census.Flicker.theoremE

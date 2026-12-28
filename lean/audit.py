@@ -61,9 +61,20 @@ else:
 
 results = run("lake", "env", "lean", "--stdin", source=source)
 checks = source.count("#print axioms")
+required = {
+    "Chair.Census.Junction.theoremD",
+    "Chair.Census.Flicker.theoremE",
+    "Chair.Census.Shells.seventeen",
+    "Chair.Census.Shells.Tower.error",
+    "Chair.BallPacking.partition",
+    "Chair.BallPacking.restore",
+}
 matches = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", results)
 if len(matches) != checks or len(set(name for name, _ in matches)) != checks:
     raise SystemExit("Unexpected number of axiom reports")
+missing = required - {name for name, _ in matches}
+if missing:
+    raise SystemExit(f"Missing core declarations from the axiom audit: {sorted(missing)}")
 standard = {"propext", "Classical.choice", "Quot.sound"}
 for name, ax in matches:
     extra = {x.strip() for x in ax.split(",") if x.strip()} - standard

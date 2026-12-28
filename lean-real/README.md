@@ -1,8 +1,8 @@
-# The two-color cubic chair in real space
+# Cubic chairs and polycubes in real space
 
 The entry point is [Chair.Spatial.RealSpace.theoremC](ChairReal/TheoremC.lean). This Lake package uses the [standard-library core](../lean/) from the same checkout. It imports the registration theorem and uses Mathlib for Euclidean space, topology and Lebesgue measure.
 
-## Statement and scope
+## Theorem C
 
 Take a family of isometries of real Euclidean three-space. Each carries the same closed chair and the same eight marked unit squares. Assume the images cover space, distinct placements have disjoint interiors, and each pair of exposed squares with positive shared area agrees in color. The orientation and translation of every placement are free. The common grid is a conclusion.
 
@@ -27,6 +27,14 @@ The proof supplies an explicit infinite example. In every admissible family it p
 7. [Ink](ChairReal/Ink.lean) and [Marked](ChairReal/Marked.lean) work with pairs of sets consisting of a closed solid and its ink. Two marked sample points, (1/2, 1/2, 0) and (1, −1/2, −1/2), restrict a relative signed frame to the identity or the exchange of the first two coordinates. The exchange preserves all eight closed squares as a family. This proves injectivity on proper representatives and the two-way correspondence for actual marked copies. The proper count uses the determinant of the real linear part.
 8. [TheoremC](ChairReal/TheoremC.lean) packages everything in one declaration. Finiteness accompanies every natural cardinality to exclude a vacuous bound for an infinite set.
 
+## Other results
+
+* **The network family.** [NetworkVolume](ChairReal/NetworkVolume.lean) counts the edited lattice set. [NetworkNodes](ChairReal/NetworkNodes.lean) verifies rotations of the mask, [NetworkPacking](ChairReal/NetworkPacking.lean) assigns owners, and [NetworkTransfers](ChairReal/NetworkTransfers.lean) accounts for each reciprocal change. [NetworkRealization](ChairReal/NetworkRealization.lean) proves Euclidean and group tiling existence for every admissible parameter.
+* **Offsets and symmetries.** [ProjectionBounds](ChairReal/ProjectionBounds.lean) proves the lower bound 11 for arbitrary offset sets and the exact coprimality criterion for cyclic offsets. [NetworkAlignment](ChairReal/NetworkAlignment.lean) treats real displacements of parallel network regions. [NetworkRecovery](ChairReal/NetworkRecovery.lean) records the remaining geometric hypothesis for [NetworkSymmetry](ChairReal/NetworkSymmetry.lean) and the group corollary.
+* **The three-ball.** [BallRadial](ChairReal/BallRadial.lean), [BallGeometry](ChairReal/BallGeometry.lean) and [BallReduction](ChairReal/BallReduction.lean) turn the deletion certificate into a homeomorphism to a closed unit ball. [BallRigidity](ChairReal/BallRigidity.lean) fixes four vertices using their six pairwise distances. [BallConstruction](ChairReal/BallConstruction.lean) proves the edited seed has exactly eight symmetries of its unmarked partition.
+* **Recognition of the three-ball.** [BallCavity](ChairReal/BallCavity.lean) forces seven specific fillings without assuming grid alignment. [BallNeighborhood](ChairReal/BallNeighborhood.lean) records the implication for integer poses in one chart. [BallRecognition](ChairReal/BallRecognition.lean) promotes local ring owners to the full grid and rules out extra copies. [BallSearch](ChairReal/BallSearch.lean) joins these implications. Its theorem `theoremB_of_test` still requires a proof of `Search.test Search.survivors = true`.
+* **Labels and frequencies.** [EqualityLabels](ChairReal/EqualityLabels.lean) proves Proposition 5 over Euclidean space, including the periodic example when the labels coincide. [PropositionSix](ChairReal/PropositionSix.lean) counts centers in half-open, grid-aligned cubes of integral position and side. Its threshold works simultaneously for all tilings, shells and positions. For level $n \ge 2$ and side $N \ge 2^{n+1}$ the proportion error is at most $6/8^n + 256000 \cdot 2^n/N$. The large boundary constant comes from bounding all candidate frames at every boundary site.
+
 ## Reproduce
 
 Install Git, Python 3.10 or later and Lean with Lake. Both packages select Lean 4.31.0. The [manifest](lake-manifest.json) pins Mathlib 4.31.0 and its dependencies. The first run needs network access to obtain the sources and the relevant compiled Mathlib imports.
@@ -37,7 +45,7 @@ From the repository root, run
 python3 verify.py --lean-real
 ```
 
-This checks the source manifests and toolchain, fetches the Mathlib artifacts, builds the core dependencies and the extension, checks the axiom reports, and runs Lean's kernel checker separately on the 12 extension modules. The [audit](Audit.lean) covers 153 public theorems and the imported registration theorem. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The extension treats warnings as errors.
+This checks the source manifests and toolchain, fetches the Mathlib artifacts, builds the core dependencies and the extension, checks the axiom reports, and runs Lean's kernel checker separately on all 41 extension modules. The [audit](Audit.lean) covers 316 declarations, including the imported registration theorem. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The extension treats warnings as errors.
 
 To check all core modules too, including the separate placement census, run the two checks together from the repository root.
 

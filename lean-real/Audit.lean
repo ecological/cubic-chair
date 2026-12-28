@@ -179,3 +179,223 @@ import ChairReal
 #print axioms Chair.Spatial.RealSpace.symmetry_orders
 #print axioms Chair.Spatial.RealSpace.sharp_orders
 #print axioms Chair.Spatial.RealSpace.theoremC
+
+-- BallCavity.lean
+#print axioms Chair.BallTopology.three_neighbors
+#print axioms Chair.BallTopology.grid_separation
+#print axioms Chair.BallTopology.rebase_tiles
+#print axioms Chair.BallTopology.root_registered
+#print axioms Chair.BallTopology.demand_table
+#print axioms Chair.BallTopology.cavity
+#print axioms Chair.BallTopology.grid_demands
+
+-- BallConstruction.lean
+#print axioms Chair.BallTopology.binary_edit
+#print axioms Chair.BallTopology.edit_inj
+#print axioms Chair.BallTopology.symmetry_descent
+#print axioms Chair.BallTopology.edited_count
+#print axioms Chair.BallTopology.edited_bound
+#print axioms Chair.BallTopology.theoremB_construction
+
+-- BallGeometry.lean
+#print axioms Chair.BallTopology.cube_compact
+#print axioms Chair.BallTopology.solid_cons
+#print axioms Chair.BallTopology.solid_compact
+#print axioms Chair.BallTopology.active_mem
+#print axioms Chair.BallTopology.active_ne
+#print axioms Chair.BallTopology.center_coord
+#print axioms Chair.BallTopology.outer_mem
+#print axioms Chair.BallTopology.inner_mem
+#print axioms Chair.BallTopology.cube_ball
+
+-- BallNeighborhood.lean
+#print axioms Chair.BallTopology.chart_neighborhood
+#print axioms Chair.BallTopology.local_owners_of_neighborhood
+
+-- BallRadial.lean
+#print axioms Chair.BallTopology.Radius.closed
+#print axioms Chair.BallTopology.Radius.continuous_move
+#print axioms Chair.BallTopology.Radius.fixed
+#print axioms Chair.BallTopology.Radius.bij
+#print axioms Chair.BallTopology.compact_equiv
+#print axioms Chair.BallTopology.paste
+
+-- BallRealization.lean
+#print axioms Chair.BallTopology.index_site
+#print axioms Chair.BallTopology.cube_site
+#print axioms Chair.BallTopology.placed_mem
+#print axioms Chair.BallTopology.realize_cells
+#print axioms Chair.BallTopology.edit_frame
+#print axioms Chair.BallTopology.edit_cell
+#print axioms Chair.BallTopology.edited_proper
+#print axioms Chair.BallTopology.edited_tiling
+#print axioms Chair.BallTopology.realization
+
+-- BallRecognition.lean
+#print axioms Chair.BallTopology.no_other_component
+#print axioms Chair.BallTopology.recovery
+#print axioms Chair.BallTopology.bound_of_local_owners
+
+-- BallReduction.lean
+#print axioms Chair.BallTopology.deletion
+#print axioms Chair.BallTopology.reduce_ball
+#print axioms Chair.BallTopology.paper_ball
+
+-- BallRigidity.lean
+#print axioms Chair.BallTopology.paper_rigid
+
+-- BallSearch.lean
+#print axioms Chair.BallTopology.Search.initial_valid
+#print axioms Chair.BallTopology.Search.complete_ok
+#print axioms Chair.BallTopology.Search.narrow_valid
+#print axioms Chair.BallTopology.Search.stars_ok
+#print axioms Chair.BallTopology.Search.grow_ok
+#print axioms Chair.BallTopology.Search.survivors_valid
+#print axioms Chair.BallTopology.Search.sound
+#print axioms Chair.BallTopology.Search.rule_of_test
+#print axioms Chair.BallTopology.theoremB_of_test
+
+-- BallSymmetry.lean
+#print axioms Chair.BallTopology.physical
+#print axioms Chair.BallTopology.edit_exists
+#print axioms Chair.BallTopology.edited_iff
+#print axioms Chair.BallTopology.symmetry_lift
+#print axioms Chair.BallTopology.eight_symmetries
+
+-- BallVertexData.lean
+#print axioms Chair.BallTopology.Landmarks.four_exposed
+#print axioms Chair.BallTopology.Landmarks.all_vertices
+#print axioms Chair.BallTopology.Landmarks.rigid
+
+-- CenterRegistration.lean
+#print axioms Chair.Lattice.registered_iff
+#print axioms Chair.Lattice.corollaryOne
+
+-- EqualityLabels.lean
+#print axioms Chair.Spatial.RealSpace.Labels.label_eq
+#print axioms Chair.Spatial.RealSpace.Labels.binary_iff
+#print axioms Chair.Spatial.RealSpace.Labels.periodic_tiling
+#print axioms Chair.Spatial.RealSpace.Labels.periodic_period
+#print axioms Chair.Spatial.RealSpace.Labels.propositionFive
+#print axioms Chair.Spatial.RealSpace.Labels.two_labels_suffice
+
+-- GroupBridge.lean
+#print axioms Chair.Lattice.center_mem
+#print axioms Chair.Lattice.center_interior
+#print axioms Chair.Lattice.geometric_iff
+#print axioms Chair.Lattice.stabilizer_trivial
+#print axioms Chair.Lattice.group_corollary
+
+-- LatticeGroup.lean
+#print axioms Chair.Lattice.frame_count
+#print axioms Chair.Lattice.pose_signed
+#print axioms Chair.Lattice.pose_injective
+#print axioms Chair.Lattice.mul_eq
+#print axioms Chair.Lattice.pose_mul
+#print axioms Chair.Lattice.point_mul
+#print axioms Chair.Lattice.finite_tile
+#print axioms Chair.Lattice.partition_iff
+#print axioms Chair.Lattice.rigid_coords
+#print axioms Chair.Lattice.motion_injective
+#print axioms Chair.Lattice.motion_mul
+#print axioms Chair.Lattice.motion_one
+#print axioms Chair.Lattice.motion_center
+#print axioms Chair.Lattice.voxel_move
+#print axioms Chair.Lattice.solid_move
+
+-- NetworkAlignment.lean
+#print axioms Chair.Network.field_alignment
+#print axioms Chair.Network.translated_mem
+#print axioms Chair.Network.center_occupied
+#print axioms Chair.Network.translated_period
+#print axioms Chair.Network.regions_iff_cells
+#print axioms Chair.Network.regions_iff_projections
+#print axioms Chair.Network.region_existence
+#print axioms Chair.Network.region_count
+#print axioms Chair.Network.normalized_iff
+
+-- NetworkField.lean
+#print axioms Chair.Network.orbit_table
+#print axioms Chair.Network.orbit_coverage
+#print axioms Chair.Network.block_counts
+#print axioms Chair.Network.weight_range
+#print axioms Chair.Network.two_probes
+#print axioms Chair.Network.simultaneous
+#print axioms Chair.Network.mask_partition_iff
+#print axioms Chair.Network.direction_partition
+
+-- NetworkNodes.lean
+#print axioms Chair.Network.dbl_inj
+#print axioms Chair.Network.act_scale
+#print axioms Chair.Network.act_sub
+#print axioms Chair.Network.inside_unpack
+#print axioms Chair.Network.node_iff
+#print axioms Chair.Network.inside_blocks
+#print axioms Chair.Network.node_rotate
+
+-- NetworkPacking.lean
+#print axioms Chair.Network.owns_bare
+#print axioms Chair.Network.ambient_cover
+#print axioms Chair.Network.ambient_unique
+#print axioms Chair.Network.bare_partition
+
+-- NetworkRealization.lean
+#print axioms Chair.Network.physical_eq
+#print axioms Chair.Network.placements_proper
+#print axioms Chair.Network.realize_partition
+#print axioms Chair.Network.realize_networks
+#print axioms Chair.Network.theoremA_construction
+#print axioms Chair.Network.corollaryOne_of_asymmetry
+
+-- NetworkRecovery.lean
+#print axioms Chair.Network.asymmetric_of_recovered
+#print axioms Chair.Network.group_of_recovery
+
+-- NetworkSymmetry.lean
+#print axioms Chair.Network.centers_no_translation
+#print axioms Chair.Network.network_rigidity
+#print axioms Chair.Network.network_proper
+#print axioms Chair.Network.network_trivial
+
+-- NetworkTransfers.lean
+#print axioms Chair.Network.Matched.reverse
+#print axioms Chair.Network.matched_transfer
+#print axioms Chair.Network.chair_partition
+
+-- NetworkVolume.lean
+#print axioms Chair.Network.node_count
+#print axioms Chair.Network.block_digits
+#print axioms Chair.Network.low_eq
+#print axioms Chair.Network.bare_count
+#print axioms Chair.Network.transfer_data
+#print axioms Chair.Network.edits_count
+#print axioms Chair.Network.pegs_outside
+#print axioms Chair.Network.unpack_surjective
+#print axioms Chair.Network.sockets_inside
+#print axioms Chair.Network.chair_count
+#print axioms Chair.Network.example_count
+
+-- ProjectionBounds.lean
+#print axioms Chair.Offsets.projects_coprime_six
+#print axioms Chair.Offsets.projection_lower_bound
+#print axioms Chair.Offsets.direction_projects
+#print axioms Chair.Offsets.progression_divisor
+#print axioms Chair.Offsets.progression_iff
+#print axioms Chair.Offsets.proposition_four
+#print axioms Chair.Offsets.projects_iff_separates
+#print axioms Chair.Offsets.offset_obstruction
+
+-- PropositionSix.lean
+#print axioms Chair.Census.Shells.window_error
+#print axioms Chair.Census.Shells.uniform_frequencies
+#print axioms Chair.Census.Shells.propositionSix
+
+-- ShellEstimate.lean
+#print axioms Chair.Census.Shells.Tower.score_bound
+#print axioms Chair.Census.Shells.Tower.envelope
+#print axioms Chair.Census.Shells.Tower.estimate
+
+-- ShellWindow.lean
+#print axioms Chair.Census.Shells.mem_window
+#print axioms Chair.Census.Shells.window_lower
+#print axioms Chair.Census.Shells.window_upper

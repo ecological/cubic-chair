@@ -43,7 +43,7 @@ def binaryPool : List Pose := rotations.flatMap binaryFor
 def compatible (rule : Pose → Pose → Bool) (p q : Pose) : Bool :=
   disjoint p q && rule p q && rule q p
 
-def owners (openCells : List Vec) (available : List Pose) (x : Vec) : Nat :=
+def owners (_openCells : List Vec) (available : List Pose) (x : Vec) : Nat :=
   (available.filter fun p => (cells p).contains x).length
 
 private def better (openCells : List Vec) (available : List Pose) (a b : Vec) : Vec :=
