@@ -1,20 +1,20 @@
 # Plan for a complete formalization
 
-The tasks below remain open except where the README records a checked component. A complete result needs the same quantifiers as the preprint, including existence. For each theorem, prove both the construction and the universal assertions. Record any new proof route explicitly.
+[Theorem C](../lean-real/ChairReal/TheoremC.lean) is proved over real Euclidean three-space. The sections below distinguish the checked results from the open work on the other theorems. For each remaining theorem, check both existence and the universal assertions against the preprint.
 
 ## Order of work
 
 1. **Checked on the registered grid.** Lemma 1, Propositions 1 and 2, existence, repeated unique grouping, common handedness for the directional rule, and the two passes of §17 are proved. [RegisteredC](Chair/RegisteredC.lean) assembles the grid conclusions of Theorem C.
 2. **Checked in spatial coordinates.** [SpatialBinary](Chair/SpatialBinary.lean) proves existence, registration, the hierarchy on the resulting poses, and aperiodicity of unmarked closed solids and centers. Relative placements are arbitrary. The result is parametric in the scalar field and a predicate for negligible sets.
-3. **Complete Theorem C first.** Instantiate the real-space model, identify the geometric hierarchy, and prove the spatial symmetry correspondence in both directions.
-4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Theorems D and E and the frequency results can proceed once the chair hierarchy is available.
+3. **Checked in Euclidean space.** The [Mathlib extension](../lean-real/README.md) instantiates the real-space model, proves physical uniqueness at every scale and identifies the marked and erased symmetry groups in both directions.
+4. **Complete the solids and classification.** Give Theorem A a proof uniform in the network parameter, then instantiate its group corollary. Prove the topology and recognition for Theorem B independently. Use the chair hierarchy for Theorems D and E and the frequency results.
 5. **Audit the final statements.** Check all quantifiers, hypotheses, existence claims and the particular constructions against the manuscript, then replay the whole formalization from a clean build.
 
-## 1. Choose a common mathematical language
+## 1. Reuse the Euclidean model
 
-* In a later Mathlib layer use Euclidean three-space, all its isometric equivalences, and finite face-connected sets of lower corners. Represent physical copies by the closed sets that are their images, with the transported markings when needed. A tiling covers all points and distinct copies have disjoint interiors. A symmetry permutes that family. The symmetry of the union alone is irrelevant. For unit cubes, [LocalFinite](Chair/LocalFinite.lean) already gives a finite mesh proof in a unit window.
-* Distinguish signed frames from distinct copies. Prove the ordinary, binary, full-rule, P and Q frame stabilizers needed in each argument. A binary copy has a unique proper representative even when the original placement is improper. A common handedness is a conclusion for the physical solids. Theorems A, B and C must allow arbitrary relative placements at the outset.
-* Connect lower corners, doubled cell centers, box centers and scaled node coordinates. Prove the integer footprint results transfer to closed solids, including boundary points. Establish the equivalence between area matching and agreement on whole panels only after registration. Define erasure, the induced partition, symmetry and translation classes precisely.
+* [Euclidean](../lean-real/ChairReal/Euclidean.lean) and [Registration](../lean-real/ChairReal/Registration.lean) model arbitrary isometries, closed sets, coverage and disjoint interiors. For A and B extend the model to the edited solids, starting with finite face-connected sets of lower corners. [LocalFinite](Chair/LocalFinite.lean) provides a finite mesh argument for unit cubes in a unit window.
+* [Ink](../lean-real/ChairReal/Ink.lean) justifies the unique proper representative of a registered binary chair even when the original placement is improper. Establish the corresponding frame and stabilizer results for the other solids. Derive any common handedness from arbitrary placements.
+* Connect lower corners, doubled cell centers, box centers and scaled node coordinates for A and B. Show that the integer footprint results transfer to the corresponding closed solids. Define the induced partitions, symmetries and translation classes for each construction.
 
 ## 2. Prove the registered chair results in §§3–6
 
@@ -54,11 +54,11 @@ The tasks below remain open except where the README records a checked component.
 
 [OneCube](Chair/OneCube.lean) registers the whole chair from one cube and supplies the corner rule. [SpatialCompletion](Chair/SpatialCompletion.lean) obtains the full grid and excludes every residual tile. [SpatialBinary](Chair/SpatialBinary.lean) gives existence from the registered seed and rules out translations of the original centers and unmarked solids. [PorousSpatial](Chair/PorousSpatial.lean) excludes a completion of the 7/9 packing even by arbitrarily oriented chairs without color restrictions.
 
-**Remaining steps for Theorem C**
+**Checked Euclidean argument.** [TheoremC](../lean-real/ChairReal/TheoremC.lean) combines the following results.
 
-1. Specialize the ordered field to the reals and the negligible-set predicate to planar Lebesgue nullity. Verify integer floors and the three null-set laws. Identify the coordinate interiors and relative panel interiors with their Euclidean counterparts. Account for discarded edges when comparing with the paper's shared-area convention.
-2. Transport the registered groupings to unions of spatial tiles at every doubled scale. Check that every allowed physical decomposition gives a registered grouping, so uniqueness has the intended geometric meaning.
-3. Prove every spatial symmetry of the marked family or the erased partition gives the corresponding grid motion, and conversely. Carry the grid bounds and the example attaining them through this identification.
+1. [Lebesgue](../lean-real/ChairReal/Lebesgue.lean) verifies integer floors and the three null-set laws for planar Lebesgue measure. [Panels](../lean-real/ChairReal/Panels.lean) identifies the coordinate interiors with topological interiors in space and in each supporting plane. [Edges](../lean-real/ChairReal/Edges.lean) shows discarding panel edges leaves the area condition unchanged. [Registration](../lean-real/ChairReal/Registration.lean) proves the equivalence between the Euclidean and core hypotheses.
+2. [Hierarchy](../lean-real/ChairReal/Hierarchy.lean) recognizes a parent from the unmarked solids and their centers. [EuclideanHierarchy](../lean-real/ChairReal/EuclideanHierarchy.lean) proves that any two similarity images of the prescribed eight-child cluster sharing a tile have the same members up to permutation. Their unions yield a unique sequence of tilings at scales `2^n`.
+3. [Symmetry](../lean-real/ChairReal/Symmetry.lean) recovers signed lattice motions from center pairs two units apart. [EuclideanSymmetry](../lean-real/ChairReal/EuclideanSymmetry.lean) and [Marked](../lean-real/ChairReal/Marked.lean) prove both directions for the erased and marked families. A single Euclidean seed attains the bounds of 16 marked, 8 orientation-preserving marked and 48 unmarked symmetries.
 
 ### B, §§14–15
 

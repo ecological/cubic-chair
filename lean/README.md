@@ -1,6 +1,14 @@
 # The cubic chair in Lean 4
 
-This is a **partial formalization** of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. It is a separate working project. No end-to-end proof of Theorems A–E or Corollary 1 is claimed. The code and accompanying notes were produced with OpenAI Codex.
+This directory contains the standard-library core of the formalization of Randal S. Pope, [From the cubic chair to polycubes with only asymmetric tilings](https://doi.org/10.5281/zenodo.25548250), 22 December 2026. The [Mathlib extension](../lean-real/README.md) uses this core to prove Theorem C. Theorems A, B, D and E and Corollary 1 remain partially formalized. The code and accompanying notes were produced with OpenAI Codex.
+
+## Theorem C in real Euclidean space
+
+Start with [`Chair.Spatial.RealSpace.theoremC`](../lean-real/ChairReal/TheoremC.lean). The [input](../lean-real/ChairReal/Registration.lean) allows any family of isometric placements, including reflections. It requires coverage, disjoint interiors and matching colors on exposed squares wherever they overlap in positive planar Lebesgue area. The common grid follows from these hypotheses.
+
+The [geometric hierarchy](../lean-real/ChairReal/EuclideanHierarchy.lean) is unique even after erasure. At scale `2^n` any two copies of the prescribed eight-child substitution that share a tile consist of the same eight closed solids. The [marked](../lean-real/ChairReal/Marked.lean) and [unmarked](../lean-real/ChairReal/EuclideanSymmetry.lean) symmetry correspondences give sharp bounds of 16 for marked isometries, 8 for orientation-preserving marked isometries and 48 after erasure. One infinite seed attains all three.
+
+Run `python3 verify.py --lean-real` from the repository root to build and audit this result. To replay the imported core modules as well, run `python3 audit.py --core` in [`lean-real/`](../lean-real/) after fetching the Mathlib cache.
 
 ## From arbitrary placements to a common grid
 
@@ -16,7 +24,7 @@ A [chair](Chair/PlacedChair.lean) consists of seven unit cubes in one orthonorma
 4. [MarkedSquare](Chair/MarkedSquare.lean) gives a shorter proof for §16. At the intersection of two protected edges, the opposite cube covers an open part of the marked square. Extending across either edge would put that same face over a blank square or enter an occupied wall. This forces a whole matching square. [GuardTransport](Chair/GuardTransport.lean) and [SpatialPairing](Chair/SpatialPairing.lean) apply the argument to all eight marked panels. This route bypasses the planar path and cut argument.
 5. [SpatialCompletion](Chair/SpatialCompletion.lean) applies the discrete proof below. [NoExtras](Chair/NoExtras.lean) excludes residual off-grid chairs. [CenterSpace](Chair/CenterSpace.lean) brings aperiodicity back to the original frame. [SolidSpace](Chair/SolidSpace.lean) recovers each center intrinsically from its unmarked solid.
 
-**Scope.** The scalar field has a linear order and integer floors. Negligible sets include the empty set, are closed under taking subsets, and exclude nonempty open rectangles. The concrete theorem `rational_binary` uses rational coordinates and pointwise agreement. The specialization to real Euclidean space and planar Lebesgue measure remains open. The hierarchy and the sharp symmetry counts below are statements about the recovered grid poses. See [PLAN.md](PLAN.md) for the remaining geometric identifications.
+**Scope of the core.** The scalar field has a linear order and integer floors. Negligible sets include the empty set, are closed under taking subsets, and exclude nonempty open rectangles. The concrete theorem `rational_binary` uses rational coordinates and pointwise agreement. [`real_binary`](../lean-real/ChairReal/Lebesgue.lean) applies the same general theorem directly to real coordinates and Lebesgue-null exceptions. [Panels](../lean-real/ChairReal/Panels.lean) and [Edges](../lean-real/ChairReal/Edges.lean) justify the interior and boundary conventions.
 
 ## Main registered result
 
@@ -53,7 +61,7 @@ For a **cell lower corner** `(i,j,k)`, the cell is empty precisely when `i − j
 
 [PorousSpatial](Chair/PorousSpatial.lean) shows that even arbitrary spatial copies cannot complete this packing. A registered chair needs a cell with three distinct neighbors in that chair. Each vacancy has only two vacant neighbors. Yet the spatial corner rule forces a registered cube into a vacancy, and one such cube registers its whole chair. This contradiction uses no color restrictions. The example was found by a finite periodic search. Its Lean proof checks the explicit construction on the infinite lattice independently of the search.
 
-## Reproduce the audit
+## Reproduce the core audit
 
 Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned version is Lean 4.31.0. The proofs import only Lean's standard library and local modules. From this directory run one of the following commands with Python 3.10 or later.
 
@@ -63,7 +71,7 @@ Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned v
 | `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 172 modules and 539 declarations. The wrapper builds those counts sequentially to limit memory use. |
 | `lake exe shellcheck` | Independently run the [compiled enumeration](ShellCheck.lean). Its output is a regression check. |
 
-Use a fresh clone for a clean build. The initial toolchain installation may need network access. The project needs no Mathlib download. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
+Use a fresh clone for a clean build. The initial toolchain installation may need network access. The core builds without Mathlib. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
 
 ## Checking the shell census
 
@@ -81,15 +89,15 @@ python3 -B generate_gaps.py
 
 ## Where to start reading
 
-Open Chair.lean for the imports. Every module includes its scope. In the editor, inspect the formal statements before expanding their proofs. These three illustrate different levels of completion.
+Open [Chair.lean](Chair.lean) for the core imports. Every module includes its scope. In the editor, inspect the formal statements before expanding their proofs. These three illustrate different levels of completion.
 
-* **Chair.Panels.classification** is a conclusion for arbitrary labels on the 24 panels in the prescribed poses. It recovers the graph from placed panels, including multiplicities. A labeling is compatible exactly when it has the value at panel 3 on marked panels and the value at panel 1 elsewhere. These values may coincide. This does not address other child frames or prove Theorem C.
+* **Chair.Panels.classification** is a conclusion for arbitrary labels on the 24 panels in the prescribed poses. It recovers the graph from placed panels, including multiplicities. A labeling is compatible exactly when it has the value at panel 3 on marked panels and the value at panel 1 elsewhere. These values may coincide. The result concerns the prescribed child frames and contributes to Proposition 5.
 * **Chair.Rotations.obstruction** is the final implication of §13. Positions are integer vectors in units of D. The set S can represent the full inverse image of the residue offsets. The theorem requires an odd modulus, a proper rotation, the projection condition, zero and a different residue, forward preservation of the lifts and exclusion of nonzero translation powers. It deduces that the rotation and the displacement are both trivial. A geometric proof must still supply these inputs for every symmetry of every tiling. Separating all offsets is essential, including sets other than the cyclic construction.
 * **Chair.BallSteps.ball_reduction** verifies a new finite certificate. It proves that the specified solid with 56 distinct cells reduces in 55 permitted steps to the singleton with lower corner (3,1,2). The meaning of a permitted step is fully defined in the file. A separate theorem must relate the steps to homeomorphisms of unions of closed cubes.
 
 ## Module index
 
-| Module in Chair/ | Verified conclusion | Remaining connection |
+| Module in Chair/ | Verified conclusion | Connections and open steps |
 | --- | --- | --- |
 | Census and CensusCore | Generate all signed-frame placements in the stated displacement box. The full and binary candidate counts are 2,388 to 307 and 1,194 to 572. | The frame counts are separate from the branching certificates. See LemmaOne for the complete shells. |
 | Neighbor and Registered | Prove the displacement bound, panel-contact criterion and candidate pool characterizations. Every registered tiling with the root has an exact shell in the search output. | SpatialCompletion supplies a grid in a chosen frame. |
@@ -100,7 +108,7 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 | Axial, Parity, LocalGroup, GroupGeometry, Outer, Grouping and CoreParity | The outer centers form one parity class. Each tile belongs to exactly one prescribed group with a doubled footprint. All group centers have common parity. | ParentDefs, ParentGrid and Seams rescale the groups and recover the binary rule. |
 | Period, Erasure and PropositionOne | Center periods halve under grouping. Erased tile periods preserve centers. Every registered binary tiling has an aperiodic unmarked partition. | SolidSpace and SpatialBinary extend the period result to spatial solids. |
 | SeedDefs, SeedMotion, SeedChecks, Inflation, SeedLimit and Existence | The nested seed gives a registered tiling obeying both rules. Its level i covers the cube of radius 2^i. | SeedSymmetry and Sharp count the symmetries of this same limit. |
-| Dissection | The 56 distinct child cells partition the doubled chair. The eight poses agree with a recentered Chair44 table. | Identify discrete footprints with closed Euclidean solids and transformations. |
+| Dissection | The 56 distinct child cells partition the doubled chair. The eight poses agree with a recentered Chair44 table. | [Hierarchy](../lean-real/ChairReal/Hierarchy.lean) transports the footprints to closed solids, including boundaries. |
 | Panels | The 48 internal squares force the two classes of labels, allowing the constant case. | Use the hierarchy to establish the aperiodicity part of Proposition 5. |
 | Transmission | Each parent face has four distinct subsquares with the correct number of marks. The marked and full rings have 8 and 22 cells. | Seams uses the counts across actual parent seams. |
 | Covers | Generic soundness and completeness up to permutation for finite exact covers with whole-pose compatibility. | Applied in Pivot, Unique and the certified enumeration. |
@@ -109,7 +117,7 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 | FrameChoice, Stabilizers and Signed | The full stabilizer is trivial, the binary stabilizer consists of the identity and the exchange J of the first two axes, and reflection preserves the substitution after normalization. Both rules are aperiodic on the grid with all signed frames allowed. | HandLocal and HandPropagation prove the common hand. |
 | ContactClosure and Extension | The directed sibling set has size 21. The ordinary and extended lists of sizes 30 and 32 are closed under substitution. Every registered binary tiling in proper frames obeys the full rule. | Classify the global occurrences of the exceptions. |
 | MarkedContacts, HandLocal, HandPropagation and TwoHands | Every face contact has a marked pair. The directional rule forces a common hand. Both choices are legal and exhaustive. | These results concern registered chairs. |
-| SymDefs, SignedMoves, SymInj, MarkedBound, SeedSymmetry and Sharp | The linear part determines a grid symmetry. Three disjoint translates of the marked frames give the bounds 16 and 8. The erased bound is 48. All three are sharp. | Identify spatial symmetries with grid motions. |
+| SymDefs, SignedMoves, SymInj, MarkedBound, SeedSymmetry and Sharp | The linear part determines a grid symmetry. Three disjoint translates of the marked frames give the bounds 16 and 8. The erased bound is 48. All three are sharp. | [EuclideanSymmetry](../lean-real/ChairReal/EuclideanSymmetry.lean) and [Marked](../lean-real/ChairReal/Marked.lean) identify the spatial groups with these grid motions. |
 | Protected and Cuts | Check the blank panels or walls protecting perpendicular edges. For aligned squares with the stated generic cuts, protection on one side forces identical subdivisions. | SpatialPairing uses the guards directly and bypasses the cut hypotheses. |
 | Orthant and Cone | In a cone meeting the positive octant in an open box, exclusion of the adjacent open octants forces containment. The inward cube edges must be the coordinate axes. | Tangent and Corner supply the premises for oriented spatial cubes. |
 | PartialGrid, GapDefs, GapTree, GapPass, GapStats, Completion, Pairing and RegisteredC | The two local conditions force all 22 ring cells and then all sites. The legal parent construction iterates to every natural level. | SpatialCompletion supplies both conditions. |
@@ -123,9 +131,9 @@ Open Chair.lean for the imports. Every module includes its scope. In the editor,
 | Lifts | On a connected graph with the specified ordinary contacts, the only legal switch functions are the two distinct constant choices. An exceptional contact excludes any lift. | Identify switches with the geometric frame choices and prove equality of unmarked partitions. |
 | Frequencies | Starting from the 17-name table, prove all depth counts for n at least 2, error at most six and positivity of the ordinary counts for n at least 3. | Derive the table from geometry, exclude H and prove uniform convergence for spatial windows. |
 
-## The next proof
+## Remaining work
 
-The next targets are the real specialization and the spatial symmetry correspondence for **Theorem C**. See PLAN.md for the obligations of each later result, including the supplementary tables. The project currently uses triples with named coordinates for poses, a three-coordinate function for descent, and lower-corner records for the ball certificate. Prove conversion lemmas before connecting these representations. The two different uses of 56 cells, the doubled chair and the edited ball, are intentionally distinct.
+The [proof plan](PLAN.md) separates the network and offset arguments of Theorem A, the topology and recognition problems of Theorem B, and the classification and frequency results. The 56-cell doubled chair in the hierarchy and the edited 56-cell ball of Theorem B are different solids.
 
 ## Sources and review boundary
 

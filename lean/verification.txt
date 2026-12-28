@@ -105,6 +105,6 @@ Spatial results for the two-color rule
   Chair.Spatial.rational_binary
     Concrete instance for rational coordinates and pointwise matching.
 
-The real Euclidean and Lebesgue measure specialization, geometric
-interpretation of grouping and spatial symmetry correspondence remain
-open. See PLAN.md for the scope of each statement.
+The Mathlib extension in ../lean-real uses this core to prove Theorem C
+in real Euclidean space. It has its own build and audit. From the
+repository root run python3 verify.py --lean-real. See ../lean-real/README.md.
