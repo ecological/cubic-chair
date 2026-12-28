@@ -26,10 +26,11 @@ import Chair.CensusBinaryPool5x
 /-!
 # Generated placement counts for Lemma 1
 
-The imported modules split the kernel computations so each Lean process checks
-at most twelve touching frames or four matching frames. The final theorem
-recombines those independently verified counts. The separate proofs of the search and
-its counts are in Pivot, Unique and LemmaOne.
+Each imported module checks twelve touching frames or four matching frames.
+The proof splits the list equality one entry at a time. Each head is checked by
+a separate kernel computation, so the kernel can release its intermediate terms
+before checking the next frame. The final theorem recombines the counts.
+The separate proofs of the search and its counts are in Pivot, Unique and LemmaOne.
 -/
 
 namespace Chair.Census

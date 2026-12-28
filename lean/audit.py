@@ -1,4 +1,5 @@
 """Rebuild, inspect dependencies of public theorems, and replay the kernel."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
 import os
@@ -25,9 +26,11 @@ def run(*cmd, source=None):
 version = run("lake", "env", "lean", "--version")
 if "version 4.31.0," not in version:
     raise SystemExit("Use the toolchain in lean-toolchain")
-# The census checks are deliberately stored in independent modules. Building
-# them sequentially keeps trusted kernel reduction below ordinary workstation
-# memory limits. Lake will reuse these results in the final project build.
+# Bound the number of independent census targets in each Lake invocation.
+# One is the low-memory default. Use the same limit for concurrent replays.
+jobs = int(os.environ.get("CHAIR_AUDIT_JOBS", "1"))
+if jobs < 1:
+    raise SystemExit("CHAIR_AUDIT_JOBS must be positive")
 census_chunks = [
     *(f"Chair.CensusFullTouch{i}" for i in range(4)),
     *(f"Chair.CensusFullPool{i}x" for i in range(12)),
@@ -51,8 +54,8 @@ if options.quick:
     run("lake", "build", *ordinary_modules)
     replay_modules = ordinary_modules
 else:
-    for target in census_chunks:
-        run("lake", "build", target)
+    for i in range(0, len(census_chunks), jobs):
+        run("lake", "build", *census_chunks[i:i+jobs])
     run("lake", "build")
     replay_modules = [*census_chunks, "Chair.Census", *ordinary_modules]
 
@@ -68,6 +71,10 @@ for name, ax in matches:
         raise SystemExit(f"Unexpected dependencies in {name} {extra}")
 print(f"Checked {checks} distinct declarations against the standard axiom list.",flush=True)
 if not options.skip_replay:
-    for target in replay_modules:
+    def replay(target):
         run("lake", "env", "leanchecker", "-v", target)
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        # Consume every result so a failed subprocess fails the audit.
+        list(pool.map(replay, replay_modules))
     print(f"Kernel replay completed for {len(replay_modules)} modules.")

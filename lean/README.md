@@ -68,10 +68,12 @@ Use the [Lean toolchain](https://lean-lang.org/install/) with Lake. The pinned v
 | Command | Scope |
 | --- | --- |
 | `python3 audit.py --quick` | Build and replay 147 modules, including all dependencies of the registered result, and check 509 public declarations. |
-| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 172 modules and 539 declarations. The wrapper builds those counts sequentially to limit memory use. |
+| `python3 audit.py` | Also include the 24 standalone placement counts and their summary, for 172 modules and 539 declarations. The wrapper builds those counts sequentially by default to limit memory use. |
 | `lake exe shellcheck` | Independently run the [compiled enumeration](ShellCheck.lean). Its output is a regression check. |
 
 Use a fresh clone for a clean build. The initial toolchain installation may need network access. The core builds without Mathlib. [Audit.lean](Audit.lean) lists the declarations. The wrapper checks for dependencies outside `propext`, `Classical.choice` and `Quot.sound`, then uses `leanchecker` to replay compiled modules in Lean's kernel. The extra option `--skip-replay` omits only this second pass. See [verification.txt](verification.txt) for the runs performed. No proof uses an admitted goal, custom axiom or `native_decide`.
+
+Each placement count splits a list equality into one `decide +kernel` proof per frame. This limits peak memory without changing the counts or the axiom policy. On machines with spare memory, set `CHAIR_AUDIT_JOBS=2` to batch two independent census modules at a time and run two kernel replays concurrently. The default is one. Lake and Lean use `LEAN_NUM_THREADS` separately.
 
 ## Checking the shell census
 
